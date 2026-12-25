@@ -1,0 +1,12 @@
+0x0100   # el arranque: MSX-DOS carga el fichero aqui y salta
+!skip 0x9177 2   # saca_de_pila: detras de cada llamada va, en linea, la distancia en la pila
+0x74FB   # ninguna instruccion la llama ni la nombra
+0x7986   # ninguna instruccion la llama ni la nombra
+0x79E6   # ninguna instruccion la llama ni la nombra
+0x9067   # la nombra la palabra que tiene justo delante: un manejador para el sistema
+0x9079   # la nombra la palabra que tiene justo delante: un manejador para el sistema
+0x90C1   # su direccion se carga en 0x7F13: de ahi se copia o se llama: cargador
+0x9158   # ninguna instruccion la llama ni la nombra: mete_en_pila
+0x922D   # ninguna instruccion la llama ni la nombra
+0x92AD   # ninguna instruccion la llama ni la nombra: m_nada_2
+0x93DD   # su direccion se carga en 0x92C7: de ahi se copia o se llama: m_cuadro

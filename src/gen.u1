@@ -1,0 +1,140 @@
+# Lo escrito en Ultima I para las rutinas que estan aqui iguales, con la direccion corrida. Lo hace work/casa_u1.py
+L 0x0105 arranque_c  La pila al final de la memoria, el recuperador de errores de disco a 0xD700 y la linea de ordenes acabada en cero
+L 0x0127 error_de_disco  Se copia a 0xD700; MSX-DOS lo llama cuando falla el disco: apunta el error y decide si se reintenta
+L 0x013E ultimo_error  El error de disco apuntado; lo borra
+L 0x3CC7 vacia_teclado
+L 0x3CD5 borra_todo
+L 0x3CF0 linea De (HL, DE) a (BC, pila), del color de la pila
+L 0x3D9D linea_desde_la_ultima
+L 0x3DC1 rellena El rectangulo de (HL, DE) a (BC, pila), del color de la pila
+L 0x3E59 punto
+L 0x3EA1 punto_encima
+L 0x3EB4 lee_punto
+L 0x3EF2 espera_vdp
+L 0x3F28 pon_numero HL con E cifras; C es lo que se pone en vez de los ceros de delante, y el color va en la pila
+L 0x3F99 adorno_izquierdo
+L 0x3FA0 adorno_derecho
+L 0x3FCF azar Un numero de HL a DE, los dos incluidos; DE no pasa de 255
+L 0x4004 numero_del_reloj
+L 0x402F lee_tecla Una tecla, o 0: 1 derecha, 2 izquierda, 3 arriba, 4 abajo. Pinta el cursor
+L 0x40BF lee_tecla Una tecla, o 0: 1 derecha, 2 izquierda, 3 arriba, 4 abajo. Pinta el cursor
+L 0x414D sube_mensajes
+L 0x4180 quita_teclas_de_funcion Las deja vacias, menos F10, que da 0xFE y cambia de letras
+L 0x419F ruido El numero HL de los diez que salen por el altavoz de las teclas
+F 0x41BC w5
+L 0x41D0 ruido_1 Cuando: orden que no vale
+L 0x42A4 altavoz El bit 7 del registro C del PPI: el chasquido de las teclas
+L 0x42A8 llama_bios
+L 0x4300 pon_letra
+L 0x4319 pon_letra_quieta
+L 0x432E dibuja_letra Lee sus 16 bytes de la VRAM 0x1D400 y la pinta punto a punto
+L 0x448F copia_de_pantalla
+L 0x4506 pon_rectangulo
+L 0x4542 vdp_estado
+L 0x4562 vdp_libre
+L 0x456E vdp_paleta_0
+L 0x457F espera_cuadros
+L 0x45A1 vram_pon_byte
+L 0x4602 espera HL vueltas de 2.000
+L 0x4667 disco_se_deja_escribir Crea y borra el fichero CHECKERS: 0 si el disco no deja
+B 0x4667 Escribe CHECKERS en el disco para saber si se puede guardar.
+L 0x49C2 lee_letra_de_la_linea  
+L 0x4A24 lee_palabra  
+L 0x4AF4 sin_unidad  
+L 0x4B1A _exit  exit() de MSX-C, con las tuberias de la linea de ordenes
+L 0x4BFE al_acabar  
+L 0x4C3A _main  Prepara argc y argv, abre la entrada y la salida y llama a principal
+L 0x4E12 compara_cadenas_indirecto  
+L 0x4E23 casa_letra  
+L 0x4EEE casa_nombre  
+L 0x4FB9 expande_comodines  
+L 0x51C4 mensaje_de_error  
+L 0x5366 execl  Carga otro programa del disco y le da el mando
+L 0x5374 cierra_todo  
+L 0x53C0 fread  
+L 0x5426 freopen  
+L 0x5457 fclose  
+L 0x54A4 fopen  
+L 0x54E7 abre_en  
+L 0x5655 fseek  
+L 0x56A3 getc  
+L 0x576C fgetc  
+L 0x579C ungetc  
+L 0x57F0 fflush  
+L 0x58BF pide_buffer  
+L 0x5925 rename  
+L 0x59A2 unlink  
+L 0x59E5 lseek  
+L 0x5B3B write  
+L 0x5CA5 read  
+L 0x5ECE lee_del_teclado  
+L 0x5F59 close  
+L 0x5FB7 creat  
+L 0x602E open  
+L 0x60B2 es_dispositivo  
+L 0x60C6 nombre_a_fcb  
+L 0x61B7 trozo_de_nombre  
+L 0x6253 que_dispositivo  
+L 0x6300 mismo_nombre  
+L 0x632D fcb_de  
+L 0x6355 suelta_fcb  
+L 0x6381 fcb_nuevo  
+L 0x63D8 kbhit  
+L 0x63ED getch  
+L 0x6401 mira_control_c  
+L 0x657C free  
+L 0x6683 alloc  
+L 0x675F sbrk  
+L 0x679E ejecuta_cargado  Se copia aparte: lee el programa nuevo sobre el viejo y salta a 0x0100
+L 0x67DD cambia_trozos  
+L 0x67EE qsort  
+L 0x6879 qsort_cambia  
+L 0x68D2 tolower  
+L 0x68DB toupper  
+L 0x68E4 strlen  
+L 0x68F6 strcpy  
+L 0x6921 copia_memoria  BC bytes de HL a DE
+L 0x6931 rellena_memoria  DE bytes desde HL con C
+L 0x6940 largo_guarda  
+L 0x694F largo_mete  
+L 0x695E largo_resto  
+L 0x6990 largo_divide  
+L 0x69BC largo_division  
+L 0x6A08 largo_divide_sin_signo  
+L 0x6A16 largo_multiplica  
+L 0x6A78 largo_suma_en  
+L 0x6A98 largo_compara  
+L 0x6AAA largo_compara_sin_signo
+L 0x6AB3 largo_comparado
+L 0x6AC0 largo_compara_bytes  
+L 0x6AD6 largo_cambia_signo  
+L 0x6AEC compara_bc_con_signo  HL con BC: acarreo si HL es menor
+L 0x6AFA compara_con_signo  HL con DE: acarreo si HL es menor
+L 0x6B08 divide  HL entre DE, con signo; el resto, en DE
+L 0x6B2E divide_sin_signo  HL entre DE; el resto, en DE
+L 0x6B4F multiplica  HL por DE
+L 0x6B6F mete_en_pila  
+L 0x6B8E saca_de_pila La palabra que esta tan honda en la pila como dicen los dos bytes de detras de la llamada
+D 0x0103 0x0105 error_de_disco_ultimo  Lo que apunto error_de_disco
+D 0x41BC 0x41D0 ruidos Las diez rutinas de ruido
+L 0x0100 arranque
+L 0x3F0A vdp_estado_bis
+L 0x43AD elige_color
+L 0x43B8 situa El cursor en la columna HL y el renglon DE
+L 0x4469 orden_vdp Los 15 registros de una orden de copiar, desde HL
+L 0x45C3 copia_a_vram
+L 0x45D8 copia_de_vram
+L 0x49B9 devuelve_letra De la biblioteca de MSX-C: lee la linea de ordenes
+L 0x4A16 salta_blancos
+L 0x6427 putch
+L 0x67CD bdos La funcion A de MSX-DOS
+L 0x68C4 max
+L 0x68CB min
+L 0x6A74 largo_suma
+L 0x6B23 valor_absoluto
+L 0x6B26 cambia_signo
+L 0x6B63 mete_en_pila_6
+L 0x6B69 mete_en_pila_4
+L 0x6B7C pila_10
+L 0x6B82 pila_6
+L 0x6B88 pila_4

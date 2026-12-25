@@ -1,0 +1,28 @@
+0x0100   # el arranque: MSX-DOS carga el fichero aqui y salta
+!skip 0xBEFC 2   # saca_de_pila: detras de cada llamada va, en linea, la distancia en la pila
+!tabla 0x8824 10   # los diez ruidos del altavoz: jp (hl) con el numero de HL
+0x0127   # su direccion se carga en 0x0110: de ahi se copia o se llama: error_de_disco
+0x724E   # ninguna instruccion la llama ni la nombra
+0x725A   # ninguna instruccion la llama ni la nombra
+0x725D   # ninguna instruccion la llama ni la nombra
+0x82E3   # ninguna instruccion la llama ni la nombra
+0x8541   # ninguna instruccion la llama ni la nombra: punto_encima
+0x8554   # ninguna instruccion la llama ni la nombra: lee_punto
+0x8BC6   # ninguna instruccion la llama ni la nombra: copia_de_pantalla
+0x8CA5   # ninguna instruccion la llama ni la nombra: vdp_paleta_0
+0x8CB6   # ninguna instruccion la llama ni la nombra: espera_cuadros
+0x8CD8   # ninguna instruccion la llama ni la nombra: vram_pon_byte
+0x8E4C   # ninguna instruccion la llama ni la nombra
+0x8E66   # ninguna instruccion la llama ni la nombra: m_nada_2
+0x8F96   # su direccion se carga en 0x8E80: de ahi se copia o se llama: m_cuadro
+0xA1BD   # ninguna instruccion la llama ni la nombra: al_acabar
+0xA3D1   # su direccion se carga en 0xA709: de ahi se copia o se llama: compara_cadenas_indirecto
+0xB73D   # ninguna instruccion la llama ni la nombra: kbhit
+0xB752   # ninguna instruccion la llama ni la nombra: getch
+0xB78C   # ninguna instruccion la llama ni la nombra
+0xBB03   # su direccion se carga en 0xA8C2: de ahi se copia o se llama: ejecuta_cargado
+0xBB42   # ninguna instruccion la llama ni la nombra: cambia_trozos
+0xBBDE   # su direccion se carga en 0xBBC9: de ahi se copia o se llama: qsort_cambia
+0xBD66   # ninguna instruccion la llama ni la nombra: largo_divide_sin_signo
+0xBE08   # ninguna instruccion la llama ni la nombra: largo_compara_sin_signo
+0xBEFC   # ninguna instruccion la llama ni la nombra: saca_de_pila

@@ -1,0 +1,135 @@
+# DNG.COM: las torres y las mazmorras, en primera persona. Los nombres y los comentarios son nuestros.
+L 0x373E principal argv[1] es el numero de la ficha, de 0 a 4; argv[2], 4 si es una torre y 5 si es una mazmorra
+L 0x38F6 orden_atacar A
+L 0x3907 orden_montar B: aqui no hay nada que montar
+L 0x3928 orden_entrar E: aqui no
+L 0x3939 orden_despegar L: aqui no
+L 0x3951 orden_ofrecer O: aqui no hay a quien
+L 0x3979 orden_guardar Q: aqui no se puede
+L 0x399F orden_hablar T: no contesta nadie
+L 0x39C4 orden_robar S: nada
+L 0x39EA orden_abrir U: no hay puertas de llave
+L 0x3A15 orden_disparar F: aqui no
+L 0x3A27 haz_orden Reparte la tecla A entre las ordenes
+L 0x3AE7 orden_antorcha I: gasta una; 150 turnos de luz
+L 0x3B53 aqui_no_se_puede
+L 0x3B6A baja_en_mazmorra
+L 0x3B85 baja_en_torre Del primer piso, al mundo
+L 0x3BA9 orden_bajar D: por la escalera
+L 0x3BDB sube_en_mazmorra Del primer piso, al mundo
+L 0x3BFD sube_en_torre
+L 0x3C16 orden_subir_escalera K
+L 0x3C58 pon_rumbo El letrero de abajo
+L 0x3C95 pon_piso El letrero de arriba
+L 0x3CDB raya_izquierda La esquina vertical de la pared de la izquierda, a la distancia HL
+L 0x3D2C raya_derecha
+L 0x3D82 pared_izquierda
+L 0x3E1D pared_derecha
+L 0x3EC2 pared_de_frente
+L 0x3F6A escalera_que_sube
+L 0x3F91 escalera_que_baja
+L 0x3FB8 puerta_izquierda
+L 0x40F3 puerta_derecha
+L 0x4234 puerta_de_frente
+L 0x42D8 hueco_izquierdo
+L 0x4380 hueco_derecho
+L 0x4432 pinta_pasillo Hasta cinco casillas hacia delante; luego, de lejos a cerca, los cofres y los monstruos
+L 0x4676 pinta_todo Sin luz no se ve nada; la antorcha se gasta un poco cada vez
+L 0x46C9 dana Quita DE de vida al monstruo HL
+L 0x4795 ataca
+L 0x4835 monstruo_en El que esta en (A, E) y en este piso; -1 si no hay
+L 0x4889 quita_monstruo
+L 0x48EF nace_monstruo En una casilla vacia del piso; cuanto mas hondo, mas clases
+L 0x49AA acierta_el_monstruo De 1 a 77 mas 4 por piso
+L 0x4A19 apaga_la_antorcha
+L 0x4A37 gremlin_come 100 raciones
+L 0x4A69 duerme_al_jugador
+L 0x4A93 ataca_el_monstruo Una de cada cuatro veces usa su mana, si la tiene
+L 0x4B3F guarda_posicion
+L 0x4B5D mueve_monstruo
+L 0x4C8A turno_de_los_monstruos
+L 0x4CC1 suena_la_trampa
+L 0x4CE7 no_se_puede_mover
+L 0x4CFC adelante Al pisar puede haber una trampa: mata, si no hay herramientas
+L 0x4DB3 atras
+L 0x4E03 gira_a_la_izquierda
+L 0x4E33 gira_a_la_derecha
+L 0x4E63 orden_andar
+L 0x4E8C pide_cifra
+L 0x4EB6 pide_cifra_quieta
+L 0x4F3C tecla_con_plazo
+L 0x50E4 duerme
+L 0x52F1 hechizo_proyectil La inteligencia, de dano
+L 0x55D4 orden_hiperespacio H: aqui no
+L 0x55E9 orden_saltar J: el jugador salta, y nada mas
+L 0x569F orden_pasar
+L 0x5E62 orden_desconocida
+L 0x65CF nada_4
+L 0x6611 recupera_ficha
+L 0x661D guarda_ficha_en_vram
+L 0x6A0A x_de_al_lado
+L 0x6A4B y_de_al_lado
+L 0x6B0C escribe Un texto donde este el cursor
+L 0x6B4F pide_disco_de_personajes
+L 0x6BAA pide_disco_del_juego
+L 0x6C04 musica_del_mundo
+L 0x6CD0 pasa_a_gen
+L 0x6CEB pasa_a_end
+L 0x6D06 casilla_de_mazmorra El piso, de 16 x 16, tiene 256 bytes
+L 0x6D2C dice_que_sube
+L 0x6D57 dice_que_baja
+L 0xAEAE absoluto
+L 0x80D1 toca_un_paso
+D 0x6DE4 0x6DEE rumbo_dx
+D 0x6DEE 0x6DF8 rumbo_dy
+D 0x6DF8 0x6E0A esquinas_x
+D 0x6E0A 0x6E1C esquinas_y
+D 0x48E1 0x48EF clases_que_nacen Siete parejas
+D 0x3C45 0x3C47 distancia_que_se_pinta
+D 0x3C53 0x3C55 hasta_donde_se_ve
+L 0x5751 pon_punto_de_plano
+L 0x5BDB renglones_de_tabla
+L 0x62D1 quita_lista
+L 0x7AA8 llama_bios_teclado
+L 0x80CA musica_ninguna
+L 0x80D2 salta_a_m_carga
+L 0x80D5 salta_a_m_calla
+L 0x80D8 salta_a_m_lee
+L 0x80DB salta_a_m_toca
+L 0x80DE salta_a_m_quita
+L 0xAEA7 min
+L 0x7469 paleta_del_mundo La de OUT.COM: aqui no la llama nadie
+L 0x7A22 siembra
+L 0x65C3 nada_5
+D 0x36FF 0x3709 ficheros_de_fichas
+D 0x6E1C 0x6E30 nombres_de_armas
+D 0x6E7F 0x6E8D nombres_de_armaduras
+D 0x6EBC 0x6ED0 nombres_de_hechizos
+D 0x6F22 0x6F42 nombres_de_objetos
+D 0x6FC5 0x6FCF nombres_de_rumbos
+D 0x6FE8 0x6FF2 nombres_de_giros
+D 0x701F 0x7023 nombres_de_sexos
+D 0x702F 0x7037 nombres_de_oficios
+D 0x704D 0x7055 nombres_de_razas
+D 0x7072 0x707E nombres_de_atributos
+D 0x709E 0x70CE nombres_de_monstruos_del_mundo Los de OUT.COM: aqui no los usa nadie
+D 0x718D 0x7197 nombres_de_transportes
+D 0x71B7 0x71C5 nombres_de_sitios
+D 0x71EE 0x720A nombres_de_pueblos
+D 0x727D 0x7299 nombres_de_ciudades
+D 0x72E2 0x72FE nombres_de_castillos
+D 0x733D 0x7353 nombres_de_planetas
+D 0x7396 0x73B4 nombres_de_monstruos
+D 0x7505 0x7509 centro_de_las_escaleras La altura del centro, segun la distancia
+D 0x7509 0x7511 punteros_de_escaleras La que sube, la que baja y otras dos figuras a lineas: 15 a 18
+D 0x7511 0x7521 sitio_de_la_figura Donde se pinta, segun el tamano
+D 0x74C8 0x7505 trazos_de_escaleras Parejas x, y: 0x7E empieza otra linea y 0x7F acaba
+# --- las reglas, a la cabeza de cada rutina
+B 0x373E Las torres se suben y las mazmorras se bajan: 16 pisos de 16 x 16. Se empieza siempre en (5, 5), mirando al este.
+B 0x3AE7 La antorcha se gasta en 150 repintados. Sin luz se puede andar igual; solo que no se ve.
+B 0x4432 Cinco casillas de fondo. Una casilla es pared si tiene el bit 7: 0x80, pared; 0xC0, puerta; 0xE0, puerta secreta, que se pinta como pared y se pasa. 0x10, escalera que sube; 0x20, la que baja; 0x40, cofre.
+B 0x4795 Acierta si azar(0, 127) es menor que la agilidad, y quita 2 x arma + fuerza / 4.
+B 0x48EF Un sitio al azar del piso: si es pasillo vacio, nace un monstruo de una de siete parejas de clases; la pareja n solo a partir del piso 2n. Vida: 24 + 16 x pareja + 8 x piso. Hasta 32 en toda la torre.
+B 0x49AA De 1 a 77, mas 4 por cada piso.
+B 0x4A93 Uno de cada cuatro ataques es una mana: la 6 y la 12 (cubo gelatinoso y lich) apagan la antorcha; la 10, el gremlin, se come 100 raciones; la 9 y la 14 (reptador de carrona y balron) duermen.
+B 0x4CFC Al avanzar, si azar(0, 255) no pasa del numero del piso, se cae en una trampa: se muere, o se gasta una herramienta. Solo al avanzar: retrocediendo no se mira.

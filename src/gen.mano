@@ -1,0 +1,95 @@
+# GEN.COM: el menu, la creacion del personaje y la eleccion del que va a jugar. Los nombres y los comentarios son nuestros.
+L 0x02BB principal Pide el disco de los personajes, comprueba que se deja escribir y ensena el menu
+L 0x0557 pide_disco_de_personajes
+L 0x05B2 pide_disco_del_juego
+L 0x060E marco_de_fuera Las lineas negras que redondean las esquinas del marco
+L 0x0748 marco
+L 0x07FB limpia_marco
+L 0x083E menu_principal A, B o Q; la Q no esta en el menu y no hace nada
+L 0x090A busca_personajes Mira cuales de los cuatro ficheros estan en el disco y lee sus nombres
+L 0x0972 hueco_libre El primer sitio sin personaje, o -1
+L 0x0995 lista_personajes
+L 0x09DC elige_cual_borrar
+L 0x0B4C pinta_atributo
+L 0x0B74 elige_raza Humano, +5 inteligencia; elfo, +5 agilidad; enano, +5 fuerza; bobbit, +10 sabiduria y -5 fuerza
+L 0x0D14 elige_sexo Hombre, +10 aguante; mujer, +10 carisma
+L 0x0E25 elige_oficio Guerrero, +10 fuerza y agilidad; clerigo, +10 sabiduria; mago, +10 inteligencia; ladron, +10 agilidad
+L 0x0FB0 pide_nombre Hasta diez letras
+L 0x1096 titulo_de_la_creacion
+L 0x10BF pitido
+L 0x10C5 pregunta_guardar
+L 0x111D borra_flechas
+L 0x1149 pon_flechas
+L 0x1165 baja_atributo No baja de 10
+L 0x1198 sube_atributo No pasa de 25, y hacen falta puntos por repartir
+L 0x11D4 atributo_de_arriba
+L 0x11E8 atributo_de_abajo
+L 0x120F pantalla_atributos
+L 0x1448 no_se_ha_podido_grabar
+L 0x14CC crea_personaje 30 puntos que repartir; 400 de vida, de comida y de dinero, en la casilla (20, 20) del ano 1423 a. C.
+L 0x3568 fichero_a_vram
+L 0x35E6 carga_dibujos MSXTILES, SKULL y DG, a la VRAM: los otros programas ya los encuentran ahi
+L 0x3638 empieza_partida Copia la partida elegida a la VRAM, desde la 0x1C000: asi la recibe OUT.COM
+L 0x36DB elige_personaje
+L 0x3879 marco_del_juego
+L 0x39F5 espera_orden
+L 0x3A11 dice Una linea de los mensajes, y pasa a la siguiente
+L 0x3A39 escribe
+L 0x3A3F otra_linea
+L 0x3A61 nada
+L 0x3C62 vacia_partida El fichero PLAYERn.U2, con 7.680 ceros
+L 0x3CA4 pasa_a_out
+L 0x40A5 letra_a_control
+L 0x40B1 llama_bios_teclado
+L 0x42B1 pon_texto El texto HL, del color E. Cambia hiragana y katakana, salvo entre arrobas
+L 0x45EE vram_direccion
+D 0x014A 0x015A nombre
+D 0x015A 0x015C sexo
+D 0x015C 0x015E oficio
+D 0x015E 0x0160 raza
+D 0x0160 0x0162 epoca
+D 0x0162 0x0164 atributos Fuerza, agilidad, aguante, carisma, sabiduria e inteligencia
+D 0x0164 0x0166 agilidad
+D 0x0166 0x0168 aguante
+D 0x0168 0x016A carisma
+D 0x016A 0x016C sabiduria
+D 0x016C 0x016E inteligencia
+D 0x016E 0x0170 vida
+D 0x0170 0x0172 comida
+D 0x0172 0x0174 experiencia
+D 0x0174 0x0176 dinero
+D 0x0176 0x0177 x_guardada
+D 0x0177 0x0178 y_guardada
+D 0x017A 0x017B terreno
+D 0x017B 0x017D con_ruido
+D 0x017D 0x017F transporte
+D 0x017F 0x0181 arma
+D 0x0181 0x0183 armadura
+D 0x0183 0x0185 hechizo
+D 0x0185 0x0199 armas
+D 0x0199 0x01A7 armaduras
+D 0x01A7 0x01BB hechizos
+D 0x01BB 0x01DB objetos
+D 0x01DB 0x01DD antorchas
+D 0x01DD 0x01DF llaves
+D 0x01DF 0x01E1 herramientas
+D 0x01E1 0x01E3 planeta
+D 0x01E3 0x01E5 cuantos_han_nacido
+D 0x01E5 0x01E7 semilla_guardada
+D 0x01E7 0x01E9 bendicion
+D 0x01E9 0x01EB turnos
+D 0x01EB 0x01ED turnos_por_10000
+D 0x01ED 0x01EF cuantos_personajes
+D 0x01EF 0x022F nombres_en_el_disco
+D 0x022F 0x0231 error_de_escritura
+D 0x0231 0x0239 hay_personaje
+D 0x0239 0x0241 nombres_de_razas
+D 0x0258 0x0260 nombres_de_oficios
+D 0x027C 0x0286 ficheros_de_fichas
+D 0x0B30 0x0B32 puntos_por_repartir
+L 0x4027 siembra
+D 0x3564 0x3566 arg_de_out El numero de la ficha, en letra
+# --- las reglas, a la cabeza de cada rutina
+B 0x02BB Lo primero que se ve pide un disco de personajes formateado; el del juego tambien vale.
+B 0x3638 La partida, 15 bloques de 512 bytes, pasa del fichero a la VRAM desde la 0x1C000. Los bloques: 0, la ficha; del 1 al 14, lo que anda por cada epoca y cada planeta.
+B 0x35E6 El 128 es la fila de los dibujos en la segunda pagina: ahi los encuentran OUT.COM y DNG.COM.

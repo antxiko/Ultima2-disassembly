@@ -1,0 +1,799 @@
+# original, como se ve en la pantalla	espanol	ingles
+MSX-C ver 1.1 CK	MSX-C ver 1.1 CK	MSX-C ver 1.1 CK
+Ultima  II	Ultima  II	Ultima  II
+The Revenge of the Enchantress	La venganza de la Hechicera	The Revenge of the Enchantress
+Copyright 1982	Copyright 1982	Copyright 1982
+by Richard A.Garriott	de Richard A. Garriott	by Richard A. Garriott
+Translation work	Traducción	Translation work
+by JH1NRR/DeskTop Inc.	de JH1NRR/DeskTop Inc.	by JH1NRR/DeskTop Inc.
+Co-work by Super Station Inc.	Con la colaboración de Super Station Inc.	Co-work by Super Station Inc.
+Produced by Newtopia planning	Producido por Newtopia planning	Produced by Newtopia planning
+Presented by Ponycanyon Inc.	Presentado por Ponycanyon Inc.	Presented by Ponycanyon Inc.
+origin.bin	origin.bin	origin.bin
+title2.dif	title2.dif	title2.dif
+title2.bin	title2.bin	title2.bin
+rb	rb	rb
+ULTIMA and LORD BRITISH	ULTIMA y LORD BRITISH	ULTIMA and LORD BRITISH
+are registered	son marcas	are registered
+trademarks of Richard Garriott	registradas de Richard Garriott	trademarks of Richard Garriott
+and Origin Systems, Inc.	y de Origin Systems, Inc.	and Origin Systems, Inc.
+MSX Conversion by DeskTop Inc.	Versión para MSX de DeskTop Inc.	MSX Conversion by DeskTop Inc.
+gen.com	gen.com	gen.com
+ウルティマ ディスクを ドライブ1に いれ、	Mete el disco de Ultima en la unidad 1	Put the Ultima disk in drive 1
+スペースキーを おしてください !	¡y pulsa la barra espaciadora!	and press the space bar!
+Presents...	Presenta...	Presents...
+font.bin	font.bin	font.bin
+con	con	con
+*:|out	*:|out	*:|out
+<*:|	<*:|	<*:|
+bad temporary drive 	unidad temporal errónea 	bad temporary drive 
+r	r	r
+can't open: 	no se puede abrir: 	can't open: 
+can't make: 	no se puede crear: 	can't make: 
+execl: progname is missing	execl: falta el nombre del programa	execl: progname is missing
+Can't exec: 	No se puede ejecutar: 	Can't exec: 
+CON	CON	CON
+LST	LST	LST
+PRN	PRN	PRN
+AUX	AUX	AUX
+NUL	NUL	NUL
+ULT?????MCP	ULT?????MCP	ULT?????MCP
+ULT2	ULT2	ULT2
+ULT23	ULT23	ULT23
+ULT6	ULT6	ULT6
+ULT7	ULT7	ULT7
+ULT12R	ULT12R	ULT12R
+ULT17	ULT17	ULT17
+ULT1	ULT1	ULT1
+ULT16R	ULT16R	ULT16R
+ULT21	ULT21	ULT21
+ULT20	ULT20	ULT20
+Human	Humano	Human
+Elf	Elfo	Elf
+Dwarf	Enano	Dwarf
+Bobbit	Bobbit	Bobbit
+Fighter	Guerrero	Fighter
+Cleric	Clérigo	Cleric
+Wizard	Mago	Wizard
+Thief	Ladrón	Thief
+inuse.u2	inuse.u2	inuse.u2
+player1.u2	player1.u2	player1.u2
+player2.u2	player2.u2	player2.u2
+player3.u2	player3.u2	player3.u2
+player4.u2	player4.u2	player4.u2
+キャラクタ-ディスクをドライブ1にいれてください	Mete el disco de los personajes en la unidad 1	Put the character disk in drive 1
+はじめて プレイするときは、	Si juegas por primera vez,	If this is your first game,
+フォ-マットしたディスクを 	mete un disco formateado 	put a formatted disk
+ドライブ1に いれてください	en la unidad 1	in drive 1
+ディスクの いれかえが おわったら	Cuando hayas cambiado el disco,	When you have changed the disk,
+スペ-スキ-を おしてください	pulsa la barra espaciadora	press the space bar
+ ドライブに いれたディスクは、	 No saques de la unidad el disco	 Do not take the disk out
+ しじが あるまで いれかえないで ください	 hasta que se te diga	 until you are told to
+ディスクに ライトプロテクトが かかっています!	¡El disco está protegido contra escritura!	The disk is write-protected!
+ディスクライトプロテクトを かいじょして	Quita la protección del disco	Remove the write protection
+スペースキーを おしてください	y pulsa la barra espaciadora	and press the space bar
+キャラクターディスクを	Mete el disco de los personajes	Put the character disk
+ドライブ1に いれて	en la unidad 1	in drive 1
+ウルティマディスクを	Mete el disco de Ultima	Put the Ultima disk
+*** Ultima II ***	*** Ultima II ***	*** Ultima II ***
+くらく、ふかい ダンジョンから	De las oscuras y hondas mazmorras	From the dark, deep dungeons
+はるかなる うちゅうへ	al lejano espacio	to far-off space
+a) キャラクターさくせい	a) Crear un personaje	a) Create a character
+b) ゲームスタート	b) Empezar la partida	b) Start the game
+どちらに しますか?: 	¿Qué eliges?: 	Which one?: 
+) 	) 	) 
+ キャラクターの おきかえ 	 Cambiar un personaje por otro 	 Replace a character 
+これいじょう とうろく できません!!	¡¡No caben más personajes!!	No more characters can be kept!!
+もし、あたらしいキャラクターで おきかえたい ときは	Si quieres poner uno nuevo en lugar de otro,	To replace one with a new character,
+その ばんごうを にゅうりょく してください	escribe su número	type its number
+その ばあいは ふるい キャラクター は きえます	El personaje viejo se borrará	The old character will be erased
+ESCキーを おせば おきかえを ちゅうしして	Con ESC se cancela el cambio	Press ESC to cancel
+もとの メインメニューに もどります	y se vuelve al menú principal	and go back to the main menu
+しゅつべつの せんたく:	Elige la raza:	Choose your race:
+a) Human(にんげん)	a) Human (humano)	a) Human
+b) Elf(エルフ)	b) Elf (elfo)	b) Elf
+c) Dwarf(ドワーフ)	c) Dwarf (enano)	c) Dwarf
+d) Bobbit(ボビット)	d) Bobbit (bobbit)	d) Bobbit
+しゅべつ:	Raza:	Race:
+せいべつの せんたく:	Elige el sexo:	Choose your sex:
+a)<81>Male(オトコ)	a) Male (hombre)	a) Male
+b)<81>Female(オンナ)	b) Female (mujer)	b) Female
+せいべつ:	Sexo:	Sex:
+Male(おとこ)	Male (hombre)	Male
+Female(おんな)	Female (mujer)	Female
+しょくぎょうの せんたく:	Elige el oficio:	Choose your profession:
+a) Fighter(せんし)	a) Fighter (guerrero)	a) Fighter
+b) Cleric(そうりょ)	b) Cleric (clérigo)	b) Cleric
+c) Wizard(まじゅつし)	c) Wizard (mago)	c) Wizard
+d) Thief(とうぞく)	d) Thief (ladrón)	d) Thief
+しょくぎょう:	Oficio:	Profession:
+そのキャラクターの なまえは? :	¿Cómo se llama? :	What is its name? :
+ キャラクターの さくせい 	 Crear un personaje 	 Create a character 
+ほぞんしますか? (Y-N) 	¿Lo guardas? (Y-N) 	Save it? (Y-N)
+Yes	Sí	Yes
+のこっている のうりょくポイント:	Puntos que quedan por repartir:	Ability points left:
+Strength(つよさ)......10	Strength (fuerza)......10	Strength......10
+Agility(すばやさ).....10	Agility (agilidad).....10	Agility.....10
+Stamina(たいりょく).....10	Stamina (aguante).....10	Stamina.....10
+Charisma(みりょく).....10	Charisma (carisma).....10	Charisma.....10
+Wisdom(けんめいさ)......10	Wisdom (sabiduría)......10	Wisdom......10
+Intelligence(ちりょく).10	Intelligence (inteligencia).10	Intelligence.10
+じょうげの カーソルキーで のうりょくを えらび	Con las flechas de arriba y abajo se elige el atributo	Choose an ability with the up and down arrows
+みぎひだりの カーソルキーで のうりょく	y con las de derecha e izquierda	and use the right and left arrows
+ポイントを かげんします	se suben o se bajan sus puntos	to raise or lower its points
+せっていが しゅうりょうしたら	Cuando esté todo a tu gusto,	When you are done,
+スペースキーを おします	pulsa la barra espaciadora	press the space bar
+ちゅうだんするときは ESCキーを おせば	Para dejarlo, con ESC	To give up, press ESC
+さいしょの メインメニューに もどります	se vuelve al menú principal	to go back to the main menu
+キャラクターの かきこみに しっぱいしました	No se ha podido grabar el personaje	The character could not be written
+ドライブ1に キャラクターディスクを いれて	Mete el disco de los personajes en la unidad 1	Put the character disk in drive 1
+リターンキーを おしてください	y pulsa RETURN	and press RETURN
+msxtiles.bin	msxtiles.bin	msxtiles.bin
+skull.bin	skull.bin	skull.bin
+dg.bin	dg.bin	dg.bin
+しばらく おまちください	Espera un momento	Please wait a moment
+ キャラクターの せんたく 	 Elegir personaje 	 Choose a character 
+まず、キャラクターを さくせい してください	Primero tienes que crear un personaje	First you must create a character
+リターンキーを おせば キャラクターを	Con RETURN se crea	Press RETURN to create
+さくせい します メインメニューに もどるときには	uno. Para volver al menú principal,	one. To go back to the main menu,
+ESCキーを おします	pulsa ESC	press ESC
+きぼうする キャラクターを 	Elige el personaje que quieras 	Choose the character you want
+すうじで えらんで ください	con su número	by its number
+ESCキーで メインメニューに もどります	Con ESC se vuelve al menú principal	ESC goes back to the main menu
+out.com	out.com	out.com
+a:$$$.sub	a:$$$.sub	a:$$$.sub
+_:|out	_:|out	_:|out
+can't expand	no se puede expandir	can't expand
+can't open: stderr	no se puede abrir: stderr	can't open: stderr
+CON:	CON:	CON:
+can't open:	no se puede abrir:	can't open:
+nul:	nul:	nul:
+axi:	axi:	axi:
+rdr:	rdr:	rdr:
+axo:	axo:	axo:
+pun:	pun:	pun:
+prn:	prn:	prn:
+lst:	lst:	lst:
+con:	con:	con:
+JH1NRR	JH1NRR	JH1NRR
+JF2AJA	JF2AJA	JF2AJA
+EFEFEF	EFEFEF	EFEFEF
+たいまつを ともす--	Encender una antorcha--	Light a torch--
+できない!	¡No se puede!	You can't!
+かぎを てにいれた	Has conseguido llaves	You got keys
+どうぐを てにいれた	Has conseguido una herramienta	You got a tool
+を てにいれた	: lo has conseguido	: you got it
+HELMを てにいれた	Has conseguido un YELMO	You got a HELM
+たいまつを てにいれた	Has conseguido antorchas	You got torches
+ミナクスは どこかに いった?!?	¡¿Adónde se ha ido Minax?!	Where did Minax go?!?
+に 	a 	to
+の	de	of
+ダメージを あたえた!	de daño	damage done!
+を やっつけた!	: ¡vencido!	defeated!
+を はずした	: has fallado	: you missed
+で こうげき!	: ¡al ataque!	: attack!
+はずれた!	¡Ha fallado!	Missed!
+しばりの	Estás bajo un hechizo	You are under
+ まじゅつに かかった!!	 que te ata las manos	 a binding spell!!
+こうげき--	Atacar--	Attack--
+に のった!	: ¡has subido!	: you got on!
+のりものから おりよ	Baja antes del vehículo	Get out of your vehicle first
+のれない!	¡No se puede subir!	You can't board it!
+しるしを よむと:	El letrero dice:	The sign says:
+でんせつの じだい!	¡La época de las Leyendas!	The Time of Legends!
+9,000,000B.C.の じだい	La época de 9.000.000 a. C.	The age of 9,000,000 B.C.
+1423 B.C.の じだい	La época de 1423 a. C.	The age of 1423 B.C.
+2008 A.D.の じだい	La época de 2008 d. C.	The age of 2008 A.D.
+2112 A.D.の じだい	La época de 2112 d. C.	The age of 2112 A.D.
+dng.com	dng.com	dng.com
+はいる:	Entrar:	Enter:
+のりもの から おりよ	Baja antes del vehículo	Get out of your vehicle first
+?	?	?
+しゃげき	Disparar	Fire
+--	--	--
+ちゃくりくした	Has aterrizado	You have landed
+ちゃくりく- ここでは できない!	Aterrizar... ¡aquí no se puede!	Land... not here!
+ひこうきで はっしん!!	¡¡El avión despega!!	The plane takes off!!
+BRASS BUTTONが ない!	¡No tienes el BOTÓN DE LATÓN!	You have no BRASS BUTTON!
+はっしん じゅんび!	¡Listos para el lanzamiento!	Ready for launch!
+ロケットは もえつきて しまった	El cohete se ha quemado del todo	The rocket has burnt up
+シャトルで りりく	Despegar con la lanzadera	Launch the shuttle
+きかいてきな こえが きこえる:	Se oye una voz mecánica:	A mechanical voice says:
+「はっしんする ことは できない!」	«¡No se puede despegar!»	"Launch impossible!"
+はっしん-なんだって?	Despegar... ¿qué?	Launch... what?
+Fatal ERROR 11	ERROR fatal 11	Fatal ERROR 11
+ほぞん - 	Guardar - 	Save -
+ゲームないようを	Se guarda	Saving
+ほぞんします...	la partida...	the game...
+ほぞん かんりょう	Partida guardada	Game saved
+ここでは できない!	¡Aquí no se puede!	Not here!
+まあ、おちゃでも のんで<0D>きながに どうぞ	Bueno, tómate un té<0D>y ten paciencia	Well, have some tea<0D>and take your time
+たいどに<0D>だまされては ならぬ!	¡No te dejes engañar<0D>por los modales!	Do not be fooled<0D>by manners!
+むてきキャラを<0D>つくる ほうほうが<0D>あるとか ないとか...	Dicen que hay un modo<0D>de crear un personaje<0D>invencible, o que no lo hay...	They say there is a way<0D>to make an invincible<0D>character, or maybe not...
+JH1NRRを<0D>しっているか?	¿Conoces<0D>a JH1NRR?	Do you know<0D>JH1NRR?
+パソコンつうしんは<0D>たのしいよ!	¡Lo de comunicarse por<0D>ordenador es divertido!	Going on-line with<0D>a computer is fun!
+AKC86321に<0D>たずねるが よい	Pregúntale<0D>a AKC86321	Ask<0D>AKC86321
+かくしコマンドに<0D>たよっては ならぬ!	¡No te fíes<0D>de las órdenes ocultas!	Do not rely<0D>on hidden commands!
+なんじは きみょうなこえを みみにした	Has oído una voz extraña	You have heard a strange voice
+いったい だれなのだろうか....	¿Quién habrá sido?...	Who could it have been?...
+へんじが ない!	¡No contesta nadie!	No answer!
+アントスの しゅくふくを うけた!!	¡¡Has recibido la bendición de Antos!!	You have been blessed by Antos!!
+ようこそ,わがとも	Bienvenido, amigo mío	Welcome, my friend
+50G.P.の きふを うける!	¡Acepto tu ofrenda de 50 monedas!	I accept your offering of 50 G.P.!
+H.P.かいふくさせるぞ!	puntos de vida te devuelvo	hit points I give you back!
+えいへいが いった:	El guardia dice:	The guard says:
+ぜいきんを はらいなさい!	¡Paga tus impuestos!	Pay your taxes!
+どうけしが うたっている:	El bufón canta:	The jester sings:
+ホー ホー ホー!	¡Jo, jo, jo!	Ho ho ho!
+しょうにんが いった:	El mercader dice:	The merchant says:
+わたしの アップルを かいませんか?	¿No me compras la manzana?	Won't you buy my apples?
+せんしが いった:	El guerrero dice:	The fighter says:
+ああ、ざんねん!	¡Ah, qué lástima!	Ah, too bad!
+そうりょが いった:	El clérigo dice:	The cleric says:
+しんじなさい!	¡Ten fe!	Believe!
+まじゅつしが いった:	El mago dice:	The wizard says:
+HEX-E-POO-HEX-ON-YOU	HEX-E-POO-HEX-ON-YOU	HEX-E-POO-HEX-ON-YOU
+かいぞくが いった:	El pirata dice:	The pirate says:
+わたしの とけいを かいませんか?	¿No me compras el reloj?	Won't you buy my watch?
+はなしを する-	Hablar-	Talk-
+-みつかってしまった	-Te han visto	-You have been seen
+-しっぱいした	-Ha fallado	-It failed
+-なにも なかった	-No había nada	-There was nothing
+ぶきを ぬすんだ!	¡Has robado un arma!	You stole a weapon!
+-	-	-
+を みつけた	: lo has encontrado	found
+ぼうぐを ぬすんだ!	¡Has robado una armadura!	You stole some armour!
+しょくりょうを ぬすんだ!	¡Has robado comida!	You stole some food!
+ぬすむ--	Robar--	Steal--
+あける--	Abrir--	Unlock--
+とびらが ひらいた	La puerta se abre	The door opens
+かぎを もっていない!	¡No tienes llave!	You have no key!
+そこには ドアは ない	Ahí no hay ninguna puerta	There is no door there
+スペースキーを おしてください:	Pulsa la barra espaciadora:	Press the space bar:
+-パス	-Paso	-Pass
+-はい	-Sí	-Yes
+-いいえ	-No	-No
+ターン	turnos	turns
+このまま ひょうりゅう して しまうのだろうか?...	¿Te quedarás así, a la deriva?...	Will you drift like this forever?...
+Fuel:	Combustible:	Fuel:
+Xeno:	Xeno:	Xeno:
+Yako:	Yako:	Yako:
+Zabo:	Zabo:	Zabo:
+SUNに あたって しまった!	¡Has chocado con el SOL!	You have hit the SUN!
+うちゅう くうかんの どこかだ	Estás en algún lugar del espacio	You are somewhere in space
+の きどうをまわっている	: estás en su órbita	: you are in its orbit
+HYPERWARPに はいった!	¡Has entrado en el HIPERESPACIO!	You are in HYPERWARP!
+コースを はずれてしまった!	¡Has perdido el rumbo!	You are off course!
+ちゃくりく します!	¡Aterrizamos!	Landing!
+ねんりょうが ない!!	¡¡No queda combustible!!	Out of fuel!!
+HYPERWARPさきの ざひょうは?	¿A qué coordenadas saltas?	Coordinates for the HYPERWARP?
+ Xeno=	 Xeno=	 Xeno=
+ Yako=	 Yako=	 Yako=
+ Zabo=	 Zabo=	 Zabo=
+HYPERWARPの じゅんび...	Preparando el salto...	Preparing for HYPERWARP...
+Left	Izquierda	Left
+Right	Derecha	Right
+Climb	Arriba	Climb
+Dive	Abajo	Dive
+Center	Centro	Center
+ようきゅうが きょひ された!	¡Petición denegada!	Request denied!
+ばくはつ して しまった!!	¡¡Ha explotado!!	It has blown up!!
+なんということだ...	Hay que ver...	My goodness...
+これは なんと いだいな<0D>ゲームだろう?!	¡¿Verdad que este es<0D>un gran juego?!	What a great game<0D>this is!
+ふむふむ...	Ajá...	Hmm...
+せんしの なかにはHELMを<0D>みに つけている ものがいる	Algunos guerreros<0D>llevan puesto un YELMO	Some fighters<0D>wear a HELM
+ひこうきは スカル キーで うごく!	¡Los aviones van con la llave de calavera!	Planes run on skull keys!
+ふなのりは ブルー タッセルを<0D>みにつける!	¡Los marinos llevan<0D>una borla azul!	Sailors wear<0D>a blue tassle!
+まほうつかいは WANDやSTAFF<0D>を もっている!	¡Los magos tienen<0D>VARITA o BASTÓN!	Magic users have<0D>a WAND or a STAFF!
+えいへいが かぎを もっている!	¡Los guardias tienen llaves!	Guards have keys!
+アンクは うちゅうを ひらく!	¡El anj abre el universo!	The ankh opens the universe!
+うちゅうは ブラスボタン<0D>が ひつようだ!	¡Para el espacio hace falta<0D>el botón de latón!	Space needs<0D>the brass button!
+しつもんしないで!<0D>わたしは うそは いわない	¡No me hagas preguntas<0D>y no te diré mentiras!	Ask me no questions<0D>and I will tell no lies
+おうじょが おうさまで<0D>おうさまは スパイだ!	¡La princesa es el rey<0D>y el rey es un espía!	The princess is the king<0D>and the king is a spy!
+じゃあくな ひとびとは<0D>おそろしい ことを する!	¡La gente malvada<0D>hace cosas terribles!	Evil people<0D>do terrible things!
+リングによって ほのうを<0D>とおることが できる!	¡Con el anillo se puede<0D>pasar por las llamas!	With the ring you can<0D>pass through flames!
+ここが どこの ばしょか<0D>どうかは わからない	No sé en qué sitio<0D>estamos	I do not know<0D>what place this is
+わたしには しんじつを はなすしかない!	¡No puedo decir más que la verdad!	I can only tell the truth!
+みずが ながれている まちが ある	Hay una ciudad por la que corre el agua	There is a town where water flows
+きの したの ろうじんに かねを わたせ!	¡Da dinero al viejo que está bajo el árbol!	Give money to the old man under the tree!
+ろうじんが てがかりを もっている	El viejo tiene una pista	The old man has a clue
+アントスに あいに いけば<0D>そのことを はなしてくれる!	¡Si vas a ver a Antos,<0D>te hablará de ello!	If you go and see Antos<0D>he will tell you about it!
+ THE WEAPONS SHOPPE:	 LA TIENDA DE ARMAS:	 THE WEAPONS SHOPPE:
+1-ダガー 2-メイス 3-アックス	1-Daga 2-Maza 3-Hacha	1-Dagger 2-Mace 3-Axe
+4-ボウ   5-ソード	4-Arco   5-Espada	4-Bow   5-Sword
+6-グレートソード7-ライトソード	6-Mandoble 7-Espada de luz	6-Great sword 7-Light sword
+8-フェザー  どれにしますか? 	8-Fáser  ¿Cuál quieres? 	8-Phaser  Which one?
+はい、	Bien: 	All right,
+のねだんは	: su precio es	: its price is
+どうですか?	¿Qué te parece?	What do you say?
+ Y)はい N)いいえ	 Y) Sí N) No	 Y) Yes N) No
+うった!	¡Vendido!	Sold!
+そうですか・・	Ah, vaya...	I see...
+また ごらいてん ください	Vuelve cuando quieras	Please come again
+ THE ARMOUR SHOPPE:	 LA TIENDA DE ARMADURAS:	 THE ARMOUR SHOPPE:
+1-ようふく  2-レザー	1-Ropa  2-Cuero	1-Clothes  2-Leather
+3-チェーン  4-プレート	3-Malla  4-Placas	3-Chain  4-Plate
+5-リフレクト 6-パワー	5-Reflectante 6-De poder	5-Reflect 6-Power
+どれに しますか? 	¿Cuál quieres? 	Which one?
+はい 	Bien: 	All right,
+そうですか?...	¿Ah, sí?...	Is that so?...
+ようこそトランスポートショップへ!	¡Bienvenido a la tienda de transportes!	Welcome to the Transport Shop!
+ここは うまを とりあつかって います	Aquí vendemos caballos	We deal in horses here
+かろやかに おのり ください!	¡Que cabalgues ligero!	Ride lightly!
+そうですか...	Ah, vaya...	I see...
+わたしは おおくの ことを しっている	Yo sé muchas cosas	I know many things
+おかねを くれるなら おしえよう!	¡Si me das dinero, te las cuento!	Give me money and I will tell you!
+いくら はらう? (X100) 	¿Cuánto pagas? (X100) 	How much will you pay? (X100)
+よ	, ...	, ...
+ムセラエフ オルドゥム	Museraef Ordum (lengua inventada)	Museraef Ordum (made-up language)
+1-LIGHT 2-L.D. 3-L.U.	1-LUZ 2-ESC. ABAJO 3-ESC. ARRIBA	1-LIGHT 2-LADDER DOWN 3-LADDER UP
+4-M.M. 5-BLINK 6-KILL	4-PROYECTIL MÁGICO 5-TRASLADO 6-MATAR	4-MAGIC MISSILE 5-BLINK 6-KILL
+ビル イキ ウック..? 	¿Bir iki uk..? (lengua inventada) 	Bir iki uk..? (made-up language)
+は 5つで	: cinco por	: five for
+ルトフェン エヴット? Y) N) 	¿Rutfen evut? Y) N) (lengua inventada) 	Rutfen evut? Y) N) (made-up language)
+グルー グルー!	¡Gulu gulu! (lengua inventada)	Gulu gulu! (made-up language)
+ウグラ オルスン!	¡Ugura orsun! (lengua inventada)	Ugura orsun! (made-up language)
+あなたは まじゅつし では ない!	¡Tú no eres mago!	You are not a wizard!
+ようこそ	Bienvenido, 	Welcome,
+1-LI 2-L.D. 3-L.U.	1-LUZ 2-ESC. ABAJO 3-ESC. ARRIBA	1-LIGHT 2-LADDER DOWN 3-LADDER UP
+4-PA 5-SURF 6-PRAY	4-ATRAVESAR PARED 5-SUPERFICIE 6-REZAR	4-PASSWALL 5-SURFACE 6-PRAY
+どれに します? 	¿Cuál quieres? 	Which one?
+ありがとう ございます!	¡Muchas gracias!	Thank you very much!
+それでは、また あうひまで!!	¡¡Pues hasta que volvamos a vernos!!	Until we meet again, then!!
+あかりを おって いくんだ!	¡Sigue la luz!	Follow the light!
+あなたは そうりょ では ない!	¡Tú no eres clérigo!	You are not a cleric!
+しょくりょう、1パックに つき	Comida: cada paquete,	Food: each pack is
+Y)はい N)いいえ	Y) Sí N) No	Y) Yes N) No
+しゅっぱつして ください!	¡En marcha!	Off you go!
+さかばの マスターが いった:	El tabernero dice:	The bartender says:
+さかばに ようこそ!	¡Bienvenido a la taberna!	Welcome to the pub!
+1)かう, 2)チップ --- 	1) Comprar, 2) Propina --- 	1) Buy, 2) Tip ---
+ここには かわったものが ある!	¡Aquí hay cosas raras!	There are strange things here!
+いくら はらう? 	¿Cuánto pagas? 	How much will you pay?
+ざんねんだが	Lo siento, pero	Sorry, but
+おかねが たりない!	¡no te llega el dinero!	you are short of money!
+G.P.です	monedas	G.P.
+シーフが なにかを ぬすんだ!	¡El ladrón te ha robado algo!	The thief has stolen something!
+にこうげきされた	: te ataca	attacks you
+あたった!	¡Te ha dado!	Hit!
+の ダメージを うけた	de daño has recibido	damage taken
+ついに ミナクスを たおした!<0D>そして、しろは くずれて いった・・・	¡Por fin has vencido a Minax!<0D>Y el castillo se derrumba...	Minax is beaten at last!<0D>And the castle crumbles away...
+たいまつが ともった	La antorcha se ha encendido	The torch is lit
+つうろが あらわれた	Se ha abierto un paso	A passage has appeared
+ちじょうに でた	Has salido a la superficie	You are back on the surface
+どこかに いどうした	Has ido a parar a otro sitio	You have moved somewhere else
+まほう-	Hechizo-	Magic-
+まほうを もっていない!	¡No tienes ese hechizo!	You do not have that spell!
+WANDかSTAFFが ひつよう!	¡Hace falta la VARITA o el BASTÓN!	You need a WAND or a STAFF!
+-たからばこ	-Un cofre	-A treasure chest
+ TRI-LITHIUMを えた	 Has encontrado TRILITIO	 You got TRI-LITHIUM
+-おかねを みつけた	-Has encontrado dinero	-You found some money
+とる	Coger	Get
+HYPER-なに?	HIPER... ¿qué?	HYPER-what?
+ジャンプする.....	Saltar.....	Jump.....
+まほうを そうびする:	Preparar un hechizo:	Ready a spell:
+をそうびした	: preparado	: ready
+じかんを とめる	Parar el tiempo	Negate time
+コインを こすって じかんを とめた	Frotas la moneda y el tiempo se para	You rub the coin and time stops
+-なに?	-¿Qué?	-What?
+アイテムが ない!	¡No tienes ese objeto!	You do not have the item!
+どうも ありがとう	Muchas gracias	Thank you very much
+クイックソードを あげよう!	¡Te daré la espada rápida!	I will give you the quick sword!
+リングを あげよう!	¡Te daré el anillo!	I will give you the ring!
+リングを うけとって きなさい!	¡Ve y recibe el anillo!	Go and receive the ring!
+これを もっていけ!!	¡¡Llévate esto!!	Take this with you!!
+ALAKAZAM!	ALAKAZAM!	ALAKAZAM!
+おかねを さしだす-	Ofrecer dinero-	Offer money-
+いくら?(*100)	¿Cuánto? (*100)	How much? (*100)
+だれに?	¿A quién?	To whom?
+パス	Paso	Pass
+ぶきを じゅんびする:	Preparar un arma:	Ready a weapon:
+を そうびした	: preparado	: ready
+は、	: 	:
+あなたの きびんさ が	tu agilidad	your agility
+たりないので、そうびできない!	no llega, ¡no puedes llevarlo!	is too low, you can't use it!
+HELMによる ながめ	La vista que da el YELMO	The view from the HELM
+みわたすにはHELMがひつよう!	¡Para ver a lo lejos hace falta un YELMO!	You need a HELM to look around!
+ぼうぐを そうびする:	Ponerse una armadura:	Wear armour:
+は つよさが	: tu fuerza	: your strength
+ほこうちゅうだ!	¡Ya vas a pie!	You are already on foot!
+おりることは できない!	¡No te puedes bajar!	You can't get off!
+おりる	Bajar	Get off
+ここに のこすことは できない!	¡Aquí no se puede dejar!	You can't leave it here!
+さけぶ.....	Gritar.....	Yell.....
+ More 	 Más 	 More 
+ステータス	Estado	Status
+ しょじひん  いちらん 	 Lista de lo que llevas 	 Inventory 
+プレーヤー: 	Jugador: 	Player: 
+レベル: 	Nivel: 	Level: 
+ぶき	Arma	Weapon
+ぼうぐ	Armadura	Armour
+まほう	Hechizo	Magic
+たいまつ	Antorchas	Torches
+かぎ	Llaves	Keys
+どうぐ	Herramientas	Tools
+キャラクターをロードしますか?	¿Cargar un personaje?	Load a character?
+ Y)はい N)いいえ 	 Y) Sí N) No 	 Y) Yes N) No
+ゲームの おんがくを	La música del juego	The game music
+onに します	se enciende	goes on
+offに します	se apaga	goes off
+なんだって?	¿Qué dices?	What did you say?
+-タイムドアに はいった!	-¡Has entrado en la puerta del tiempo!	-You have entered the time door!
+どこかの じだいに	Has saltado en el tiempo	You have warped in time
+ タイムワープした	 a alguna época	 to some other age
+は しんでしまった...	ha muerto...	has died...
+ふっかつした!	¡Has resucitado!	You are alive again!
+リングに よって	Gracias al anillo	Thanks to the ring
+フィールドの まじゅつを かわした!	¡esquivas la magia del campo de fuerza!	you dodge the magic of the field!
+フィールドに よって 1000だめーじを うけた!!!	¡¡¡El campo de fuerza te quita 1000 de vida!!!	The field does you 1000 damage!!!
+-- まじゅつが	-- Un hechizo	-- A spell
+ かかっている	 te lo impide	 holds you
+-- うごけない	-- No puedes moverte	-- You can't move
+ そうびする 	 Preparar 	 Ready
+もっていない!	¡No lo tienes!	You don't have it!
+map.dat	map.dat	map.dat
+heap.dat	heap.dat	heap.dat
+heap19.dat	heap19.dat	heap19.dat
+u2tile.bin	u2tile.bin	u2tile.bin
+H.P.:	Vida:	H.P.:
+Food:	Comida:	Food:
+Exp.:	Experiencia:	Exp.:
+Gold:	Oro:	Gold:
+あしを しばる じゅもんだ!	¡Un hechizo que ata los pies!	A spell to bind your feet!
+MAGICAL BOOTSがまもった!	¡Te han protegido las BOTAS MÁGICAS!	The MAGICAL BOOTS protected you!
+てを しばる じゅもんだ!	¡Un hechizo que ata las manos!	A spell to bind your hands!
+MAGICAL CLOAKがまもった!	¡Te ha protegido la CAPA MÁGICA!	The MAGICAL CLOAK protected you!
+MAGIC MISSILE!	¡PROYECTIL MÁGICO!	MAGIC MISSILE!
+ねむりの じゅもんだ!	¡Un hechizo de sueño!	A sleep spell!
+しかし、IDOLが まもった!	¡Pero te ha protegido el ÍDOLO!	But the IDOL protected you!
+しゅくてき ミナクスを はっけんした!<0D>さいごの たたかいの ときが きた!<0D>ミナクスは たちあがり<0D>てを ふりかざした!	¡Has dado con Minax, tu gran enemiga!<0D>¡Ha llegado la hora de la batalla final!<0D>Minax se levanta<0D>¡y alza las manos!	You have found Minax, your arch-enemy!<0D>The time of the final battle has come!<0D>Minax rises to her feet<0D>and lifts her hands!
+ミナクスが さけんだ:	Minax grita:	Minax shouts:
+おろかものよ!きえ うせろ!!	¡Necio! ¡¡Desaparece!!	Fool! Begone!!
+end.com	end.com	end.com
+level	nivel	level
+に のぼった	: has subido	: you climbed
+に おりた	: has bajado	: you went down
+GOLD+	ORO+	GOLD+
+--EXP.+	--EXP.+	--EXP.+
+うで	brazos (sin arma)	arms (no weapon)
+ダガー	daga	dagger
+メイス	maza	mace
+アックス	hacha	axe
+ボウ	arco	bow
+ソード	espada	sword
+グレートソード	mandoble	great sword
+ライトソード	espada de luz	light sword
+フェザー	fáser	phazor
+クイックソード	espada rápida	quick sword
+はだ	piel (sin armadura)	skin (no armour)
+ふく	ropa	clothes
+レザー	cuero	leather
+チェーン	malla	chain
+プレート	placas	plate
+リフレクトスーツ	traje reflectante	reflect suit
+パワー	armadura de poder	power armour
+NONE	NINGUNO	NONE
+LIGHT	LUZ	LIGHT
+DOWN LADDER	ESCALERA ABAJO	DOWN LADDER
+UP LADDER	ESCALERA ARRIBA	UP LADDER
+PASSWALL	ATRAVESAR PARED	PASSWALL
+SURFACE	SUPERFICIE	SURFACE
+PRAYER	REZO	PRAYER
+MAGIC MISSILE	PROYECTIL MÁGICO	MAGIC MISSILE
+BLINK	TRASLADO	BLINK
+KILL	MATAR	KILL
+RING	ANILLO	RING
+WAND	VARITA	WAND
+STAFF	BASTÓN	STAFF
+BOOTS	BOTAS	BOOTS
+CLOAK	CAPA	CLOAK
+HELM	YELMO	HELM
+GEM	GEMA	GEM
+ANKH	ANKH	ANKH
+RED GEM	GEMA ROJA	RED GEM
+SKULL KEY	LLAVE DE CALAVERA	SKULL KEY
+GREEN GEM	GEMA VERDE	GREEN GEM
+BRASS BUTTON	BOTÓN DE LATÓN	BRASS BUTTON
+BLUE TASSLE	BORLA AZUL	BLUE TASSLE
+STRANGE COIN	MONEDA EXTRAÑA	STRANGE COIN
+GREEN IDOL	ÍDOLO VERDE	GREEN IDOL
+TRI-LITHIUM	TRILITIO	TRI-LITHIUM
+West 	Oeste 	West
+East 	Este 	East
+North	Norte	North
+South	Sur	South
+Trun Left 	Girar a la izquierda 	Turn Left
+Turn Right	Girar a la derecha	Turn Right
+Advance   	Avanzar   	Advance
+Retreat   	Retroceder   	Retreat
+ おとこ 	 Hombre 	 Male 
+ おんな 	 Mujer 	 Female 
+せんし	guerrero	fighter
+そうりょ	clérigo	cleric
+まじゅつし	mago	wizard
+とうぞく	ladrón	thief
+にんげん	humano	human
+エルフ	elfo	elf
+ドワーフ	enano	dwarf
+ボビット	bobbit	bobbit
+つよさ	Fuerza	Strength
+すばやさ	Agilidad	Agility
+たいりょく	Aguante	Stamina
+みりょく	Carisma	Charisma
+けんめいさ	Sabiduría	Wisdom
+ちりょく	Inteligencia	Intelligence
+シーモンスター	monstruo marino	sea monster
+オーク	orco	orc
+デーモン	demonio	daemon
+デビル	diablo	devil
+バルロン	balrón	balron
+ミナクス	Minax	Minax
+えいへい	guardia	guard
+どうけし	bufón	jester
+しょうにん	mercader	merchant
+おうじょ	princesa	princess
+おうさま	rey	king
+ファイター	guerrero	fighter
+クレリック	clérigo	cleric
+ウイザード	mago	wizard
+シーフ	ladrón	thief
+トロル	trol	troll
+スケルトン	esqueleto	skeleton
+トレント	ent	trent
+ドラゴンタートル	tortuga dragón	dragon turtle
+ダークナイト	caballero oscuro	dark knight
+ネクロマンサー	nigromante	necromancer
+イビルレンジャー	montaraz maligno	evil ranger
+ファントム	fantasma	phantom
+フリゲート	fragata	frigate
+あし	a pie	on foot
+うま	caballo	horse
+ひこうき	avión	plane
+スペースシャトル	lanzadera espacial	space shuttle
+ちじょう	la superficie	the surface
+むら	un pueblo	a village
+まち	una ciudad	a town
+しろ	un castillo	a castle
+タワー	una torre	a tower
+ダンジョン	una mazmorra	a dungeon
+サインポスト	un letrero	a signpost
+Baradins Towne	Baradins Towne	Baradins Towne
+Le Jester	Le Jester	Le Jester
+Port Bonifice	Port Bonifice	Port Bonifice
+Pirates Harbour	Pirates Harbour	Pirates Harbour
+Jupiter Village	Jupiter Village	Jupiter Village
+New Jester	New Jester	New Jester
+Computer Camp	Computer Camp	Computer Camp
+Tommersville	Tommersville	Tommersville
+Towne Linda	Towne Linda	Towne Linda
+New San Antonio	New San Antonio	New San Antonio
+Mars Towne	Mars Towne	Mars Towne
+Towne Makler	Towne Makler	Towne Makler
+Towne Basko	Towne Basko	Towne Basko
+Castle of Minax	Castillo de Minax	Castle of Minax
+Lord British	Lord British	Lord British
+Ozys Place	Ozys Place	Ozys Place
+Earth	La Tierra	Earth
+Mercury	Mercurio	Mercury
+Venus	Venus	Venus
+Mars	Marte	Mars
+Jupiter	Júpiter	Jupiter
+Saturn	Saturno	Saturn
+Uranus	Urano	Uranus
+Neptune	Neptuno	Neptune
+Pluto	Plutón	Pluto
+X	X	X
+Sun	el Sol	Sun
+レンジャー	montaraz	ranger
+ジャイアントラット	rata gigante	giant rat
+バット	murciélago	bat
+スパイダー	araña	spider
+バーパー	víbora	viper
+ジェラティナスキューブ	cubo gelatinoso	gelatinous cube
+たからばこ	cofre	treasure chest
+ミノタウロス	minotauro	minotaur
+キャリオンクーパ	reptador de carroña	carrion creeper
+グレムリン	gremlin	gremlin
+ワンダリングアイズ	ojos errantes	wandering eyes
+リッチ	lich	lich
+インビジブルシーカー	acechador invisible	invisible seeker
+もういちど かんがえてみよ	Piénsatelo otra vez,	Think again,
+はいる:?	¿Entrar?	Enter?
+しゃげき?	¿Disparar?	Fire?
+ともった	Encendida	Lit
+ここでは できない	Aquí no se puede	Not here
+-なんだって?	-¿Qué dices?	-What did you say?
+のぼる	Subir	Climb
+ Level    	 Nivel    	 Level    
+たいまつは もえつきて しまった	La antorcha se ha consumido	The torch has burnt out
+まっくらだ...なにも みえない	Está todo oscuro... No se ve nada	It is pitch dark... You can't see a thing
+に	a	to
+きずを あたえた!	¡Lo has herido!	You wounded it!
+のダメージを あたえた!	de daño le has hecho	damage done!
+を	a	to
+やっつけた!	¡Vencido!	Defeated!
+を はずした!	: ¡has fallado!	: you missed!
+たいまつを けされた	Te han apagado la antorcha	Your torch has been put out
+グレムリンに しょくりょうを	Un gremlin	A gremlin
+ ぬすまれた	 te ha robado comida	 has stolen your food
+なにか つよい まりょくを かんじた	Has sentido una magia muy fuerte	You feel some strong magic
+に こうげきされた..	: te ataca...	attacks you..
+あぁ!	¡Aaah!	Aah!
+わなに かかった!	¡Has caído en la trampa!	You fell into a trap!
+どうぐに よって まもられた!	¡Te ha salvado una herramienta!	A tool has saved you!
+でんせつのじだい	La oscuridad que cubría	The dark clouds that lay
+をおおっていたあんうん	la época de las Leyendas	over the Time of Legends
+は、ぎんいろの	se ha desvanecido	have vanished,
+いなずまをのこして	dejando tras de sí	leaving behind them
+    きえさった	    relámpagos de plata	    silver lightning
+まじょ ミナクスは	La bruja Minax	The witch Minax
+    たおれ、	    ha caído	    has fallen,
+かのじょの つくりし	y el mundo perverso	and the evil world
+じゃあくの せかいは	que ella creó	she had made
+ともに ほろんだ	ha perecido con ella	has perished with her
+あくの こんげんは	La fuente del mal	The source of evil
+ほうかいし、きょうふの	se ha derrumbado	has crumbled
+じだいは ここに	y la era del terror	and the age of fear
+おわりをつげた	termina aquí	ends here
+しめいを はたした	Has cumplido tu misión	You have done your duty
+きみにねっきょうてきな	y se oye la voz	and the voice of a people
+みんしゅうの こえが	de un pueblo	wild with joy
+きこえる	entusiasmado	can be heard
+きみの いぎょうを	Para celebrar tu hazaña	To praise your great deed
+たたえんとひとびとは	la gente ha venido	they have gathered
+ときをこえてあつまった	de todas las épocas	from every age
+ロードブリティシュ	Lord British	Lord British
+はきみをむかえ、いった	te recibe y dice:	welcomes you and says:
+おお、いくたのこんなん	«Oh, héroe que has	"O hero who has overcome
+をのりこえたゆうしゃよ	vencido tantas penalidades,	so many hardships,
+そなたのなはえいえんに	tu nombre se recordará	your name shall be told
+かたりつがれよう!	para siempre.	for ever and ever!
+さあ、みんしゅうに	Vamos, respondamos	Come, let us answer
+こたえようではないか	a nuestro pueblo»	our people"
+おうこくに ふたたび	La paz ha vuelto	Peace has come back
+へいわがおとずれた	al reino	to the kingdom
+せかいに みちていた	Los monstruos que	The monsters that filled
+まものは きえさり,	llenaban el mundo se han ido	the world are gone,
+くつうと ひげきは	El dolor y la tragedia	and pain and tragedy
+かこのものと なった	son cosa del pasado	belong to the past
+もはや、このはんえいに	Ya no hay nada	There is nothing left
+かげを おとすものは	que haga sombra	to cast a shadow
+そんざいしなかった	a esta prosperidad	on this prosperity
+   ....	   ....	   ....
+しかし、いつのひか,	Pero algún día,	But some day,
+きょうふと はかいが	el miedo y la destrucción	fear and destruction
+おうこくにしのびよる	quizá se acerquen	may creep up
+かもしれない。	otra vez al reino.	on the kingdom.
+そのときには、	Entonces	When that time comes,
+ふたたびゆうしゃが	se volverá a llamar	a hero will be
+しょうかんされる	a un héroe	called upon
+であろう	una vez más	once again
+それは、あなたかも	Y puede que ese héroe	And that hero
+しれないのだ!	¡seas tú!	may be you!
+- Credits -	- Créditos -	- Credits -
+Original by	Original de	Original by
+Load	Lord	Lord
+  British  	  British  	  British  
+Directed by	Dirigido por	Directed by
+Kunihiko	Kunihiko	Kunihiko
+    Kagawa	    Kagawa	    Kagawa
+Coordinated	Coordinado	Coordinated
+    by	    por	    by
+Koji	Koji	Koji
+  Ichikawa	  Ichikawa	  Ichikawa
+Y.	Y.	Y.
+ Kawashima	 Kawashima	 Kawashima
+Pictures by	Dibujos de	Pictures by
+ Mari	 Mari	 Mari
+   Miyazawa	   Miyazawa	   Miyazawa
+Music by	Música de	Music by
+ Takeshi	 Takeshi	 Takeshi
+   Yasuda	   Yasuda	   Yasuda
+Art Design	Diseño artístico	Art Design
+      by	      de	      by
+ Hideki	 Hideki	 Hideki
+   Haruta	   Haruta	   Haruta
+Special 	Agradecimientos 	Special
+  Thanks to	  especiales a	  Thanks to
+ Shiro	 Shiro	 Shiro
+   Hirano	   Hirano	   Hirano
+ Yusuke	 Yusuke	 Yusuke
+   Nakajima	   Nakajima	   Nakajima
+ JN1NZV/	 JN1NZV/	 JN1NZV/
+   M.Sato	   M.Sato	   M.Sato
+ ef/   	 ef/   	 ef/   
+   H.Fujita	   H.Fujita	   H.Fujita
+ K.Mori/LSI	 K.Mori/LSI	 K.Mori/LSI
+ DT's staff	 el equipo de DT	 DT's staff
+Programmed	Programado	Programmed
+     by	     por	     by
+JH1NRR/	JH1NRR/	JH1NRR/
+ T.Tsujioka	 T.Tsujioka	 T.Tsujioka
+Miyo-C/	Miyo-C/	Miyo-C/
+ H.Miyoshi	 H.Miyoshi	 H.Miyoshi
+K.Takeuchi	K.Takeuchi	K.Takeuchi
+Program	Programa	Program
+   Directed	   dirigido	   Directed
+JF2AJA/	JF2AJA/	JF2AJA/
+ K.Mizuno	 K.Mizuno	 K.Mizuno
+Ultima and	Ultima y	Ultima and
+LordBritish	LordBritish	LordBritish
+ are 	 son 	 are
+Trade makes	marcas	Trade marks
+ of 	 de 	 of
+Richard 	Richard 	Richard 
+ A.Garriott	 A.Garriott	 A.Garriott
+The End.	Fin.	The End.
+U2MEND12PICU2MEND22PIC	U2MEND12PICU2MEND22PIC	U2MEND12PICU2MEND22PIC
+うちゅう ひこうしが いった:<0D>「X という わくせいが どこかに ある」	Un astronauta dice:<0D>«En algún sitio hay un planeta llamado X»	An astronaut says:<0D>"Somewhere there is a planet called X"
+うちゅうひこうしが いった:<0D>「アントスきょうは X に いるんだ!」	Un astronauta dice:<0D>«¡El padre Antos está en X!»	An astronaut says:<0D>"Father Antos is on X!"
+ドルイドそう が いった:<0D>「アノル ナスラク ユタ ダス ベッソド<0D> ディーン ドッホ ディエーン テス!」	Un druida dice:<0D>«¡Anor nasurak yuta das bessod<0D> din doch diene tes!» (lengua inventada)	A druid says:<0D>"Anor nasurak yuta das bessod<0D> din doch diene tes!" (made-up language)
+てつがくしゃが いった:<0D>「それは 9ー9ー9 に あるのだ!!」	Un filósofo dice:<0D>«¡¡Eso está en 9-9-9!!»	A philosopher says:<0D>"It is at 9-9-9!!"
+あそびにんが いった:<0D>「マスターは じつに マスターだ!」	Un juerguista dice:<0D>«¡El maestro es un maestro de verdad!»	A reveller says:<0D>"The master is a master indeed!"
+アンディ グリンベルグが いった:<0D>「えっ? ソフトウエアが ないの?!」	Andy Greenberg dice:<0D>«¿Eh? ¡¿No tienes programas?!»	Andy Greenberg says:<0D>"Eh? No software?!"
+ロバート ウッドヘッドが<0D>おおごえで いった:<0D>「コピープロテクト! コピープロテクト!」	Robert Woodhead<0D>grita:<0D>«¡Protección anticopia! ¡Protección anticopia!»	Robert Woodhead<0D>shouts:<0D>"Copy protect! Copy protect!"
+じょうひんで としごろの<0D>ニンフが いった:<0D>「ホテル カリフォルニアで おかねを わたせ!」	Una ninfa joven<0D>y elegante dice:<0D>«¡Da dinero en el hotel California!»	A graceful young<0D>nymph says:<0D>"Give money at the Hotel California!"
+シェリーが いった:<0D>「わたしを わらわせて!!」	Sherry dice:<0D>«¡¡Hazme reír!!»	Sherry says:<0D>"Make me laugh!!"
+ロネル マクドネルが いった:<0D>「あたらしい のりものを ためしてみよ!」	Ronell McDonell dice:<0D>«¡Prueba el nuevo vehículo!»	Ronell McDonell says:<0D>"Try the new vehicle!"
+もうもくの サ^ギが いった:<0D>「ろうじんが リングを くれます」	La garza ciega dice:<0D>«El viejo da anillos»	The blind heron says:<0D>"The old man gives you a ring"
+マリー エレンが いった:<0D>「うって! たたいて!」	Mary Ellen dice:<0D>«¡Dale! ¡Pega!»	Mary Ellen says:<0D>"Hit! Strike!"
+ほうろうの バードが いった:<0D>「サン ヨセを しっているか?」	Un bardo vagabundo dice:<0D>«¿Conoces San José?»	A wandering bard says:<0D>"Do you know San Jose?"
+ワレン ベッティが たずねた:<0D>「ダイアナ キートンに あったか?」	Warren Beatty pregunta:<0D>«¿Has visto a Diane Keaton?»	Warren Beatty asks:<0D>"Have you met Diane Keaton?"
+チュークルが いった:<0D>「わたしは まだ みえるだろうか?」	Chuckles dice:<0D>«¿Se me ve todavía?»	Chuckles says:<0D>"Can I still be seen?"
+むらびとが いった:<0D>「ホテル クレリクにて おかねを さしだせ!」	Un aldeano dice:<0D>«¡Ofrece dinero al empleado del hotel!»	A villager says:<0D>"Offer money to the hotel clerk!"
+パイレートの レッドが いった:<0D>「もうすぐUltimaIIIが でるぞ」	Red, el pirata, dice:<0D>«Pronto saldrá Ultima III»	Red the pirate says:<0D>"Ultima III is coming soon"
+ジョーカが わらいながら いった:<0D>「やっと はんぶんの ところに きたね」	El comodín dice, riendo:<0D>«Por fin has llegado a la mitad»	The joker says, laughing:<0D>"You are half way at last"
+パイレートが いった:<0D>「おれは 30もの タッセルを もっている!」	Un pirata dice:<0D>«¡Tengo nada menos que 30 borlas!»	A pirate says:<0D>"I have 30 tassles!"
+ダプレが いった:<0D>「あひるを かわない かい?」<0D>	Dupre dice:<0D>«¿No me compras un pato?»<0D>	Dupre says:<0D>"Won't you buy a duck?"<0D>
+ジョニー ジョーンズが いった:<0D>「あひるを とった ばしょを<0D>しっているか?」	Johnny Jones dice:<0D>«¿Sabes dónde<0D>cacé el pato?»	Johnny Jones says:<0D>"Do you know where<0D>I got the duck?"
+「わたしを からかう つもりか?」	«¿Te burlas de mí?»	"Are you making fun of me?"
+ぬまちの どうけしが いった:<0D>「おまえは みちに まよったのだ」	El bufón del pantano dice:<0D>«Te has perdido»	The jester of the swamp says:<0D>"You have lost your way"
+しろの どうけしが いった:<0D>「ここは わるい ところでは<0D>ないだろう?」	El bufón del castillo dice:<0D>«Este no es mal sitio,<0D>¿verdad?»	The jester of the castle says:<0D>"This is not a bad place,<0D>is it?"
+いこくの どうけしが いった:<0D>「マンガー モイ」	Un bufón extranjero dice:<0D>«Manga moi» (lengua inventada)	A foreign jester says:<0D>"Manga moi" (made-up language)
+いしに なった どうけしが いった:<0D>「いわにも こころが あるのだ」	Un bufón convertido en piedra dice:<0D>«Las rocas también tienen corazón»	A jester turned to stone says:<0D>"Rocks have hearts too"
+えいへいの デビーが いった:<0D>「ミナクスを たおすんだ!」	Debbie, la guardia, dice:<0D>«¡Acaba con Minax!»	Debbie the guard says:<0D>"Defeat Minax!"
+リチャード ガリオットが いった:<0D>「あす、そして たしかに.....」	Richard Garriott dice:<0D>«Mañana, y seguro.....»	Richard Garriott says:<0D>"Tomorrow, for sure....."
+やっかいものの ホーウイが いった:<0D>「Ultima IIは<0D>まだ おわっていないね」	Howie, el pelma, dice:<0D>«Ultima II<0D>todavía no está acabado, ¿eh?»	Howie the pest says:<0D>"Ultima II<0D>is not done yet, is it?"
+ジョナサン ベンが いった:<0D>「もう いろいろな ことが おこったか?」	Jonathan Ben dice:<0D>«¿Ya te ha pasado de todo?»	Jonathan Ben says:<0D>"Have all sorts of things happened yet?"
+マーゴット トマービックが いった:<0D>「わたしには やさしく はなして!」<81>v	Margot Tommervik dice:<0D>«¡Háblame con dulzura!»	Margot Tommervik says:<0D>"Speak softly to me!"
+アル トマージックが いった:<0D>「もう マニュアルを<0D>ぜんぶ よみましたか?」	Al Tommervik dice:<0D>«¿Ya te has leído<0D>todo el manual?»	Al Tommervik says:<0D>"Have you read<0D>the whole manual yet?"
+からだの おおきな ボブが いった:<0D>「てすうりょう 300G.P.を<0D>ビルに わたせ!」	Bob el grandote dice:<0D>«¡Dale a Bill una comisión<0D>de 300 monedas!»	Big Bob says:<0D>"Give Bill a fee<0D>of 300 G.P.!"
+ビル ボルーザが いった:<0D>「てすうりょう 600G.P.を<0D>ボブに わたせ!」	Bill Boluza dice:<0D>«¡Dale a Bob una comisión<0D>de 600 monedas!»	Bill Boluza says:<0D>"Give Bob a fee<0D>of 600 G.P.!"
+たび まわりの あそびにんが いった:<0D>「わたしは ふなのりに なりたいんだ!」	Un juerguista ambulante dice:<0D>«¡Yo quiero ser marino!»	A travelling reveller says:<0D>"I want to be a sailor!"
+ジョン メイヤーが いった:<0D>「ゴミは さっさと だせ!!!」	John Mayer dice:<0D>«¡¡¡Saca ya la basura!!!»	John Mayer says:<0D>"Take out the garbage!!!"
+ゲリー メイヤーが いった:<0D>「わたしは ちいさな<0D>コンピュータなら しっている」	Gerry Mayer dice:<0D>«De ordenadores pequeños<0D>sí que sé»	Gerry Mayer says:<0D>"I do know about<0D>small computers"
+ケイスが いった:<0D>「こうげき しないでね!!」	Keith dice:<0D>«¡¡No me ataques!!»	Keith says:<0D>"Don't attack me!!"
+サントレが いった:<0D>「ちゅうい! わたしが クイックソードだ」	Sentry dice:<0D>«¡Cuidado! Yo soy Espada Rápida»	Sentry says:<0D>"Beware! I am Quick Sword"
+ろうじんが いった:<0D>「わたしは ふるくから なにか もっている..」	El viejo dice:<0D>«Desde antiguo guardo algo...»	The old man says:<0D>"I have had something since long ago.."
+せんしが いった:<0D>「わたしは いろいろな ものを もっている」<0D>	Un guerrero dice:<0D>«Yo tengo cosas de todas clases»<0D>	A fighter says:<0D>"I have all sorts of things"<0D>
+ホテルの かかりが いった:<0D>「ようこそ ホテル カリフォルニアに!」	El empleado del hotel dice:<0D>«¡Bienvenido al hotel California!»	The hotel clerk says:<0D>"Welcome to the Hotel California!"
+マーリン パーキンスが いった:<0D>「さあ、いけ!<0D>さもないと やっつけるぞ!」	Merlin Perkins dice:<0D>«¡Venga, vete!<0D>¡O te doy una paliza!»	Merlin Perkins says:<0D>"Go on, get away!<0D>Or I will beat you!"
+ガリオットが たずねた:<0D>「Ultima Iの<0D>シャトルを みたこと あるか?」	Garriott pregunta:<0D>«¿Has visto alguna vez<0D>la lanzadera de Ultima I?»	Garriott asks:<0D>"Have you ever seen<0D>the Ultima I shuttle?"
+ヘカテが ゆうわくした:<0D>「バブル バブル さあ はたらけ!」	Hécate te tienta:<0D>«Burbuja, burbuja, ¡a trabajar!»	Hecate tempts you:<0D>"Bubble, bubble, now toil!"
+れきしかが いった:<0D>「ジョージ ワシントンは<0D>ここで ねていたのだ!」	Un historiador dice:<0D>«¡George Washington<0D>durmió aquí!»	A historian says:<0D>"George Washington<0D>slept here!"
+パイレートが いった:<0D>「あたらしい せいちに いったら<0D>まず てんいんに あいなさい」	Un pirata dice:<0D>«Si vas a un lugar santo nuevo,<0D>ve primero a ver al tendero»	A pirate says:<0D>"At a new holy place,<0D>see the clerk first"
+パイレートが いった:<0D>「あたらしい せいちには<0D>まじゅつが あふれている」	Un pirata dice:<0D>«En los lugares santos nuevos<0D>abunda la magia»	A pirate says:<0D>"New holy places<0D>are full of magic"
+パイレートが いった:<0D>「アントスきょうが まさに こたえだ」	Un pirata dice:<0D>«El padre Antos es la respuesta»	A pirate says:<0D>"Father Antos is the very answer"
+ようじんぼうが いった:<0D>「ここは じごくだ..<0D>おまえの IDばんごうは?」	El portero dice:<0D>«Esto es el infierno...<0D>¿Cuál es tu número?»	The bouncer says:<0D>"This is hell..<0D>What is your ID number?"
+みにくい アービングが いった:<0D>「まほう つかいたちは ゆるされない」	Irving el feo dice:<0D>«Aquí no se permiten magos»	Ugly Irving says:<0D>"No magic users allowed"
+ケイス ザバラオイが いった:<0D>「こんなことは いままで なかった」	Keith Zabalaoui dice:<0D>«Nunca había pasado nada así»	Keith Zabalaoui says:<0D>"Nothing like this ever happened before"
+なれた せんしが いった:<0D>「アントスきょうを みつけ<0D>しゅくふくを うけるのだ!」	Un guerrero curtido dice:<0D>«¡Encuentra al padre Antos<0D>y recibe su bendición!»	A seasoned fighter says:<0D>"Find Father Antos<0D>and receive his blessing!"
+せんしが いった:<0D>「アントスきょうは X に いる!」	Un guerrero dice:<0D>«¡El padre Antos está en X!»	A fighter says:<0D>"Father Antos is on X!"
+シークリエーチャが いった:<0D>「わたしを しらべて みろ」	Una criatura marina dice:<0D>«Examíname»	A sea creature says:<0D>"Examine me"
+しょうにんの ホーマーが たずねた:<0D>「せいめい ほけんを かけないのか?」	Homer, el mercader, pregunta:<0D>«¿No quieres un seguro de vida?»	Homer the merchant asks:<0D>"Won't you take out life insurance?"
+デイビッド アルパートが いった:<0D>「わたしは あまり よくないことを したのです」	David Alpert dice:<0D>«He hecho algo que no está muy bien»	David Alpert says:<0D>"I did something not very good"
+ミナクスが さけんだ:<0D>「おくびょうものが なんにんも しんだ<0D> おまえは このまま まよい つづけるのだ」	Minax grita:<0D>«Muchos cobardes han muerto.<0D> Tú seguirás perdido para siempre»	Minax shouts:<0D>"Many cowards have died.<0D> You will go on wandering, lost"
+アントスきょうが いった:<0D>「わたしの かぞくを さがして!」	El padre Antos dice:<0D>«¡Busca a mi familia!»	Father Antos says:<0D>"Find my family!"
+ボブしきょうが いった:<0D>「アントスきょうに こくはくせよ!」	El obispo Bob dice:<0D>«¡Confiésate con el padre Antos!»	Bishop Bob says:<0D>"Confess to Father Antos!"
+シェフの アンドレが いった:<0D>「わけが あって のんでいるんだ!!」	André, el cocinero, dice:<0D>«¡¡Si bebo es por algo!!»	André the chef says:<0D>"I have my reasons to drink!!"
+しれいかんの デッカーが いった:<0D>「まだ スープを のんでいるのか?!」	El comandante Decker dice:<0D>«¡¿Todavía estás tomando sopa?!»	Commander Decker says:<0D>"Still eating your soup?!"
+ぎんゆう しじんが たずねた:<0D>「サン ヨセへの みちを<0D>ごぞんじ ありませんか?」	Un trovador pregunta:<0D>«¿No sabrás el camino<0D>a San José?»	A minstrel asks:<0D>"Do you know the way<0D>to San Jose?"
+アントスきょうが いった:<0D>「あなたは しきょうに あったことが あるか?」	El padre Antos dice:<0D>«¿Has visto al obispo alguna vez?»	Father Antos says:<0D>"Have you ever met the bishop?"
+シスター スェッジが ささやいた:<0D>「わたしたちは かぞくの ようなもの」	La hermana Sledge susurra:<0D>«Somos como una familia»	Sister Sledge whispers:<0D>"We are like family"
+シェフの アンドレが いった:<0D>「ヒック、バン ソム コルダック、ヒック?」	André, el cocinero, dice:<0D>«Hip, ban som kordak, ¿hip?»	André the chef says:<0D>"Hic, ban som kordak, hic?"
+しょうにんが いった:<0D>「おうさまに きふを しなさい!」	Un mercader dice:<0D>«¡Haz una ofrenda al rey!»	A merchant says:<0D>"Make an offering to the king!"
+バルロンが いった:<0D>「LITHIUMは 16かいに あるのだ!」	El balrón dice:<0D>«¡El LITIO está en el piso 16!»	The balron says:<0D>"The LITHIUM is on the 16th floor!"
+アントスきょうが いった:<0D>「あなたは わたしの しゅくふくを うけました<0D> さあ、ろうじんに リングを もらいなさい」	El padre Antos dice:<0D>«Has recibido mi bendición.<0D> Ahora, que el viejo te dé el anillo»	Father Antos says:<0D>"You have received my blessing.<0D> Now get the ring from the old man"
+りょうりにんの リーが いった:<0D>「クロスト コム バク ラト!」	Lee, el cocinero, dice:<0D>«¡Crosto com bac rato!» (lengua inventada)	Lee the cook says:<0D>"Crosto com bac rato!" (made-up language)
+しゅうじんの ジャスティンが いった:<0D>「わたしが いかなくても いいんだ」	Justin, el preso, dice:<0D>«No hace falta que vaya yo»	Justin the prisoner says:<0D>"I don't have to go"
+スーダンじょおうが いった:<0D>「アントスきょうが おまちに なっています」	La reina Susan dice:<0D>«El padre Antos te espera»	Queen Susan says:<0D>"Father Antos is waiting for you"

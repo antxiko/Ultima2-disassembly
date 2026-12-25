@@ -1,0 +1,26 @@
+0x0100   # el arranque: MSX-DOS carga el fichero aqui y salta
+!skip 0xC7BE 2   # saca_de_pila: detras de cada llamada va, en linea, la distancia en la pila
+0x92B1   # ninguna instruccion la llama ni la nombra
+0x9476   # ninguna instruccion la llama ni la nombra
+0x947E   # ninguna instruccion la llama ni la nombra
+0x9540   # ninguna instruccion la llama ni la nombra: pon_letra
+0x9559   # ninguna instruccion la llama ni la nombra: pon_letra_quieta
+0x96CF   # ninguna instruccion la llama ni la nombra: copia_de_pantalla
+0x97AE   # ninguna instruccion la llama ni la nombra: vdp_paleta_0
+0x97BF   # ninguna instruccion la llama ni la nombra: espera_cuadros
+0x97E1   # ninguna instruccion la llama ni la nombra
+0x9803   # ninguna instruccion la llama ni la nombra: m_nada_2
+0x9933   # su direccion se carga en 0x981D: de ahi se copia o se llama: m_cuadro
+0xA60C   # ninguna instruccion la llama ni la nombra: acaba_musica
+0xA671   # ninguna instruccion la llama ni la nombra
+0xABE1   # ninguna instruccion la llama ni la nombra: al_acabar
+0xADF5   # su direccion se carga en 0xB12D: de ahi se copia o se llama: compara_cadenas_indirecto
+0xC035   # ninguna instruccion la llama ni la nombra: kbhit
+0xC04A   # ninguna instruccion la llama ni la nombra: getch
+0xC084   # ninguna instruccion la llama ni la nombra
+0xC3FB   # su direccion se carga en 0xB2E6: de ahi se copia o se llama: ejecuta_cargado
+0xC43A   # ninguna instruccion la llama ni la nombra: cambia_trozos
+0xC4D6   # su direccion se carga en 0xC4C1: de ahi se copia o se llama: qsort_cambia
+0xC65E   # ninguna instruccion la llama ni la nombra: largo_divide_sin_signo
+0xC700   # ninguna instruccion la llama ni la nombra: largo_compara_sin_signo
+0xC7BE   # ninguna instruccion la llama ni la nombra: saca_de_pila

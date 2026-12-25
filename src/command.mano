@@ -1,0 +1,19 @@
+# COMMAND.COM: la presentacion. Los nombres y los comentarios son nuestros.
+L 0x692F creditos La primera pantalla, mientras se leen las imagenes
+L 0x71DA marcas_y_a_jugar La ultima pantalla, con las marcas registradas, y se pasa a GEN.COM
+L 0x72BE ensena_el_titulo
+L 0x74FB musica_ninguna
+L 0x7986 llama_subrom_con_registros Los registros salen de una tabla y vuelven a ella
+L 0x79E6 llama_basic_con_registros
+L 0x7DB4 cadena_a_error
+L 0x9067 error_critico
+L 0x9079 ctrl_c
+L 0x922D pon_letra_suelta
+L 0x929B salta_a_m_carga
+L 0x929E salta_a_m_calla
+L 0x92A1 salta_a_m_lee
+L 0x92A4 salta_a_m_toca
+L 0x92A7 salta_a_m_quita
+# --- las reglas, a la cabeza de cada rutina
+B 0x692F La primera pantalla del juego: los creditos. Detras, el logotipo de Origin y el titulo.
+B 0x9700 Lee el sector 901 del disco, que cae en la segunda mitad de MENT.BIN: "Ultima II MSX2" y 498 bytes 0xF7. Si no es asi, la primera llamada de _main se cambia por un salto y el juego no arranca.

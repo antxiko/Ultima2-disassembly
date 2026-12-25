@@ -1,0 +1,443 @@
+# OUT.COM: el mundo de cada epoca y de cada planeta, los pueblos, los castillos y el espacio. Los nombres y los comentarios son nuestros.
+L 0x0100 arranque
+L 0x173E principal argv[1] es el numero de la ficha, de 0 a 4 (0, inuse.u2)
+L 0x1900 clave_atraviesa Lo que da la clave JH1NRR: se anda por donde sea y nacen el doble de monstruos
+L 0x1907 clave_fuerza Lo que da la clave JF2AJA: 6.809 de vida y de comida, y los seis atributos a 127
+L 0x192E clave_cosas Lo que da la clave EFEFEF: la espada rapida, la armadura de poder y 80 de cada hechizo, objeto, antorcha, llave y herramienta
+L 0x1987 es_la_clave 1 si las seis ultimas teclas son las del texto HL
+L 0x19C8 haz_orden Reparte la tecla A entre las ordenes y la apunta entre las seis ultimas
+L 0x1B9C orden_bajar D: aqui no hace nada, ni dice nada
+L 0x1B9D orden_subir_escalera K: aqui no hace nada, ni dice nada
+L 0x1B9F nada_1
+L 0x1BA1 devuelve_hl
+L 0x1BA3 nada_2
+L 0x1BA4 nada_3
+L 0x1BA5 orden_antorcha I: fuera de las mazmorras no se puede
+L 0x1BD4 quita_al_vencido Lo borra de cosas y da su botin
+L 0x1BF3 botin Oro y experiencia, y segun la clase del monstruo: llaves, herramientas, objetos, HELM, antorchas, RING o WAND
+L 0x1D5D minax_salta Minax cambia de sitio: se le cambian la x por la y, y al reves
+L 0x1DD3 dana Quita DE de vida a la cosa HL; si llega a cero, la vence
+L 0x1EDF falla_el_golpe
+L 0x1F05 ataca_en_direccion El golpe del jugador hacia A; con A a cero, la pregunta
+L 0x1FFA orden_atacar A
+L 0x200D monta_en
+L 0x2059 orden_montar B: en el transporte que hay debajo
+L 0x20F4 lee_el_letrero En que epoca se esta
+L 0x2197 entra_en_sitio HL: 1 pueblo, 2 ciudad, 3 castillo. Se aparece en (31, 62)
+L 0x2251 entra_en_mazmorra HL: 4 torre, 5 mazmorra. Pasa a DNG.COM
+L 0x22A4 orden_entrar E
+L 0x2335 orden_disparar F: solo desde la fragata
+L 0x23AE dice_rumbo
+L 0x23C0 avanza_volando
+L 0x2405 aterriza Solo en hierba y sin nada debajo
+L 0x2454 tecla_en_vuelo
+L 0x246F vuela El avion: el rumbo se mantiene solo, y se baja con la L
+L 0x24F3 despega_el_avion Hace falta el BRASS BUTTON
+L 0x2532 gira_el_planeta La lanzadera pasa por encima de todo el mapa, de dos en dos casillas
+L 0x2564 cuenta_atras
+L 0x25C5 enciende_motores
+L 0x25E0 busca_donde_aterrizar En la lanzadera: el mapa corre solo y se baja con la L
+L 0x261B arde_la_lanzadera De vuelta en la Tierra, la lanzadera se pierde
+L 0x2687 despega_la_lanzadera Hace falta TRI-LITHIUM
+L 0x274A orden_despegar L
+L 0x2777 graba_partida Los 15 bloques de 512 bytes de la partida, desde la VRAM 0x1C000
+L 0x27FC orden_guardar Q: solo fuera de los sitios. Se sigue jugando
+L 0x2949 voz_extrana Una de cada cien veces no contesta: suena una frase oculta. Devuelve 1 si contesta lo suyo
+L 0x29A8 no_contesta
+L 0x29B9 dice_su_texto La frase HL de las del sitio; la primera de Ozys Place, el padre Antos, da la bendicion
+L 0x2A22 habla_con_el_rey Por 50 monedas da vida: 300, 200, 100 o nada, segun la que se tenga
+L 0x2ABB contesta_por_clase
+L 0x2C3F contesta
+L 0x2C67 orden_hablar T
+L 0x2D18 te_ven_robar Trece de cada cien veces se enfada la guardia
+L 0x2D4E no_hay_nada
+L 0x2D63 roba_en_la_ciudad Armas o armaduras
+L 0x2E0D roba_comida 100 raciones
+L 0x2E3F roba Sale la mitad de las veces, y siempre al ladron
+L 0x2E7A orden_robar S: desde el mostrador, con el tendero al lado
+L 0x2F0E orden_abrir U: solo puertas al este o al oeste, con una llave
+L 0x2FDE anima_vista El agua, y los monstruos que cambian de dibujo
+L 0x3190 pide_cifra Una tecla de 0 a 9, sin dejar de animar
+L 0x31E1 pide_cifra_quieta
+L 0x320B nivel La experiencia entre 100
+L 0x3214 lee_tecla_y_espera
+L 0x3227 espera_espacio
+L 0x3267 tecla_con_plazo
+L 0x329C pide_direccion 1 oeste, 2 este, 3 norte, 4 sur; 0 si se pasa
+L 0x3309 pregunta_si_no
+L 0x334A distancia
+L 0x3362 signo 1, 0 o -1
+L 0x3380 signo_redondo El rumbo mas corto en un mapa que da la vuelta
+L 0x3398 epoca_o_planeta De 0 a 4, las epocas; de 5 en adelante, los planetas
+L 0x33AC escribe_turnos
+L 0x33F6 relampago
+L 0x3412 largo_del_texto
+L 0x3485 siembra_las_estrellas Siempre la misma semilla, 1.968: el mismo cielo
+L 0x348B pinta_mandos Fuel, Xeno, Yako y Zabo
+L 0x3535 estrella_nueva
+L 0x3570 llena_de_estrellas
+L 0x3592 empieza_el_espacio Gasta un TRI-LITHIUM; la nave sale en las coordenadas del planeta de donde viene
+L 0x362F pon_mira
+L 0x3673 borra_mira
+L 0x36B7 mueve_mira
+L 0x36C5 mueve_estrellas
+L 0x3826 donde_se_ha_llegado Compara las coordenadas con las once de la tabla: el numero del planeta, 10 el Sol, -1 el vacio
+L 0x38ED salta HYPERWARP: si queda un numero impar de TRI-LITHIUM, se yerra el rumbo y las coordenadas salen al azar
+L 0x3991 aterriza_en_planeta
+L 0x39AE pide_salto Gasta un TRI-LITHIUM y pide las tres coordenadas
+L 0x3A60 orden_del_espacio Flechas, espacio, H y L; 1 si se ha acabado el viaje
+L 0x3B55 bucle_del_espacio Hasta aterrizar o quedarse sin TRI-LITHIUM
+L 0x3BB5 viaja_por_el_espacio Sin el traje reflectante o la armadura de poder, se muere
+L 0x3E4D tienda_de_armas
+L 0x3F9D tienda_de_armaduras
+L 0x40D5 tienda_de_caballos
+L 0x4179 adivino De 0 a 9 centenas: una pista por cada precio
+L 0x41E9 tienda_de_magos
+L 0x434D tienda_de_clerigos
+L 0x4493 tienda_de_comida
+L 0x4507 dice_el_tabernero
+L 0x4540 taberna
+L 0x45D8 tienda_del_noreste
+L 0x45E5 tienda_del_sureste
+L 0x45F2 tienda_del_noroeste
+L 0x45FF tienda_del_suroeste
+L 0x460C atiende_el_tendero Que tienda es, segun el cuarto del plano en que se esta
+L 0x4736 paga 1 si llega el dinero
+L 0x4785 pon_centrado
+L 0x47AC cartel Un texto en un recuadro, linea a linea, y espera el espacio
+L 0x4848 precio 2 x (n + 7 - k) x (n + 8 - k) + 8, donde k es cuantas veces se parte por dos inteligencia + carisma
+L 0x4886 dice_precio
+L 0x49CA rumbo_hacia_el_jugador
+L 0x4A29 esta_cerca
+L 0x4A65 ladron_roba
+L 0x4AB6 ataca_el_monstruo
+L 0x4BAD puede_pisar Si un monstruo de la clase C cabe en (A, E): los del mar, en el agua; los demas, en hierba, bosque y suelo
+L 0x4C52 mueve_monstruo
+L 0x4D50 turno_de_los_que_persiguen Primero andan; luego hechizan, si estan a dos casillas, y golpean
+L 0x4F2A pasea
+L 0x503C se_acerca
+L 0x5044 turno_en_sitio
+L 0x510C corre_el_monstruo A caballo, los monstruos se mueven un turno si y otro no
+L 0x513D turno_en_el_mundo
+L 0x520B turno_de_los_monstruos
+L 0x523A muere_minax El castillo se deshace casilla a casilla y se pasa a END.COM
+L 0x53B4 nace_monstruo_en
+L 0x5464 nace_monstruo Trece de cada cien turnos; la clase, segun los que ya han nacido
+L 0x552F duerme
+L 0x556D falla_el_hechizo
+L 0x5581 hechizo_luz
+L 0x5599 hechizo_bajar
+L 0x55F9 hechizo_subir
+L 0x5659 hechizo_pared
+L 0x56D1 hechizo_superficie
+L 0x56E5 hechizo_proyectil
+L 0x5714 hechizo_traslado
+L 0x5758 hechizo_matar
+L 0x5775 hechizo_rezar
+L 0x578B haz_hechizo
+L 0x57CD gasta_hechizo
+L 0x57F8 orden_hechizo C
+L 0x586C deja_suelo
+L 0x5896 coge_armadura
+L 0x58EB coge_arma
+L 0x5940 coge_cofre
+L 0x5A01 orden_coger G
+L 0x5A3B orden_hiperespacio H: fuera de la lanzadera no sirve
+L 0x5A50 orden_saltar J: el jugador salta, y nada mas
+L 0x5A6B orden_preparar_hechizo M
+L 0x5AA1 orden_parar_tiempo N: gasta una STRANGE COIN; veinte turnos
+L 0x5B0A dice_gracias
+L 0x5B1C da_espada_rapida
+L 0x5B45 da_anillo Solo con la bendicion de Antos
+L 0x5B8C da_un_arma
+L 0x5BB5 sube_atributo Ochenta de cada cien veces, 4 puntos a uno de los seis, al azar
+L 0x5BEF orden_ofrecer O: dar dinero, de cien en cien
+L 0x5CA3 orden_pasar
+L 0x5CAF orden_preparar_arma R: hace falta agilidad 8 x arma
+L 0x5D36 pon_cuadro_de_mazmorra
+L 0x5D55 pon_punto_de_plano
+L 0x5D71 plano_de_mazmorra
+L 0x5E1B plano_del_sitio
+L 0x5F21 orden_mirar V: el plano entero; gasta un HELM
+L 0x5F77 orden_ponerse_armadura W: hace falta fuerza 8 x armadura
+L 0x5FE8 orden_bajar_del_transporte X
+L 0x60AF orden_gritar Y: se escribe lo que se quiera, y nada mas
+L 0x60F5 pon_puntos
+L 0x6118 mas_paginas
+L 0x6157 situa_renglon
+L 0x6165 renglon_de_texto
+L 0x61A8 renglon_de_numero
+L 0x61DF renglones_de_tabla
+L 0x6245 orden_estado Z
+L 0x63D2 orden_cargar CTRL-Q: vuelve a GEN.COM sin guardar
+L 0x6410 orden_ruido CTRL-P: quita y pone la musica y los ruidos
+L 0x6466 orden_desconocida
+L 0x6486 pasa_hambre Una racion cada tantos turnos, segun el transporte
+L 0x64F7 repinta_casilla_de_al_lado
+L 0x6525 borra_figura_de_al_lado
+L 0x6556 pinta_el_golpe
+L 0x65B3 pinta_el_impacto
+L 0x65EA olvida_vista Para que se repinte entera
+L 0x6622 casilla_del_mapa
+L 0x6672 cosa_en_casilla
+L 0x66B1 pinta_vista Las 19 x 9 casillas: solo las que han cambiado
+L 0x6785 mueve_puerta_del_tiempo Cada nueve turnos la puerta pasa a la siguiente de las cuatro posiciones de la epoca
+L 0x6874 temblor
+L 0x689A cruza_puerta_del_tiempo
+L 0x6990 pasa_el_encantamiento
+L 0x69F2 vuelve_a_2008 A la casilla (34, 23)
+L 0x6A29 borra_monstruos
+L 0x6A8C muere En una mazmorra, vuelve antes a OUT.COM. Se renace en 2008 con 200 de vida y 200 raciones, sin dinero, armas ni nada puesto
+L 0x6BD0 nombre_del_monstruo
+L 0x6BE9 monstruo_al_lado
+L 0x6C42 enfada_a_la_guardia
+L 0x6C65 pisa_terreno El pantano quita 5; el campo de fuerza, 1.000, y no deja pasar sin el RING
+L 0x6D20 se_puede_pasar 1 si se puede ir a una casilla con la figura A y el terreno E
+L 0x6E31 anda
+L 0x6F07 orden_andar
+L 0x6F32 prepara_lista
+L 0x6F5C quita_lista
+L 0x6F62 elige_de_lista Ensena lo que se tiene y devuelve el numero elegido, o -1
+L 0x70F8 numero_de_mapa El de la epoca o el planeta y el sitio, en la tabla
+L 0x711E lee_mapa 4.096 bytes de MAP.DAT
+L 0x7174 lee_cosas Las de un sitio, de HEAP.DAT; las del mundo, de la VRAM
+L 0x71CB lee_textos Las frases del sitio, de HEAP19.DAT, descifradas
+L 0x725A nada_4
+L 0x725D por_400 Lo que ocupa cada bloque de frases
+L 0x7274 lee_cosas_del_mundo
+L 0x7288 guarda_cosas_del_mundo
+L 0x729C recupera_ficha
+L 0x72A8 guarda_ficha_en_vram
+L 0x72B8 anade_cosa Clase A, en (E, C)
+L 0x7332 quita_cosa
+L 0x7383 cuenta_monstruos
+L 0x73DD pon_al_jugador
+L 0x740E cuenta_cosas
+L 0x742F pinta_vida
+L 0x7485 pinta_comida
+L 0x7544 pinta_marcadores
+L 0x75A4 hechizo_ata_pies BOOTS para tres de cada cuatro
+L 0x7602 hechizo_ata_manos CLOAK para tres de cada cuatro
+L 0x765F hechizo_proyectil_enemigo 40 de vida, sin remedio
+L 0x7684 hechizo_sueno GREEN IDOL para tres de cada cuatro
+L 0x76F2 ataca_minax 100 de vida, sin remedio
+L 0x7812 limpia_ventana
+L 0x7829 repinta_ventana
+L 0x783F recuadro
+L 0x7893 x_de_al_lado
+L 0x78D4 y_de_al_lado
+L 0x7915 columna_de_al_lado
+L 0x7926 fila_de_al_lado
+L 0x7937 x_de_columna
+L 0x7952 y_de_fila
+L 0x796D dice Una linea de los mensajes, y pasa a la siguiente
+L 0x7995 escribe Un texto donde este el cursor
+L 0x799B otra_linea
+L 0x79BD escribe_en_otra_linea
+L 0x79C6 suena El ruido A, si no estan quitados
+L 0x79D8 pide_disco_de_personajes
+L 0x7A33 pide_disco_del_juego
+L 0x7A8D musica_del_mundo La 2 en la Tierra; la 8 en Mercurio y Venus, y la 9 en los demas planetas
+L 0x7AB1 prepara_variables
+L 0x7AE8 sale_al_mundo
+L 0x7B1D sale_de_la_mazmorra
+L 0x7B59 pasa_a_gen
+L 0x7B74 pasa_a_end
+L 0x7B8F casilla_de_mazmorra
+L 0x7BB5 dice_que_sube
+L 0x7BE0 dice_que_baja
+L 0x7C09 cobra_botin De 1 a 24 monedas y de 1 a 4 de experiencia
+L 0x8725 siembra
+L 0x8838 ruido_1
+L 0x87FE dibuja_calavera
+L 0x8927 pinta_casilla El dibujo del terreno (byte bajo) y encima la figura (byte alto), en la columna E y la fila C
+L 0x89A7 busca_cosa La ficha que esta en (A, E), desde la C; -1 si no hay
+L 0x89E8 pon_texto El texto HL, del color E. Cambia hiragana y katakana, salvo entre arrobas
+L 0x8AEF situa_en El cursor en la columna HL y el renglon DE
+L 0x8CFA guarda_en_vram
+L 0x8D0F recupera_de_vram
+L 0x8DF3 musica Pide la A: 0 la calla, 254 la quita y la pone, 255 dice cual suena
+L 0x8E53 toca_un_paso Mientras se espera una tecla, la musica avanza
+D 0x014A 0x015A nombre El nombre del personaje. Aqui empieza la ficha, 163 bytes, lo primero que se graba
+D 0x015A 0x015C sexo 0 hombre, 1 mujer
+D 0x015C 0x015E oficio 0 guerrero, 1 clerigo, 2 mago, 3 ladron
+D 0x015E 0x0160 raza 0 humano, 1 elfo, 2 enano, 3 bobbit
+D 0x0160 0x0162 epoca 0 las Leyendas, 1 9.000.000 a. C., 2 1423 a. C., 3 2008, 4 2112
+D 0x0162 0x0164 fuerza Los seis atributos se nombran tambien desde aqui: fuerza[1] a fuerza[5]
+D 0x0164 0x0166 agilidad
+D 0x0166 0x0168 aguante
+D 0x0168 0x016A carisma
+D 0x016A 0x016C sabiduria
+D 0x016C 0x016E inteligencia
+D 0x016E 0x0170 vida
+D 0x0170 0x0172 comida
+D 0x0172 0x0174 experiencia
+D 0x0174 0x0176 dinero
+D 0x0176 0x0177 x_guardada
+D 0x0177 0x0178 y_guardada
+D 0x0178 0x0179 x_de_la_entrada
+D 0x0179 0x017A y_de_la_entrada
+D 0x017A 0x017B terreno El que hay debajo del jugador
+D 0x017B 0x017D con_ruido 0 si se han quitado
+D 0x017D 0x017F transporte 0 a pie, 1 caballo, 2 fragata, 3 avion, 4 lanzadera
+D 0x017F 0x0181 arma La que se lleva en la mano, de 0 a 9
+D 0x0181 0x0183 armadura La que se lleva puesta, de 0 a 6
+D 0x0183 0x0185 hechizo El que esta preparado, de 1 a 9; 0, ninguno
+D 0x0185 0x0197 armas Cuantas hay de cada una; la 0 son las manos
+D 0x0197 0x0199 espada_rapida
+D 0x0199 0x01A5 armaduras Cuantas hay de cada una; la 0 es la piel
+D 0x01A5 0x01A7 armadura_de_poder
+D 0x01A7 0x01BB hechizos Cuantos hay de cada uno
+D 0x01BB 0x01BD anillo RING. Desde aqui, los 16 objetos: anillo[0] a anillo[15]
+D 0x01BD 0x01BF varita WAND
+D 0x01BF 0x01C1 baston STAFF
+D 0x01C1 0x01C3 botas BOOTS
+D 0x01C3 0x01C5 capa CLOAK
+D 0x01C5 0x01C7 helm HELM
+D 0x01C7 0x01D1 otros_objetos GEM, ANKH, RED GEM, SKULL KEY y GREEN GEM: ninguna instruccion los mira
+D 0x01D1 0x01D3 boton_de_laton BRASS BUTTON
+D 0x01D3 0x01D5 borla_azul BLUE TASSLE: ninguna instruccion la mira
+D 0x01D5 0x01D7 moneda_extrana STRANGE COIN
+D 0x01D7 0x01D9 idolo_verde GREEN IDOL
+D 0x01D9 0x01DB tri_litio TRI-LITHIUM
+D 0x01DB 0x01DD antorchas
+D 0x01DD 0x01DF llaves
+D 0x01DF 0x01E1 herramientas
+D 0x01E1 0x01E3 planeta 0 la Tierra, 1 Mercurio, 2 Venus, 3 Marte, 4 Jupiter, 5 Saturno, 6 Urano, 7 Neptuno, 8 Pluton, 9 el planeta X, 10 el Sol
+D 0x01E3 0x01E5 cuantos_han_nacido
+D 0x01E5 0x01E7 semilla_guardada
+D 0x01E7 0x01E9 bendicion 1 cuando Antos la ha dado
+D 0x01E9 0x01EB turnos
+D 0x01EB 0x01ED turnos_por_10000
+D 0x01ED 0x01EE cosas Lo que hay suelto en el mapa, 64 fichas de 8 bytes: x, y, vida (2), clase, conducta y otros dos. La 0 es el jugador
+D 0x01EE 0x01EF cosas_y
+D 0x01EF 0x01F1 cosas_vida
+D 0x01F1 0x01F2 cosas_clase El dibujo: 46 caballo, 47 fragata, 48 avion, 49 lanzadera; de 52 en adelante, monstruos y personas, de dos en dos
+D 0x01F2 0x01F3 cosas_conducta 0 quieto, 1 persigue, 2 se acerca, 64 no se le puede tocar, 128 o mas, su frase; en las demas pasea
+D 0x01F3 0x01F4 cosas_dx Hacia donde pasea
+D 0x01F4 0x01F9 cosas_dy
+D 0x01F9 0x03ED cosas_siguiente
+D 0x03ED 0x03EF puntero_cosas
+D 0x03EF 0x03F1 ultima_cosa
+D 0x03F1 0x13F1 mapa Las 64 x 64 casillas del sitio en que se esta
+D 0x13F1 0x13F3 puntero_mapa
+D 0x13F3 0x13F5 puntero_mapa_2
+D 0x13F5 0x13F6 vista Las 19 columnas de 9 casillas de la ventana, de dos bytes: terreno y figura
+D 0x13F6 0x154B vista_figura
+D 0x154B 0x16DB textos_del_sitio
+D 0x16DB 0x16DD sitio 0 el mundo, 1 pueblo, 2 ciudad, 3 castillo, 4 torre, 5 mazmorra
+D 0x16DD 0x16DE orden La tecla de la orden en marcha
+D 0x16DE 0x16DF x
+D 0x16DF 0x16E0 y
+D 0x16E0 0x16E2 luz Los turnos que le quedan a la antorcha
+D 0x16E2 0x16E4 tiempo_parado Los turnos que quedan
+D 0x16E4 0x16E6 pies_atados
+D 0x16E6 0x16E8 manos_atadas
+D 0x16E8 0x16EA dormido
+D 0x16EA 0x16EC en_el_espacio
+D 0x16EC 0x16EE caben_monstruos Cuantos pueden nacer todavia: hasta 32 en el mapa
+D 0x16EE 0x16F0 ficha
+D 0x16F0 0x16F2 arg_ficha
+D 0x16F2 0x16F4 arg_segundo
+D 0x16F4 0x16F5 rumbo
+D 0x16F5 0x16F7 piso
+D 0x16F7 0x16F9 minax_vista
+D 0x16F9 0x16FB atraviesa
+D 0x16FB 0x16FD principal_argv
+D 0x16FD 0x16FF principal_argc
+D 0x16FF 0x1709 ficheros_de_fichas
+D 0x18F4 0x18FA ultimas_teclas
+D 0x342B 0x342D xeno
+D 0x342D 0x342F yako
+D 0x342F 0x3431 zabo
+D 0x3441 0x3457 planetas_xeno
+D 0x3457 0x346D planetas_yako
+D 0x346D 0x3483 planetas_zabo
+D 0x3D33 0x3D47 textos_del_adivino
+D 0x3C42 0x3C56 textos_del_tabernero
+D 0x289B 0x28A9 voces_extranas
+D 0x647A 0x6484 pasos_por_racion A pie 5, a caballo 3, en fragata nunca, en avion 4 y en lanzadera nunca
+D 0x53A2 0x53B4 clases_que_nacen Nueve parejas
+D 0x675B 0x675D posicion_de_la_puerta
+D 0x675D 0x6771 puertas_x Las cuatro posiciones de cada epoca
+D 0x6771 0x6785 puertas_y
+D 0x6756 0x6757 debajo_de_la_puerta
+D 0x6757 0x6758 puerta_x
+D 0x6758 0x6759 puerta_y
+D 0x6759 0x675B turnos_de_la_puerta
+D 0x7050 0x70F8 mapas_de_cada_sitio 14 filas (las epocas y los planetas) de seis sitios: el numero de su mapa, o -1
+D 0x7C6D 0x7C77 desvio_x
+D 0x7C77 0x7C81 desvio_y
+D 0x7C81 0x7CA5 tabla_sin_uso
+D 0x7CA5 0x7CB9 nombres_de_armas
+D 0x7D08 0x7D16 nombres_de_armaduras
+D 0x7D45 0x7D59 nombres_de_hechizos
+D 0x7DAB 0x7DCB nombres_de_objetos
+D 0x7E4E 0x7E58 nombres_de_rumbos
+D 0x7E71 0x7E7B nombres_de_giros
+D 0x7EA8 0x7EAC nombres_de_sexos
+D 0x7EB8 0x7EC0 nombres_de_oficios
+D 0x7ED6 0x7EDE nombres_de_razas
+D 0x7EFB 0x7F07 nombres_de_atributos
+D 0x7F27 0x7F57 nombres_de_monstruos
+D 0x8016 0x8020 nombres_de_transportes
+D 0x8040 0x804E nombres_de_sitios
+D 0x8077 0x8093 nombres_de_pueblos
+D 0x8106 0x8122 nombres_de_ciudades
+D 0x816B 0x8187 nombres_de_castillos
+D 0x81C6 0x81DC nombres_de_planetas
+L 0x82E3 paleta_de_mazmorra La de DNG.COM: aqui no la llama nadie
+L 0x82F2 paleta_del_mundo
+L 0x87A3 letra_a_control
+L 0x87AF llama_bios_teclado
+L 0x8983 situa_dibujo Los puntos de la pantalla: 28 + 24 x columna, 8 + 16 x fila
+L 0x8D25 vram_direccion
+L 0x8E4C musica_ninguna
+L 0x8E54 salta_a_m_carga
+L 0x8E57 salta_a_m_calla
+L 0x8E5A salta_a_m_lee
+L 0x8E5D salta_a_m_toca
+L 0x8E60 salta_a_m_quita
+L 0x724E nada_5
+D 0x224D 0x224F arg_de_dng El numero del sitio, en letra: 4 torre, 5 mazmorra
+D 0x821F 0x823D nombres_de_bichos Los quince de las mazmorras: aqui no los usa nadie
+# --- las reglas, a la cabeza de cada rutina
+B 0x173E El arranque de OUT.COM. La ficha, los monstruos y los dibujos ya estan en la VRAM, donde los dejo GEN.COM o DNG.COM.
+B 0x173E Luego, una vuelta por turno: la tecla (sin ella, al cabo de 60 miradas, es como el espacio), los monstruos, la puerta del tiempo, el hambre y el reloj de turnos.
+B 0x1987 Compara las seis ultimas teclas con una clave. Se llega al pulsar la exclamacion; antes hay que haber escrito JH1NRR, JF2AJA o EFEFEF.
+B 0x1987 Cada letra de la clave es tambien una orden, y se cumple: la J salta, la H pregunta, la N gasta una moneda si la hay...
+B 0x1BF3 Lo que suelta cada clase: guardia, dos llaves. Ladron (0x50) y trol (0x54): 25 de cada 100 veces una herramienta y, si no, uno de los 16 objetos, al azar; el 0, el RING, no se da.
+B 0x1BF3 Guerrero (0x4A) y caballero oscuro (0x5A): 25 de cada 100, HELM; si no, de 1 a 4 antorchas. Mago (0x4E) y montaraz maligno (0x5E): RING o WAND, a partes iguales. Los demas, nada.
+B 0x1DD3 El dano es 2 x arma + fuerza / 4. Minax, si sobrevive, cambia de sitio. Con cualquier arma se la hiere: no se mira que sea la espada rapida.
+B 0x1F05 Acierta si azar(0, 127) es menor que la agilidad. En un pueblo, el primer golpe a quien sea pone en guardia a los ocho guardias.
+B 0x2059 Se monta en lo que haya debajo. Si es un barco pirata tambien, y el pirata sigue ahi: la fragata que se gana es otra.
+B 0x2335 El canon: siempre da, y quita de 32 a 255.
+B 0x24F3 El juego dice en la taberna que el avion va con la SKULL KEY; lo que mira es el BRASS BUTTON (0x01D1).
+B 0x2687 Sin TRI-LITHIUM no hay despegue. La cuenta atras, el viaje, y el planeta visto desde arriba hasta que se aterriza.
+B 0x2949 Una de cada cien veces, en vez de lo suyo, una frase de otra parte: habla de los comandos ocultos y del programador.
+B 0x2A22 50 monedas: 300 puntos de vida si se tienen menos de 5.000, 200 si menos de 7.500, 100 si menos de 9.900 y ninguno de ahi arriba.
+B 0x2E3F Se roba si azar(1, 100) no pasa de 50, o siempre si se es ladron. Si falla, 13 de cada 100 veces la guardia ataca. Con la guardia ya en contra no sale nunca.
+B 0x2D63 De un golpe, un arma al azar de la 1 a la 8, o una armadura de la 1 a la 4, segun el lado de la ciudad.
+B 0x2F0E Solo mira las puertas que quedan al este o al oeste, y gasta una llave por puerta.
+B 0x38ED Con un numero impar de TRI-LITHIUM despues de gastar el del salto, el rumbo se pierde: las tres coordenadas salen de 0 a 7. Vale para el despegue y para cada salto.
+B 0x3BB5 Con una armadura por debajo de la 5 (el traje reflectante) la nave explota. Con las coordenadas del Sol, 4-4-4, se arde.
+B 0x4848 Cuanto valen las cosas. Las armas y las armaduras entran con el doble de su numero; los hechizos con el suyo; el caballo y la comida, con 4.
+B 0x4AB6 El monstruo acierta si azar(1, 100) no pasa de 50 y azar(0, 7) no es menor que la armadura. Quita su vida / 4 + 1; el doble si el jugador esta en un bosque y otra vez el doble dentro de un sitio.
+B 0x4D50 A dos casillas, 13 de cada 100 turnos hechizan: demonio y ent atan los pies; diablo y nigromante, las manos; balron y fantasma duermen; mago y montaraz maligno lanzan un proyectil.
+B 0x5464 Hasta 32 en el mapa. La clase sale de los bits de la cuenta de nacidos: impar, orco o trol (16 de vida); luego ladron o esqueleto (32), demonio o ent (64), monstruo marino o tortuga dragon (64), guerrero o caballero oscuro (128), fragata pirata (72), diablo o nigromante (192), mago o montaraz (224), y balron o fantasma (255).
+B 0x57F8 Hacen falta la varita o el baston, y solo sirven en las torres y las mazmorras: en el mundo y en los pueblos se gastan para nada.
+B 0x5AA1 Veinte turnos en los que los monstruos no dan un paso; si estan al lado, si que pegan.
+B 0x5B45 El anillo cuesta 500 monedas y la bendicion de Antos. La cuenta queda en 1, aunque se tuvieran mas.
+B 0x5BB5 100 monedas al del hotel de New San Antonio, en 2008: el unico modo de subir los atributos.
+B 0x5BEF Solo hace algo en la ciudad de 2008 y con cuatro personas: la 129, la espada rapida; la 130, el anillo; la 131, un arma, y la 132, los atributos. Los demas se quedan el dinero.
+B 0x6486 A pie, una racion cada 6 turnos; a caballo, cada 4; en avion, posado, cada 5. En fragata y en lanzadera no se come. En las mazmorras, y al pasar turno con el espacio, cada 11.
+B 0x6785 La puerta esta nueve turnos en cada una de sus cuatro posiciones. La casilla del mapa se cambia por la puerta y luego se devuelve.
+B 0x689A La posicion decide el destino: de las cinco epocas, la que hace ese numero sin contar la de salida. Se aparece en la posicion del mismo numero de la otra epoca.
+B 0x6A8C La muerte no acaba la partida: se renace en la isla de 2008 con 200 de vida, 200 raciones y lo que hubiera de objetos, hechizos, llaves y armaduras; se pierden el dinero y las armas.
+B 0x6C65 El campo de fuerza quita 1.000 de vida cada vez que se toca sin el anillo, y no deja pasar.
+B 0x71CB HEAP19.DAT: 17 bloques de 400 bytes, uno por pueblo, ciudad o castillo. Cada byte se invierte y se le suma 0x68.
+B 0x7174 HEAP.DAT: 28 bloques de 512 bytes, 64 fichas de 8. El 27 es el de las Leyendas; lo que anda por los otros mundos esta en la partida.
+B 0x711E MAP.DAT: 41 mapas de 64 x 64 bytes. Del 0 al 16, pueblos, ciudades y castillos; del 17 al 26, torres y mazmorras; del 27 al 40, los mundos.
+B 0x76F2 A tres casillas o menos, Minax quita 100 de vida en cada turno, sin fallar.
+B 0x7C09 Lo mismo por cualquier monstruo: de 1 a 24 monedas y de 1 a 4 de experiencia. La experiencia solo sirve para el nivel, que no se usa en nada mas que la pantalla de estado.
+B 0x86CD semilla = (semilla + 0x9248) girada tres veces a la derecha; se toman diez bits y el resto de dividir por el ancho. Las tiradas seguidas se parecen: por eso un ladron vencido a golpes con menos de 57 de agilidad nunca suelta un objeto de numero impar.

@@ -1,0 +1,46 @@
+0x0100   # el arranque: MSX-DOS carga el fichero aqui y salta
+!skip 0xB185 2   # saca_de_pila: detras de cada llamada va, en linea, la distancia en la pila
+!tabla 0x7B1D 10   # los diez ruidos del altavoz: jp (hl) con el numero de HL
+0x0127   # su direccion se carga en 0x0110: de ahi se copia o se llama: error_de_disco
+0x013E   # ninguna instruccion la llama ni la nombra: ultimo_error
+0x4E8C   # ninguna instruccion la llama ni la nombra
+0x5007   # ninguna instruccion la llama ni la nombra
+0x503D   # ninguna instruccion la llama ni la nombra
+0x5069   # ninguna instruccion la llama ni la nombra
+0x6540   # ninguna instruccion la llama ni la nombra
+0x65C3   # ninguna instruccion la llama ni la nombra
+0x65CF   # ninguna instruccion la llama ni la nombra
+0x65D2   # ninguna instruccion la llama ni la nombra
+0x69B6   # ninguna instruccion la llama ni la nombra
+0x6A8C   # ninguna instruccion la llama ni la nombra
+0x6A9D   # ninguna instruccion la llama ni la nombra
+0x6AAE   # ninguna instruccion la llama ni la nombra
+0x6AC9   # ninguna instruccion la llama ni la nombra
+0x6B0C   # ninguna instruccion la llama ni la nombra
+0x6B4F   # ninguna instruccion la llama ni la nombra
+0x6C04   # ninguna instruccion la llama ni la nombra
+0x6C5F   # ninguna instruccion la llama ni la nombra
+0x6CEB   # ninguna instruccion la llama ni la nombra
+0x7469   # ninguna instruccion la llama ni la nombra
+0x783A   # ninguna instruccion la llama ni la nombra: punto_encima
+0x784D   # ninguna instruccion la llama ni la nombra: lee_punto
+0x79FB   # ninguna instruccion la llama ni la nombra: numero_del_reloj
+0x7A22   # su direccion se carga en 0x79CA, 0x79DB: de ahi se copia o se llama
+0x7EBF   # ninguna instruccion la llama ni la nombra: copia_de_pantalla
+0x7F9E   # ninguna instruccion la llama ni la nombra: vdp_paleta_0
+0x7FAF   # ninguna instruccion la llama ni la nombra: espera_cuadros
+0x7FD1   # ninguna instruccion la llama ni la nombra: vram_pon_byte
+0x80CA   # ninguna instruccion la llama ni la nombra
+0x80E4   # ninguna instruccion la llama ni la nombra: m_nada_2
+0x8214   # su direccion se carga en 0x80FE: de ahi se copia o se llama: m_cuadro
+0x943B   # ninguna instruccion la llama ni la nombra: al_acabar
+0x964F   # su direccion se carga en 0x9987: de ahi se copia o se llama: compara_cadenas_indirecto
+0xA9BB   # ninguna instruccion la llama ni la nombra: kbhit
+0xA9D0   # ninguna instruccion la llama ni la nombra: getch
+0xAA0A   # ninguna instruccion la llama ni la nombra
+0xAD81   # su direccion se carga en 0x9B40: de ahi se copia o se llama: ejecuta_cargado
+0xADC0   # ninguna instruccion la llama ni la nombra: cambia_trozos
+0xAE5C   # su direccion se carga en 0xAE47: de ahi se copia o se llama: qsort_cambia
+0xAFEF   # ninguna instruccion la llama ni la nombra: largo_divide_sin_signo
+0xB091   # ninguna instruccion la llama ni la nombra: largo_compara_sin_signo
+0xB185   # ninguna instruccion la llama ni la nombra: saca_de_pila

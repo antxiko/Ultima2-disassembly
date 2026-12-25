@@ -1,0 +1,3137 @@
+# COMMAND.COM: la presentacion. Los nombres y los comentarios son nuestros.
+L 0x692F creditos La primera pantalla, mientras se leen las imagenes
+L 0x71DA marcas_y_a_jugar La ultima pantalla, con las marcas registradas, y se pasa a GEN.COM
+L 0x72BE ensena_el_titulo
+L 0x74FB musica_ninguna
+L 0x7986 llama_subrom_con_registros Los registros salen de una tabla y vuelven a ella
+L 0x79E6 llama_basic_con_registros
+L 0x7DB4 cadena_a_error
+L 0x9067 error_critico
+L 0x9079 ctrl_c
+L 0x922D pon_letra_suelta
+L 0x929B salta_a_m_carga
+L 0x929E salta_a_m_calla
+L 0x92A1 salta_a_m_lee
+L 0x92A4 salta_a_m_toca
+L 0x92A7 salta_a_m_quita
+# --- las reglas, a la cabeza de cada rutina
+B 0x692F La primera pantalla del juego: los creditos. Detras, el logotipo de Origin y el titulo.
+B 0x9700 Lee el sector 901 del disco, que cae en la segunda mitad de MENT.BIN: "Ultima II MSX2" y 498 bytes 0xF7. Si no es asi, la primera llamada de _main se cambia por un salto y el juego no arranca.
+# --- lo de aqui abajo lo escribe tools/anota.py: no tocar a mano ---
+L 0x0100 arranque  
+L 0x6A1C paginas  Que pagina se ve y en cual se dibuja: 0 la 0 en las dos, 1 se ve la 1, 2 se dibuja en la 1, 3 la 1 en las dos
+L 0x6A4E descomprime_titulo  TITLE.BIN a la VRAM: dos bytes iguales seguidos llevan detras cuantos son en total (0 es 256)
+L 0x6B19 carga_imagenes  
+L 0x6BD4 pinta_trozo  
+L 0x6C23 pinta_seis_trozos  
+L 0x6C48 anima_titulo  Quince relampagos, con pausas al azar, si no se toca una tecla
+L 0x6CE1 guarda_bandas  
+L 0x6D42 cuantos_bits  
+L 0x6D55 pinta_cuatro_puntos  
+L 0x6E3F funde  Pinta todos los puntos del dibujo en un orden que parece al azar: un registro de desplazamiento con realimentacion
+L 0x6EE7 funde_logotipo  
+L 0x6F67 abre_logotipo  
+L 0x731B pon_logotipo  
+L 0x7349 presenta  
+L 0x739C principal  
+L 0x73D3 prepara_pantalla  SCREEN 7 y los 16 colores
+L 0x7407 carga_letras  FONT.BIN, a la VRAM, desde la 0x1D400: 256 letras de 8 x 16
+L 0x7464 espera  
+L 0x7480 empieza_musica  
+L 0x7496 acaba_musica  
+L 0x74A2 musica  
+L 0x7503 pon_pagina  
+L 0x7511 pantalla_de_texto  
+L 0x7518 pon_bloque  
+L 0x7641 vdp_empieza_envio  
+L 0x7650 lee_bloque  
+L 0x773C ancho_4_bits  
+L 0x774E ancho_2_bits  
+L 0x7773 rectangulo  
+L 0x7826 punto  
+L 0x786D pon_color_de_paleta  
+L 0x7878 colores  
+L 0x788A vram_pon_byte  
+L 0x7890 vram_direccion  
+L 0x78AE vdp_libre_36  
+L 0x78B0 vdp_libre  
+L 0x78D3 vram_banco  
+L 0x7901 vdp_estado_0  
+L 0x7902 vdp_estado  
+L 0x790A puerto_del_vdp  
+L 0x791C azar  
+L 0x793C multiplica_alto  
+L 0x7953 borra_pantalla  
+L 0x795B lee_letra  
+L 0x7962 modo_de_pantalla  
+L 0x7978 enciende_pantalla  
+L 0x797F apaga_pantalla  
+L 0x79B7 llama_subrom  
+L 0x7A17 llama_basic  
+L 0x7A46 llama_bios  
+L 0x7AA1 _main  argc, argv y las redirecciones de la linea de ordenes
+L 0x7DC1 quita_comillas  
+L 0x7E47 execl  Carga otro programa del disco y le da el mando
+L 0x7E73 execv  
+L 0x7EC2 ejecuta  
+L 0x7F33 argumento_a_fcb  
+L 0x7F57 anade_argumento  
+L 0x7F9B nombre_del_programa  
+L 0x7FD7 salta_blancos  
+L 0x7FE4 exit  
+L 0x800C fputs  
+L 0x8033 fopen  
+L 0x82A3 que_dispositivo  
+L 0x8330 mismo_nombre  
+L 0x835F cierra_todo  
+L 0x83A8 fclose  
+L 0x841E fgetc  
+L 0x846B ungetc  
+L 0x84CE getc  
+L 0x854B fputc  
+L 0x8581 putc  
+L 0x85FA llena_buffer  
+L 0x8667 fflush  
+L 0x8760 creat  
+L 0x87B3 open  
+L 0x8819 close  
+L 0x8849 lseek  
+L 0x88F0 read  
+L 0x892F write  
+L 0x896C rename  
+L 0x89CD unlink  
+L 0x8A0A fcb_a_nombre  
+L 0x8A63 nombre_a_fcb  
+L 0x8AC3 unidad_valida  
+L 0x8AF1 parte_nombre  
+L 0x8B6C copia_parte  
+L 0x8BAE letra_de_nombre  
+L 0x8BF8 fcb_nuevo  
+L 0x8C3D suelta_fcb  
+L 0x8C57 fcb_de  
+L 0x8DA2 lee_del_teclado  
+L 0x8E10 hay_tecla  
+L 0x8E1A alloc  
+L 0x8EE8 free  
+L 0x8FEC sbrk  
+L 0x901F strcpy  
+L 0x902A toupper  
+L 0x9033 vigila_errores  
+L 0x9038 deja_de_vigilar  
+L 0x903D engancha_ctrl_c  
+L 0x9057 quita_ctrl_c  
+L 0x905E quita_errores  
+L 0x9097 salta_a_manejador  
+L 0x909E setjmp  
+L 0x90B1 longjmp  
+L 0x90C1 cargador  Se copia a la pila y lee el programa nuevo encima del viejo
+L 0x90F5 memset  BC bytes desde HL con E
+L 0x9100 memcpy  BC bytes de HL a DE
+L 0x9107 bdos  La funcion A de MSX-DOS
+L 0x910D compara_con_signo  HL con DE: acarreo si HL es menor
+L 0x911B desplaza_derecha  HL, B veces
+L 0x9124 divide_sin_signo  HL entre DE; el resto, en DE
+L 0x9140 multiplica  HL por DE
+L 0x9152 mete_en_pila_4  
+L 0x9158 mete_en_pila  
+L 0x9165 pila_10  
+L 0x916B pila_6  
+L 0x9171 pila_4  
+L 0x9177 saca_de_pila  La palabra que esta tan honda en la pila como dicen los dos bytes de detras de la llamada
+L 0x9184 pon_texto  El texto HL, del color E, donde este el cursor
+L 0x9236 situa  El cursor en la columna HL y el renglon DE
+L 0x92AD m_nada_2  
+L 0x92D3 m_calla_ya  
+L 0x9308 m_lee_fichero  
+L 0x93B5 m_toca_ya  
+L 0x93DD m_cuadro  A cada cuadro: un paso de cada canal, y al acabar los tres vuelve a empezar
+L 0x9401 m_empieza  Salta los 256 bytes de cabecera y busca las tres pistas, separadas por 0xFE
+L 0x9458 m_canal_a_cero  
+L 0x9482 m_paso  
+L 0x94AD m_paso_de_canal  
+L 0x95E1 m_calla_canal  
+L 0x95E8 m_pon_nota  
+L 0x960D m_escribe_psg  
+L 0x9619 m_lee_psg  
+L 0x9625 m_llama_bios  
+L 0x9632 m_nada_2_ya  
+L 0x9700 proteccion  Por aqui empieza de verdad el programa: el JP de 0x0116 viene aqui. Si el disco es bueno, escribe 0xCD (CALL) en 0x9ADB; si no, 0xC3 (JP), y el programa se va al limbo
+L 0x9715 busca_la_clave  Dos intentos
+L 0x9723 mira_el_sector  El ultimo del disco, el 1.439: 16 letras de clave y 496 bytes 0xF7
+L 0x974B lee_sector  Con la funcion 0x2F de MSX-DOS, que lee sectores sin pasar por los ficheros
+D 0x33DD 0x348F filas_origen  Donde empieza cada una de las 89 filas de ORIGIN.BIN
+D 0x348F 0x4329 origen  ORIGIN.BIN: el logotipo de Origin, 89 filas de 42 bytes, un bit por punto
+D 0x4329 0x681D bandas  Las 55 filas de la pantalla que se vuelven a pintar para que el logotipo se abra en dos
+D 0x681D 0x681F puntero_dif  
+D 0x681F 0x6821 fichero_titulo  
+D 0x6821 0x6823 donde_en_vram  
+D 0x6823 0x6825 byte_de_antes  
+D 0x6825 0x6827 repetidos  
+D 0x6827 0x6829 cuantos_van  
+D 0x6859 0x685B color_f9  
+D 0x685D 0x685F color_fd  
+D 0x6D1C 0x6D20 mascaras  Los bits de un byte
+D 0x6D20 0x6D42 polinomios  El que hace que el registro de desplazamiento pase una vez por todos los puntos, segun los bits que hagan falta
+D 0x73B3 0x73D3 paleta  Los 16 colores
+D 0x9633 0x96F1 m_notas  El periodo de cada nota del PSG
+F 0x73B3 w8
+F 0x9633 w12
+# --- de aqui abajo, automatico
+D 0x0119 0x012A txt_0119  "MSX-C ver 1.1 CK"
+D 0x012A 0x013D creditos_v1  Datos de creditos
+D 0x013D 0x014D creditos_v2  Datos de creditos
+D 0x014D 0x0156 creditos_v3  Datos de creditos
+D 0x0156 0x0159 creditos_v4  Variable de creditos
+D 0x0159 0x015F creditos_v5  Datos de creditos
+D 0x015F 0x0174 creditos_v6  Datos de creditos
+D 0x0174 0x0195 creditos_v7  Datos de creditos
+D 0x0195 0x01A7 creditos_v8  Datos de creditos
+D 0x01A7 0x01B5 creditos_v9  Datos de creditos
+D 0x01B5 0x01F0 creditos_v10  Datos de creditos
+D 0x01F0 0x0200 creditos_v11  Datos de creditos
+D 0x0200 0x0300 creditos_v12  Datos de creditos
+D 0x0300 0x0400 creditos_v13  Datos de creditos
+D 0x0400 0x0961 creditos_v14  Datos de creditos
+D 0x0961 0x0E9A creditos_v15  Datos de creditos
+D 0x0E9A 0x1000 creditos_v16  Datos de creditos
+D 0x1000 0x21DD creditos_v17  Datos de creditos
+D 0x21DD 0x32B4 creditos_v18  Datos de creditos
+D 0x32B4 0x3333 creditos_v19  Datos de creditos
+D 0x3333 0x33DD creditos_v20  Datos de creditos
+D 0x6829 0x682B creditos_v21  Variable de creditos
+D 0x682B 0x682C creditos_v22  Variable de creditos
+D 0x682C 0x682E creditos_v23  Variable de creditos
+D 0x682E 0x6830 creditos_v24  Variable de creditos
+D 0x6830 0x6832 creditos_v25  Variable de creditos
+D 0x6832 0x6834 creditos_v26  Variable de creditos
+D 0x6834 0x6836 creditos_v27  Variable de creditos
+D 0x6836 0x6837 creditos_v28  Variable de creditos
+D 0x6837 0x6839 creditos_v29  Variable de creditos
+D 0x6839 0x683B creditos_v30  Variable de creditos
+D 0x683B 0x683D creditos_v31  Variable de creditos
+D 0x683D 0x683F creditos_v32  Variable de creditos
+D 0x683F 0x6841 creditos_v33  Variable de creditos
+D 0x6841 0x6843 creditos_v34  Variable de creditos
+D 0x6843 0x6845 creditos_v35  Variable de creditos
+D 0x6845 0x6847 creditos_v36  Variable de creditos
+D 0x6847 0x6849 creditos_v37  Variable de creditos
+D 0x6849 0x684B creditos_v38  Variable de creditos
+D 0x684B 0x684D creditos_v39  Variable de creditos
+D 0x684D 0x684F creditos_v40  Variable de creditos
+D 0x684F 0x6851 creditos_v41  Variable de creditos
+D 0x6851 0x6853 creditos_v42  Variable de creditos
+D 0x6853 0x6855 creditos_v43  Variable de creditos
+D 0x6855 0x6857 creditos_v44  Variable de creditos
+D 0x6857 0x6859 creditos_v45  Variable de creditos
+D 0x685B 0x685D creditos_v46  Variable de creditos
+D 0x685F 0x686A txt_685F  "Ultima  II"
+D 0x686A 0x6889 txt_686A  "The Revenge of the Enchantress"
+D 0x6889 0x6898 txt_6889  "Copyright 1982"
+D 0x6898 0x68AE txt_6898  "by Richard A.Garriott"
+D 0x68AE 0x68BF txt_68AE  "Translation work"
+D 0x68BF 0x68D6 txt_68BF  "by JH1NRR/DeskTop Inc."
+D 0x68D6 0x68F4 txt_68D6  "Co-work by Super Station Inc."
+D 0x68F4 0x6912 txt_68F4  "Produced by Newtopia planning"
+D 0x6912 0x692F txt_6912  "Presented by Ponycanyon Inc."
+D 0x6AF5 0x6B00 txt_6AF5  "origin.bin"
+D 0x6B00 0x6B0B txt_6B00  "title2.dif"
+D 0x6B0B 0x6B16 txt_6B0B  "title2.bin"
+D 0x6B16 0x6B19 txt_6B16  "rb"
+D 0x70F0 0x7108 txt_70F0  "ULTIMA and LORD BRITISH"
+D 0x7108 0x7117 txt_7108  "are registered"
+D 0x7117 0x7136 txt_7117  "trademarks of Richard Garriott"
+D 0x7136 0x714F txt_7136  "and Origin Systems, Inc."
+D 0x714F 0x716E txt_714F  "MSX Conversion by DeskTop Inc."
+D 0x716E 0x7176 txt_716E  "gen.com"
+D 0x7176 0x7190 txt_7176  "ウルティマ ディスクを ドライブ1に いれ、"
+D 0x7190 0x71A4 txt_7190  "スペースキーを おしてください !"
+D 0x71A4 0x71BE txt_71A4  "                         "
+D 0x71BE 0x71D2 txt_71BE  "                   "
+D 0x71D2 0x71DA txt_71D2  "gen.com"
+D 0x733D 0x7349 txt_733D  "Presents..."
+D 0x73FC 0x73FE carga_letras_v1  Variable de carga_letras
+D 0x73FE 0x7407 txt_73FE  "font.bin"
+D 0x747C 0x747D empieza_musica_v1  Variable de empieza_musica
+D 0x747D 0x747E empieza_musica_v2  Variable de empieza_musica
+D 0x747E 0x747F empieza_musica_v3  Variable de empieza_musica
+D 0x747F 0x7480 empieza_musica_v4  Variable de empieza_musica
+D 0x7502 0x7503 pon_pagina_v1  Variable de pon_pagina
+D 0x7909 0x790A puerto_del_vdp_v1  Variable de puerto_del_vdp
+D 0x7918 0x791A azar_v1  Variable de azar
+D 0x791A 0x791C azar_v2  Variable de azar
+D 0x7A4F 0x7A51 _main_v1  Variable de _main
+D 0x7A51 0x7A53 _main_v2  Variable de _main
+D 0x7A53 0x7A55 _main_v3  Variable de _main
+D 0x7A55 0x7A57 _main_v4  Variable de _main
+D 0x7A57 0x7A59 _main_v5  Variable de _main
+D 0x7A59 0x7A5B _main_v6  Variable de _main
+D 0x7A5B 0x7A5C _main_v7  Variable de _main
+D 0x7A5C 0x7A5E _main_v8  Variable de _main
+D 0x7A5E 0x7A62 txt_7A5E  "con"
+D 0x7A62 0x7A64 _main_v9  Variable de _main
+D 0x7A64 0x7A6B txt_7A64  "*:|out"
+D 0x7A6B 0x7A70 txt_7A6B  "<*:|"
+D 0x7A70 0x7A85 txt_7A70  "bad temporary drive "
+D 0x7A85 0x7A87 txt_7A85  "r"
+D 0x7A87 0x7A94 txt_7A87  "can't open: "
+D 0x7A94 0x7AA1 txt_7A94  "can't make: "
+D 0x7DB3 0x7DB4 cadena_a_error_v1  Variable de cadena_a_error
+D 0x7E2C 0x7E47 txt_7E2C  "execl: progname is missing"
+D 0x7E71 0x7E73 execv_v1  Variable de execv
+D 0x7EB3 0x7EB5 ejecuta_v1  Variable de ejecuta
+D 0x7EB5 0x7EC2 txt_7EB5  "Can't exec: "
+D 0x7F31 0x7F33 argumento_a_fcb_v1  Variable de argumento_a_fcb
+D 0x7F8B 0x7F8D nombre_del_programa_v1  Variable de nombre_del_programa
+D 0x7F8D 0x7F8F nombre_del_programa_v2  Variable de nombre_del_programa
+D 0x7F8F 0x7F9B nombre_del_programa_v3  Datos de nombre_del_programa
+D 0x7FF2 0x8006 fputs_v1  Datos de fputs
+D 0x8006 0x800A fputs_v2  Variable de fputs
+D 0x800A 0x800C fputs_v3  Variable de fputs
+D 0x8029 0x802B fopen_v1  Variable de fopen
+D 0x802B 0x802D fopen_v2  Variable de fopen
+D 0x802D 0x802E fopen_v3  Variable de fopen
+D 0x802E 0x802F fopen_v4  Variable de fopen
+D 0x802F 0x8031 fopen_v5  Variable de fopen
+D 0x8031 0x8033 fopen_v6  Variable de fopen
+D 0x828D 0x828F que_dispositivo_v1  Variable de que_dispositivo
+D 0x828F 0x8293 txt_828F  "CON"
+D 0x8293 0x8297 txt_8293  "LST"
+D 0x8297 0x829B txt_8297  "PRN"
+D 0x829B 0x829F txt_829B  "AUX"
+D 0x829F 0x82A3 txt_829F  "NUL"
+D 0x832E 0x8330 mismo_nombre_v1  Variable de mismo_nombre
+D 0x835D 0x835F cierra_todo_v1  Variable de cierra_todo
+D 0x83A7 0x83A8 fclose_v1  Variable de fclose
+D 0x841C 0x841E fgetc_v1  Variable de fgetc
+D 0x846A 0x846B ungetc_v1  Variable de ungetc
+D 0x8548 0x8549 fputc_v1  Variable de fputc
+D 0x8549 0x854B fputc_v2  Variable de fputc
+D 0x85F8 0x85FA llena_buffer_v1  Variable de llena_buffer
+D 0x8665 0x8667 fflush_v1  Variable de fflush
+D 0x86E4 0x86FC creat_v1  Datos de creat
+D 0x86FC 0x875C creat_v2  Datos de creat
+D 0x875C 0x875E creat_v3  Variable de creat
+D 0x875E 0x8760 creat_v4  Variable de creat
+D 0x87AF 0x87B1 open_v1  Variable de open
+D 0x87B1 0x87B3 open_v2  Variable de open
+D 0x8817 0x8819 close_v1  Variable de close
+D 0x8844 0x8846 lseek_v1  Variable de lseek
+D 0x8846 0x8847 lseek_v2  Variable de lseek
+D 0x8847 0x8849 lseek_v3  Variable de lseek
+D 0x88EC 0x88EE read_v1  Variable de read
+D 0x88EE 0x88F0 read_v2  Variable de read
+D 0x892B 0x892D write_v1  Variable de write
+D 0x892D 0x892F write_v2  Variable de write
+D 0x896A 0x896C rename_v1  Variable de rename
+D 0x89CB 0x89CD unlink_v1  Variable de unlink
+D 0x8A09 0x8A0A fcb_a_nombre_v1  Variable de fcb_a_nombre
+D 0x8AEE 0x8AF0 parte_nombre_v1  Variable de parte_nombre
+D 0x8AF0 0x8AF1 parte_nombre_v2  Variable de parte_nombre
+D 0x8B6A 0x8B6C copia_parte_v1  Variable de copia_parte
+D 0x8BF6 0x8BF8 fcb_nuevo_v1  Variable de fcb_nuevo
+D 0x8C3B 0x8C3D suelta_fcb_v1  Variable de suelta_fcb
+D 0x8C73 0x8C9B lee_del_teclado_v1  Datos de lee_del_teclado
+D 0x8C9B 0x8C9C lee_del_teclado_v2  Variable de lee_del_teclado
+D 0x8C9C 0x8C9D lee_del_teclado_v3  Variable de lee_del_teclado
+D 0x8C9D 0x8D9E lee_del_teclado_v4  Datos de lee_del_teclado
+D 0x8D9E 0x8DA0 lee_del_teclado_v5  Variable de lee_del_teclado
+D 0x8DA0 0x8DA2 lee_del_teclado_v6  Variable de lee_del_teclado
+D 0x8E16 0x8E18 alloc_v1  Variable de alloc
+D 0x8E18 0x8E1A alloc_v2  Variable de alloc
+D 0x8EE4 0x8EE6 free_v1  Variable de free
+D 0x8EE6 0x8EE8 free_v2  Variable de free
+D 0x8FE4 0x8FE6 sbrk_v1  Variable de sbrk
+D 0x8FE6 0x8FE8 sbrk_v2  Variable de sbrk
+D 0x8FE8 0x8FEA sbrk_v3  Variable de sbrk
+D 0x8FEA 0x8FEC sbrk_v4  Variable de sbrk
+D 0x901D 0x901F strcpy_v1  Variable de strcpy
+D 0x9065 0x9067 error_critico_v1  Variable de error_critico
+D 0x9077 0x9079 ctrl_c_v1  Variable de ctrl_c
+D 0x90F1 0x90F5 memset_v1  Datos de memset
+D 0x9241 0x9242 salta_a_m_carga_v1  Variable de salta_a_m_carga
+D 0x9242 0x9243 salta_a_m_carga_v2  Variable de salta_a_m_carga
+D 0x9243 0x9244 salta_a_m_carga_v3  Variable de salta_a_m_carga
+D 0x9244 0x9245 vacio_9244  Un texto vacio: solo pasa de linea
+D 0x9245 0x9246 salta_a_m_carga_v4  Variable de salta_a_m_carga
+D 0x9246 0x9247 salta_a_m_carga_v5  Variable de salta_a_m_carga
+D 0x9247 0x9257 salta_a_m_carga_v6  Datos de salta_a_m_carga
+D 0x9257 0x925B salta_a_m_carga_v7  Datos de salta_a_m_carga
+D 0x925B 0x929B salta_a_m_carga_v8  Datos de salta_a_m_carga
+D 0x92AA 0x92AD m_nada_2_v1  Datos de m_nada_2
+D 0x9356 0x9357 m_toca_ya_v1  Variable de m_toca_ya
+D 0x9357 0x9363 txt_9357  "ULT?????MCP"
+D 0x9363 0x9364 m_toca_ya_v2  Variable de m_toca_ya
+D 0x9364 0x9376 m_toca_ya_v3  Datos de m_toca_ya
+D 0x9376 0x9377 m_toca_ya_v4  Variable de m_toca_ya
+D 0x9377 0x9379 m_toca_ya_v5  Variable de m_toca_ya
+D 0x9379 0x937B m_toca_ya_v6  Variable de m_toca_ya
+D 0x937B 0x9380 txt_937B  "ULT2"
+D 0x9380 0x9386 txt_9380  "ULT23"
+D 0x9386 0x938B txt_9386  "ULT6"
+D 0x938B 0x9390 txt_938B  "ULT7"
+D 0x9390 0x9397 txt_9390  "ULT12R"
+D 0x9397 0x939D txt_9397  "ULT17"
+D 0x939D 0x93A2 txt_939D  "ULT1"
+D 0x93A2 0x93A9 txt_93A2  "ULT16R"
+D 0x93A9 0x93AF txt_93A9  "ULT21"
+D 0x93AF 0x93B5 txt_93AF  "ULT20"
+D 0x93FC 0x9401 m_empieza_v1  Datos de m_empieza
+D 0x9631 0x9632 m_nada_2_ya_v1  Variable de m_nada_2_ya
+D 0x96F1 0x96F2 proteccion_v1  Variable de proteccion
+D 0x96F2 0x96F3 proteccion_v2  Variable de proteccion
+D 0x96F3 0x96F5 proteccion_v3  Variable de proteccion
+D 0x96F5 0x96F7 proteccion_v4  Variable de proteccion
+D 0x96F7 0x96F8 proteccion_v5  Variable de proteccion
+D 0x96F8 0x96F9 proteccion_v6  Variable de proteccion
+D 0x96F9 0x9700 proteccion_v7  Datos de proteccion
+D 0x975E 0x9770 lee_sector_v1  Datos de lee_sector
+D 0x6EA3 0x6EA5 en_linea_6EA3  A que distancia de la pila esta lo que saca la llamada de delante
+D 0x6EA9 0x6EAB en_linea_6EA9  A que distancia de la pila esta lo que saca la llamada de delante
+D 0x6EAF 0x6EB1 en_linea_6EAF  A que distancia de la pila esta lo que saca la llamada de delante
+D 0x6DA9 0x6DAB en_linea_6DA9  A que distancia de la pila esta lo que saca la llamada de delante
+D 0x6DAF 0x6DB1 en_linea_6DAF  A que distancia de la pila esta lo que saca la llamada de delante
+D 0x6DBB 0x6DBD en_linea_6DBB  A que distancia de la pila esta lo que saca la llamada de delante
+D 0x6DCB 0x6DCD en_linea_6DCB  A que distancia de la pila esta lo que saca la llamada de delante
+D 0x6E05 0x6E07 en_linea_6E05  A que distancia de la pila esta lo que saca la llamada de delante
+D 0x6E0B 0x6E0D en_linea_6E0B  A que distancia de la pila esta lo que saca la llamada de delante
+D 0x6E17 0x6E19 en_linea_6E17  A que distancia de la pila esta lo que saca la llamada de delante
+D 0x6E20 0x6E22 en_linea_6E20  A que distancia de la pila esta lo que saca la llamada de delante
+D 0x6E34 0x6E36 en_linea_6E34  A que distancia de la pila esta lo que saca la llamada de delante
+C 0x0100 C = C; a 0x0103
+C 0x0113 *(v0080-127) = 0
+C 0x0116 s0 = 0; vuelve con proteccion(129, (char)BC)
+C 0x692F prepara_pantalla()
+C 0x6932 prepara_pantalla()
+C 0x6935 carga_letras()
+C 0x6938 apaga_pantalla()
+C 0x694E rectangulo(170, 10, 342, 12, (hi(BC?):5), (hi(BC?):0))
+C 0x6967 rectangulo(170, 28, 342, 30, (hi(BC?):5), (hi(BC?):0))
+C 0x6973 situa(11, 2)
+C 0x697D pon_texto(txt_685F, color_fd)
+C 0x6986 situa(1, 6)
+C 0x6990 pon_texto(txt_686A, color_fd)
+C 0x6999 situa(1, 9)
+C 0x69A3 pon_texto(txt_6889, color_fd)
+C 0x69AC situa(10, 10)
+C 0x69B6 pon_texto(txt_6898, color_fd)
+C 0x69BF situa(1, 13)
+C 0x69C9 pon_texto(txt_68AE, color_fd)
+C 0x69D2 situa(10, 14)
+C 0x69DC pon_texto(txt_68BF, color_fd)
+C 0x69E5 situa(2, 16)
+C 0x69EF pon_texto(txt_68D6, color_fd)
+C 0x69F8 situa(1, 20)
+C 0x6A02 pon_texto(txt_68F4, color_fd)
+C 0x6A0B situa(2, 22)
+C 0x6A15 pon_texto(txt_6912, color_fd)
+C 0x6A18 r25 = enciende_pantalla()
+C 0x6A1D if (!A) a 0x6A30
+C 0x6A22 if (A == 2) a 0x6A37
+C 0x6A27 if (A == 1) a 0x6A3E
+C 0x6A2C if (A == 3) a 0x6A46
+C 0x6A2F vuelve con A
+C 0x6A33 r1 = pon_pagina(0, 0)
+C 0x6A36 vuelve con r1
+C 0x6A3A r2 = pon_pagina(0, 1)
+C 0x6A3D vuelve con r2
+C 0x6A42 r3 = pon_pagina(1, 0)
+C 0x6A45 vuelve con r3
+C 0x6A4A r4 = pon_pagina(1, 1)
+C 0x6A4D vuelve con r4
+C 0x6A51 donde_en_vram = 0
+C 0x6A57 cuantos_van = 0
+C 0x6A5D fgetc(fichero_titulo, DE)
+C 0x6A60 byte_de_antes = r1
+C 0x6A69 if (hi(cuantos_van) >= 212) a 0x6AE9
+C 0x6A6F r2 = fgetc(fichero_titulo, DE)
+C 0x6A7D HL = r2; DE = byte_de_antes; if (HL == DE) a 0x6A9E
+C 0x6A89 cuantos_van++
+C 0x6A90 donde_en_vram++
+C 0x6A94 r3 = vram_pon_byte(donde_en_vram, DE)
+C 0x6A98 byte_de_antes = HL
+C 0x6A9B a 0x6A63
+C 0x6AA1 r4 = fgetc(fichero_titulo, DE)
+C 0x6AA6 repetidos = r4
+C 0x6AAC DE = r4; if (DE != 0) a 0x6AB7
+C 0x6AB3 repetidos = &arranque
+C 0x6AB6 DE = &arranque
+C 0x6ABB cuantos_van += DE
+C 0x6AC2 repetidos--
+C 0x6AC8 if (repetidos == 0) a 0x6ADD
+C 0x6AD3 donde_en_vram++
+C 0x6AD7 r5 = vram_pon_byte(donde_en_vram, (hi(DE):byte_de_antes))
+C 0x6ADA a 0x6ABE
+C 0x6AE0 r6 = fgetc(fichero_titulo, DE)
+C 0x6AE3 byte_de_antes = r6
+C 0x6AE6 a 0x6A63
+C 0x6AF1 r7 = ungetc(byte_de_antes, fichero_titulo)
+C 0x6B1F r1 = open(txt_6AF5, 0)
+C 0x6B26 s0 = r1; if (r1 != -1) a 0x6B32
+C 0x6B29 pantalla_de_texto()
+C 0x6B2F exit(1)
+C 0x6B3A read(s0, origen, creditos_v16)
+C 0x6B3E close(s0)
+C 0x6B41 HL = 0
+C 0x6B4A if (HL >= 89) a 0x6B71
+C 0x6B4D creditos_v21 = HL
+C 0x6B6B filas_origen[creditos_v21] = origen+HL*42
+C 0x6B6E HL = HL+1; a 0x6B44
+C 0x6B77 r6 = open(txt_6B00, 0)
+C 0x6B7E s0 = r6; if (r6 != -1) a 0x6B8A
+C 0x6B81 pantalla_de_texto()
+C 0x6B87 exit(1)
+C 0x6B92 read(s0, 297, creditos_v19)
+C 0x6B96 close(s0)
+C 0x6BA4 r11 = fopen(2, txt_6B0B, txt_6B16)
+C 0x6BA9 fichero_titulo = r11
+C 0x6BAE BC = txt_6B16; if (r11 != 0) a 0x6BBA
+C 0x6BB1 pantalla_de_texto()
+C 0x6BB7 exit(1)
+C 0x6BBA r14 = hay_tecla(BC)
+C 0x6BBE if (r14) a 0x6BCD
+C 0x6BC3 paginas(2)
+C 0x6BC6 descomprime_titulo(DE?)
+C 0x6BCA paginas(0)
+C 0x6BD0 r18 = fclose(fichero_titulo, DE, BC)
+C 0x6BDF puntero_dif += 4
+C 0x6BFA r1 = pon_bloque(puntero_dif, 0, *(int*)puntero_dif, *(int*)(puntero_dif+2), (hi(BC):1), (hi(BC):0))
+C 0x6C1F puntero_dif = puntero_dif+*(int*)(puntero_dif+2)*(*(int*)puntero_dif>>1)+4
+C 0x6C26 puntero_dif = 297
+C 0x6C2A creditos_v22 = 0; A = 0
+C 0x6C2F if (A >= 6) vuelve
+C 0x6C30 r1 = hay_tecla(BC)
+C 0x6C34 if (r1) vuelve
+C 0x6C35 pinta_trozo(DE, BC)
+C 0x6C3B espera(3, DE?)
+C 0x6C42 creditos_v22 = creditos_v22+1
+C 0x6C45 A = creditos_v22+1; a 0x6C2D
+C 0x6C48 r1 = hay_tecla(BC)
+C 0x6C4E creditos_v23 = r1
+C 0x6C53 if (r1 != 0) a 0x6CD9
+C 0x6C58 paginas(3)
+C 0x6C5B DE = 0
+C 0x6C64 if (DE >= 15) a 0x6CA6
+C 0x6C6B r3 = azar(36, DE)
+C 0x6C6F s0 = DE; DE = r3+1
+C 0x6C76 if (DE < 1) a 0x6C90
+C 0x6C7D espera(4, DE)
+C 0x6C80 r5 = hay_tecla(BC?)
+C 0x6C89 if (r5 != 0) a 0x6C90
+C 0x6C8D DE = DE-1; a 0x6C70
+C 0x6C90 pinta_seis_trozos(BC)
+C 0x6C93 r7 = hay_tecla(BC?)
+C 0x6C99 creditos_v23 = r7
+C 0x6C9F DE = s0; if (r7 != 0) a 0x6CA6
+C 0x6CA3 DE = DE+1; a 0x6C5E
+C 0x6CA9 r8 = azar(18, DE)
+C 0x6CAD DE = r8+1
+C 0x6CB4 if (DE < 1) a 0x6CD1
+C 0x6CBB espera(1, DE)
+C 0x6CBE r10 = hay_tecla(BC?)
+C 0x6CC4 creditos_v23 = r10
+C 0x6CCA if (r10 != 0) a 0x6CD1
+C 0x6CCE DE = DE-1; a 0x6CAE
+C 0x6CD3 r11 = paginas(1)
+C 0x6CD6 borra_pantalla(r11)
+C 0x6CDA r13 = paginas(0)
+C 0x6CE0 vuelve con creditos_v23
+C 0x6CE1 HL = 0
+C 0x6CEA if (HL >= 55) vuelve
+C 0x6CEE creditos_v24 = HL
+C 0x6D11 r1 = lee_bloque(88, creditos_v24+19, creditos_v24+19, 17152, bandas+HL*172)
+C 0x6D19 HL = HL+1; a 0x6CE4
+C 0x6D42 DE = 0
+C 0x6D47 if (HL == 0) a 0x6D53
+C 0x6D50 HL = HL>>1; DE = DE+1; a 0x6D45
+C 0x6D54 vuelve con DE
+C 0x6D55 creditos_v25 = HL
+C 0x6D5A creditos_v27 = BC
+C 0x6D5D A = 0
+C 0x6D60 if (A >= 4) vuelve
+C 0x6D61 creditos_v28 = A
+C 0x6D69 creditos_v26 = DE
+C 0x6D9C s0 = DE; s1 = creditos_v27; HL = mascaras+(creditos_v27&7); DE = creditos_v27; BC = mascaras; if (!(*HL&*((DE>>3)+*(int*)(DE*2+creditos_v25)))) a 0x6DC8
+C 0x6DA0 creditos_v27 = DE
+C 0x6DC4 punto(arg4+creditos_v27, arg5+creditos_v26, (char)arg6, (hi(BC):0))
+C 0x6DF8 HL = mascaras+(creditos_v27&7); DE = s1; BC = mascaras; if (!(*HL&*((creditos_v27>>3)+*(int*)((arg8+creditos_v26)*2+creditos_v25)))) a 0x6E2D
+C 0x6DFC creditos_v27 = DE
+C 0x6E29 punto(arg4+creditos_v27, arg5+creditos_v26+arg8, (char)arg6, (hi(BC):0))
+C 0x6E38 creditos_v27 = arg7+s1
+C 0x6E3C DE = s0; A = creditos_v28+1; a 0x6D5E
+C 0x6E3F creditos_v29 = HL
+C 0x6E43 creditos_v30 = DE
+C 0x6E49 creditos_v31 = BC
+C 0x6E51 cuantos_bits(BC*DE-1)
+C 0x6E5D creditos_v33 = polinomios[r1]
+C 0x6E64 pila[2] = arg4-1
+C 0x6E67 HL = 1
+C 0x6E6A creditos_v34 = HL
+C 0x6E7C creditos_v32 = creditos_v34/creditos_v31
+C 0x6E95 s0 = creditos_v34; HL = creditos_v32; DE = creditos_v30; BC = creditos_v34%creditos_v31; if (HL >= DEu) a 0x6EC1
+C 0x6E98 creditos_v32 = HL
+C 0x6EB9 pinta_cuatro_puntos(creditos_v29, creditos_v32, BC, arg4, arg5, arg6, creditos_v31, DE)
+C 0x6EC5 HL = s0; if (!((char)HL&1)) a 0x6EDB
+C 0x6ED8 HL = HL>>1^creditos_v33; a 0x6EE0
+C 0x6EDD HL = HL>>1
+C 0x6EE3 if (HL != 1) a 0x6E6A
+C 0x6EEA creditos_v35 = HL
+C 0x6F09 creditos_v36 = DE
+C 0x6F14 creditos_v39 = (arg5-DE>>2)+(((char)arg4-(char)DE)&1)
+C 0x6F36 creditos_v37 = BC
+C 0x6F41 creditos_v38 = (arg6-BC-1>>1)+((char)(arg6-BC-1)&1)
+C 0x6F60 r1 = funde(creditos_v35, creditos_v38, creditos_v39, creditos_v36, creditos_v37, arg7)
+C 0x6F7A rectangulo(88, 2, 423, 90, (hi(BC):0), (hi(BC):0))
+C 0x6F83 creditos_v41 = 0
+C 0x6F86 HL = 0; DE = 2; BC = (hi(BC):0)
+C 0x6F8F if (HL >= 17) a 0x707F
+C 0x6F96 creditos_v40 = 44
+C 0x6F9C creditos_v42 = 131; s0 = HL
+C 0x6FA8 HL = creditos_v40; if (HL >= 77) a 0x7076
+C 0x6FAC creditos_v43 = DE
+C 0x6FD8 creditos_v40 = HL
+C 0x6FE4 s1 = HL; s2 = (hi(BC):0); DE = (origen[(HL>>3)+creditos_v41*42]:(char)(origen+creditos_v41*42)); if (!(mascaras[(char)HL&7]&origen[(HL>>3)+creditos_v41*42])) a 0x6FED
+C 0x6FEA L = color_f9; a 0x6FF0
+C 0x6FED L = 0
+C 0x7000 punto(creditos_v42, creditos_v43, (char)HL, s2)
+C 0x703D s2 = (hi(s2):0); if (!(mascaras[creditos_v40&7]&origen[(creditos_v40>>3)+(88-creditos_v41)*42])) a 0x7046
+C 0x7043 L = color_f9; a 0x7049
+C 0x7046 L = 0
+C 0x705F r3 = punto(creditos_v42, 91-creditos_v43, (char)HL, s2)
+C 0x7065 creditos_v40 = s1+1
+C 0x706C creditos_v42++
+C 0x7073 DE = creditos_v43; BC = s2; a 0x6F9F
+C 0x7078 creditos_v41 = s0+1
+C 0x707C HL = s0+1; DE = DE+1; a 0x6F89
+C 0x7082 HL = 0; DE = 19
+C 0x708B if (HL >= 28) vuelve
+C 0x7096 creditos_v43 = DE
+C 0x709D creditos_v41 = HL
+C 0x70AC pon_bloque(bandas+HL*172, 0, 88, DE, (hi(BC):0), (hi(BC):0))
+C 0x70E3 r5 = pon_bloque(bandas+(54-creditos_v41)*172, 0, 88, 92-creditos_v43, (hi(BC):0), (hi(BC):0))
+C 0x70ED HL = HL+1; DE = DE+1; BC = (hi(BC):0); a 0x7085
+C 0x71DA abre_logotipo(BC)
+C 0x71E3 situa(4, 15)
+C 0x71ED pon_texto(txt_70F0, color_fd)
+C 0x71F6 situa(9, 16)
+C 0x7200 pon_texto(txt_7108, color_fd)
+C 0x7209 situa(1, 17)
+C 0x7213 pon_texto(txt_7117, color_fd)
+C 0x721C situa(4, 18)
+C 0x7226 pon_texto(txt_7136, color_fd)
+C 0x722F situa(1, 24)
+C 0x7239 pon_texto(txt_714F, color_fd)
+C 0x723F espera(60, DE?)
+C 0x7242 acaba_musica()
+C 0x724B r14 = open(txt_716E, 0)
+C 0x7251 if (r14 != -1) a 0x72AB
+C 0x725A situa(2, 20)
+C 0x7264 pon_texto(txt_7176, creditos_v46)
+C 0x726D situa(10, 21)
+C 0x7277 pon_texto(txt_7190, creditos_v46)
+C 0x727A r19 = lee_letra()
+C 0x727F if (r19 != 32) a 0x727A
+C 0x7288 situa(2, 20)
+C 0x7292 pon_texto(txt_71A4, color_fd)
+C 0x729B situa(10, 21)
+C 0x72A5 r23 = pon_texto(txt_71BE, color_fd)
+C 0x72A8 a 0x7245
+C 0x72B6 r24 = execl(2, txt_71D2, txt_71D2, 0)
+C 0x72BB a 0x7245
+C 0x72BE DE = 0
+C 0x72C7 if (DE >= 75) a 0x72E1
+C 0x72CE espera(1, DE)
+C 0x72D1 r2 = hay_tecla(BC?)
+C 0x72DA HL = r2; if (HL != 0) a 0x72E1
+C 0x72DE DE = DE+1; a 0x72C1
+C 0x72E3 if (HL != 0) a 0x7309
+C 0x72E6 DE = 0
+C 0x72EF if (DE >= 75) a 0x7309
+C 0x72F6 espera(1, DE)
+C 0x72F9 r4 = hay_tecla(BC?)
+C 0x7302 HL = r4; if (HL != 0) a 0x7309
+C 0x7306 DE = DE+1; a 0x72E9
+C 0x730B if (HL != 0) a 0x7311
+C 0x730E r5 = anima_titulo(BC); HL = r5
+C 0x7313 if (HL == 0) vuelve
+C 0x7314 borra_pantalla(A)
+C 0x7317 r7 = marcas_y_a_jugar(BC?)
+C 0x731A vuelve con (char)r7
+C 0x731B borra_pantalla(A)
+C 0x7333 funde_logotipo(filas_origen, 88, 2, 423, 90, color_f9)
+C 0x7339 r3 = guarda_bandas()
+C 0x7349 pon_logotipo(A)
+C 0x734F espera(5, DE?)
+C 0x7358 situa(10, 13)
+C 0x7362 pon_texto(txt_733D, color_fd)
+C 0x7368 creditos_v45 = 0; HL = 0
+C 0x7371 if (HL >= 45) a 0x7392
+C 0x7377 espera(1, DE)
+C 0x737A r6 = hay_tecla(BC?)
+C 0x7380 creditos_v44 = r6
+C 0x7385 if (r6 != 0) a 0x7392
+C 0x738C creditos_v45++
+C 0x738F HL = creditos_v45+1; a 0x736B
+C 0x7397 if (creditos_v44 == 0) vuelve con creditos_v44
+C 0x7398 r7 = marcas_y_a_jugar(BC)
+C 0x739B vuelve con r7
+C 0x739C creditos()
+C 0x739F carga_imagenes()
+C 0x73A2 empieza_musica()
+C 0x73A7 r4 = musica(1); A = r4
+C 0x73AA r5 = presenta(A)
+C 0x73AD r6 = ensena_el_titulo(r5, BC?)
+C 0x73B0 A = r6; a 0x73AA
+C 0x73D3 puerto_del_vdp()
+C 0x73D8 modo_de_pantalla(7)
+C 0x73E1 colores(7, 0, 0)
+C 0x73E4 A = 0
+C 0x73E7 if (A >= 16) vuelve
+C 0x73F4 pon_color_de_paleta(A, paleta[A])
+C 0x73F9 A = A+1; a 0x73E5
+C 0x740F carga_letras_v1 = 0xD400
+C 0x7418 r1 = open(txt_73FE, 0)
+C 0x741F s0 = r1; if (r1 != -1) a 0x742B
+C 0x7422 pantalla_de_texto()
+C 0x7428 exit(1)
+C 0x7437 read(s0, &s0, creditos_v17)
+C 0x743B close(s0)
+C 0x743E DE = 0
+C 0x7444 if (hi(DE) >= 16) a 0x745E
+C 0x7452 carga_letras_v1++
+C 0x7456 r6 = vram_pon_byte(carga_letras_v1, (hi(DE):*(&s0+DE)))
+C 0x745B DE = DE+1; a 0x7441
+C 0x7464 DE = HL
+C 0x7467 if (DE == 0) vuelve
+C 0x7468 HL = 0
+C 0x7471 if (HL >= 2000u) a 0x7478
+C 0x7475 HL = HL+1; a 0x746B
+C 0x7479 DE = DE-1; a 0x7465
+C 0x7484 salta_a_m_carga()
+C 0x7488 empieza_musica_v2 = 0
+C 0x748B empieza_musica_v3 = 0
+C 0x748E empieza_musica_v4 = 0
+C 0x749A salta_a_m_quita()
+C 0x74A7 s0 = BC; s1 = DE; s2 = HL; if (A == 255) a 0x74D5
+C 0x74AB if (A == 254) a 0x74DC
+C 0x74AE if (!A) a 0x74F3
+C 0x74B2 if (A >= 11) a 0x74D5
+C 0x74B8 if (A == empieza_musica_v3) a 0x74D5
+C 0x74BA empieza_musica_v1 = A
+C 0x74BD empieza_musica_v3 = A
+C 0x74C4 if (A == empieza_musica_v4) a 0x74CC
+C 0x74C6 empieza_musica_v4 = A
+C 0x74C9 salta_a_m_lee()
+C 0x74D0 if (empieza_musica_v2) a 0x74D5
+C 0x74D2 salta_a_m_toca()
+C 0x74DB vuelve con empieza_musica_v3
+C 0x74E0 empieza_musica_v2 = empieza_musica_v2^255
+C 0x74E4 if (!(empieza_musica_v2^255)) a 0x74EB
+C 0x74E6 r3 = salta_a_m_calla()
+C 0x74E9 a 0x74D5
+C 0x74EE r4 = salta_a_m_toca()
+C 0x74F1 a 0x74D5
+C 0x74F3 empieza_musica_v3 = A
+C 0x74F6 r5 = salta_a_m_calla()
+C 0x74F9 a 0x74D5
+C 0x74FD empieza_musica_v3 = 255
+C 0x7500 -> f74D5
+C 0x7503 [FAF5] = A
+C 0x7507 [FAF6] = E
+C 0x750E vuelve con llama_subrom()
+C 0x7515 vuelve con llama_bios()
+C 0x7518 [FC18] = HL
+C 0x751C [FC1C] = E
+C 0x7524 [FC1A] = (char)pila
+C 0x7529 [FB02] = (char)pila
+C 0x7533 [FCB7] = BC
+C 0x7537 [FCB9] = pila
+C 0x753A vdp_libre_36()
+C 0x753D out((char)BC?, (char)DE?)
+C 0x753F out((char)BC?, hi(DE?))
+C 0x7541 out((char)BC?, (char)r1)
+C 0x7547 out((char)BC?, [FC1A]+hi(r1))
+C 0x754E out((char)BC?, *[FC18])
+C 0x7552 out((char)BC?, *([FC18]+1))
+C 0x7556 out((char)BC?, *([FC18]+2))
+C 0x755A out((char)BC?, *([FC18]+3))
+C 0x7561 s0 = pila; s1 = pila; s2 = pila; s3 = ix; HL = [FC18]+4; DE = (*([FC18]+1):*([FC18]+2)); BC = (*[FC18]:(char)BC?); if (([FC1C]&1)) a 0x7567
+C 0x756A A = [FCAF]; if (nz?) a 0x7584
+C 0x756E if (A == 8) a 0x75B6
+C 0x757D A = [FCB7]|hi(BC); if ([FCAF] == 6) a 0x758E
+C 0x7580 if (nc?) a 0x75B1
+C 0x7582 a 0x75D9
+C 0x7586 if (A == 8) a 0x75B6
+C 0x758A if (A == 6) a 0x7609
+C 0x758C a 0x75D9
+C 0x7590 if ((A&3)) a 0x7609
+C 0x7592 r2 = ancho_2_bits(HL, DE, BC); HL = r2
+C 0x7595 outi
+C 0x759C out((char)BC, [FC1C]<<1<<1)
+C 0x75A0 out((char)BC, 240)
+C 0x75A2 r3 = vdp_empieza_envio(HL, (char)BC)
+C 0x75A7 HL = r3; E = (char)DE?; if (!hi(BC?)) a 0x75AD
+C 0x75A9 outi
+C 0x75AB if (nz?) a 0x75A9
+C 0x75AE E = (char)DE-1; if ((char)DE != 1) a 0x75A9
+C 0x75B1 r4 = ancho_4_bits(HL, DE, BC)
+C 0x75B4 HL = r4; a 0x7595
+C 0x75B7 outi
+C 0x75BE out((char)BC, [FC1C]<<1<<1)
+C 0x75C5 out((char)BC, [FB02]|176)
+C 0x75C7 r5 = vdp_empieza_envio(HL, (char)BC)
+C 0x75CC HL = r5; if (!hi(BC?)) a 0x75D5
+C 0x75CE a 0x75D1
+C 0x75D0 BC = (hi(DE):(char)BC)
+C 0x75D1 outi
+C 0x75D3 if (nz?) a 0x75D1
+C 0x75D6 DE = (hi(DE):(char)DE-1); if ((char)DE != 1) a 0x75D0
+C 0x75D9 r6 = ancho_4_bits(HL, DE, BC)
+C 0x75E1 out((char)BC?, rlca(rlca(rlca(rlca(*r6)))))
+C 0x75E8 out((char)BC?, [FC1C]<<1<<1)
+C 0x75EF out((char)BC?, [FB02]|176)
+C 0x75F1 r7 = vdp_empieza_envio(r6, (char)BC?)
+C 0x75F4 HL = r7; E = (char)DE?; a 0x75FF
+C 0x75FB out((char)BC, rlca(rlca(rlca(rlca(*HL)))))
+C 0x7600 out((char)BC, *HL)
+C 0x7603 HL = HL+1; si --B, a a 0x75F6
+C 0x7606 E = (char)DE-1; if ((char)DE != 1) a 0x75F6
+C 0x7609 r8 = ancho_2_bits(HL, DE, BC)
+C 0x760F out((char)BC?, rlca(rlca(*r8)))
+C 0x7617 out((char)BC?, [FC1C]<<1<<1)
+C 0x761E out((char)BC?, [FB02]|176)
+C 0x7620 r9 = vdp_empieza_envio(r8, (char)BC?)
+C 0x7624 HL = r9; E = (char)DE?; A = hi(DE?); a 0x762B
+C 0x7629 out((char)BC, rlca(rlca(*HL))); A = rlca(rlca(*HL))
+C 0x762E out((char)BC, rlca(rlca(A)))
+C 0x7633 out((char)BC, rlca(rlca(rlca(rlca(A)))))
+C 0x7638 out((char)BC, rlca(rlca(rlca(rlca(rlca(rlca(A)))))))
+C 0x763B HL = HL+1; si --B, a a 0x7626
+C 0x763E E = (char)DE-1; if ((char)DE != 1) a 0x7626
+C 0x7643 di
+C 0x7646 out((C-1)-1, 172)
+C 0x764A ei
+C 0x764B out((C-1)-1, 145)
+C 0x764F vuelve con HL
+C 0x7651 exx
+C 0x7657 [FC18] = (char)pila
+C 0x765B [FC1A] = pila
+C 0x7662 exx
+C 0x7666 [FCB7] = (char)pila
+C 0x766A [FCB9] = (char)pila
+C 0x7670 r1 = vdp_libre()
+C 0x7673 out((char)BC?, (char)DE?)
+C 0x7675 out((char)BC?, hi(DE?))
+C 0x7677 out((char)BC?, (char)r1)
+C 0x767D out((char)BC?, [FC18]+hi(r1))
+C 0x7680 out((char)BC?, [FC18]+hi(r1))
+C 0x7682 out((char)BC?, [FC18]+hi(r1))
+C 0x7684 out((char)BC?, [FC18]+hi(r1))
+C 0x7686 out((char)BC?, [FC18]+hi(r1))
+C 0x768F s0 = pila; s1 = pila; s2 = pila; s3 = pila; s4 = r1; HL = ix-DE?; BC = (char)BC?; A = [FC18]+hi(r1); if (ix >= DE?u) a 0x7699
+C 0x7697 set 2,b; HL = 0-HL
+C 0x769A out((char)BC, (char)(HL+1))
+C 0x769C out((char)BC, hi(HL+1))
+C 0x76A5 s4 = HL+1; HL = iy-s4; DE = s4; if (iy >= DEu) a 0x76AF
+C 0x76AD set 3,b; HL = 1-HL
+C 0x76B0 out((char)BC, (char)(HL+1))
+C 0x76B2 out((char)BC, hi(HL+1))
+C 0x76B4 out((char)BC, A)
+C 0x76B6 out((char)BC, hi(BC))
+C 0x76BA out((char)BC, 160)
+C 0x76C1 (ix+000h) = (char)s4
+C 0x76C4 (ix+001h) = hi(s4)
+C 0x76C7 (ix+002h) = (char)(HL+1)
+C 0x76CA (ix+003h) = hi(HL+1)
+C 0x76DD HL = [FC1A]+4; DE = (hi(s4):(char)(HL+1)); BC = ((char)s4:((char)BC-1)-1); A = [FCAF]; if ([FCAF] != 8) a 0x76F3
+C 0x76DF DE = (hi(BC):(char)DE)
+C 0x76E1 di
+C 0x76E4 r2 = vdp_estado(7); HL = r2
+C 0x76E7 ini
+C 0x76E9 if (nz?) a 0x76E7
+C 0x76EB vdp_estado_0(HL, (char)BC)
+C 0x76EE ei
+C 0x76F0 DE = (hi(DE?):(char)DE?-1); if ((char)DE? != 1) a 0x76E0
+C 0x76F5 if (A == 6) a 0x7715
+C 0x76F7 ancho_4_bits(HL, DE, BC)
+C 0x76FA di
+C 0x76FD r5 = vdp_estado(7)
+C 0x7709 *r5 = (in(c)<<1<<1<<1<<1)|in(c)
+C 0x770A vdp_estado_0(r5, (char)BC?)
+C 0x770D ei
+C 0x770F E = (char)DE?; si --B, a a 0x76FA
+C 0x7712 if ((char)DE != 1) a 0x76FA
+C 0x7715 ancho_2_bits(HL, DE, BC)
+C 0x7718 di
+C 0x771B r8 = vdp_estado(7)
+C 0x7730 *r8 = (((in(c)<<1<<1)|in(c)<<1<<1)|in(c)<<1<<1)|in(c)
+C 0x7731 vdp_estado_0(r8, (char)BC?)
+C 0x7734 ei
+C 0x7736 E = (char)DE?; si --B, a a 0x7718
+C 0x7739 if ((char)DE != 1) a 0x7718
+C 0x7743 multiplica_alto((hi(DE):hi(BC)), (char)DE)
+C 0x774C s0 = HL; s1 = BC; s2 = DE; -> f7767
+C 0x7755 multiplica_alto((hi(DE):hi(BC)), (char)DE)
+C 0x776A s0 = HL; s1 = BC; s2 = DE; BC = (rr(rr(hi(BC?))):rr(rr((char)BC?))); if (z?) a 0x776D
+C 0x776C BC = (hi(BC)+1:(char)BC)
+C 0x7772 vuelve con s0
+C 0x7777 exx
+C 0x7779 exx
+C 0x7782 exx
+C 0x7784 exx
+C 0x7785 [FCB7] = hi(pila)
+C 0x7789 [FCB9] = hi(pila)
+C 0x7793 s0 = hi(pila); s1 = hi(pila); s2 = pila; s3 = hi(pila); HL = pila; DE = HL; if ([FCAF] < 5) a 0x781F
+C 0x77A1 s3 = hi(s3); s4 = HL; HL = ix; A = hi(s3); if (HL >= DEu) a 0x77A5
+C 0x77A4 HL = DE; DE = HL
+C 0x77A5 ex (sp),hl
+C 0x77AE s5 = DE; DE = iy; if (HL < DEu) a 0x77B1
+C 0x77B0 DE = HL
+C 0x77B7 vdp_libre_36()
+C 0x77BA out((char)BC?, (char)DE?)
+C 0x77BC out((char)BC?, hi(DE?))
+C 0x77BE out((char)BC?, (char)r1)
+C 0x77C4 out((char)BC?, [FAF6]+hi(r1))
+C 0x77CE out((char)BC?, (char)(ix-DE?+1))
+C 0x77D0 out((char)BC?, hi(ix-DE?+1))
+C 0x77DB out((char)BC?, (char)(iy-r1+1))
+C 0x77DD out((char)BC?, hi(iy-r1+1))
+C 0x77E2 HL = s3; E = (char)(ix-DE?+1)|(char)DE?; BC = (hi(BC?)+1:(char)BC?); si --B, a a 0x77FE
+C 0x77E9 A = [FCAF]; if ([FCAF] == 8) a 0x7815
+C 0x77ED if (A == 7) a 0x77F3
+C 0x77F1 if (A == 6) a 0x77F9
+C 0x77F5 if (nc?) a 0x780E
+C 0x77F7 a 0x77FE
+C 0x77FC if (!((char)DE&3)) a 0x7809
+C 0x77FE out((char)BC, hi(HL))
+C 0x7801 out((char)BC, 0)
+C 0x7806 out((char)BC, hi(BC)|128)
+C 0x780D HL = ((hi(HL)<<1<<1)|hi(HL):(char)HL)
+C 0x7814 HL = ((hi(HL)<<1<<1<<1<<1)|hi(HL):(char)HL)
+C 0x7815 out((char)BC, hi(HL))
+C 0x7818 out((char)BC, 0)
+C 0x781C out((char)BC, 192)
+C 0x7823 -> f789A
+C 0x7826 [FCB7] = HL
+C 0x7829 [FCB9] = DE
+C 0x783B s0 = pila; s1 = ix; s2 = C; if ([FCAF] < 5) a 0x7860
+C 0x783D vdp_libre_36()
+C 0x7840 out((char)BC?, (char)r1)
+C 0x7842 out((char)BC?, hi(r1))
+C 0x7844 out((char)BC?, (char)DE?)
+C 0x784A out((char)BC?, [FAF6]+hi(DE?))
+C 0x784C out((char)BC?, [FAF6]+hi(DE?))
+C 0x784E out((char)BC?, [FAF6]+hi(DE?))
+C 0x7850 out((char)BC?, [FAF6]+hi(DE?))
+C 0x7852 out((char)BC?, [FAF6]+hi(DE?))
+C 0x7855 out((char)BC?, hi(s2))
+C 0x7858 out((char)BC?, 0)
+C 0x785D out((char)BC?, hi(BC?)|80)
+C 0x7861 [F3F2] = hi(s2)
+C 0x786A vuelve con llama_basic()
+C 0x7875 vuelve con llama_subrom()
+C 0x7878 [F3E9] = A
+C 0x787C [F3EA] = E
+C 0x7880 [F3EB] = C
+C 0x7887 vuelve con llama_bios()
+C 0x788A vram_direccion(HL, DE)
+C 0x788D out((char)BC?, (char)DE?)
+C 0x7890 vram_banco(HL, DE)
+C 0x7895 ei
+C 0x7896 out((char)BC?, r1|64)
+C 0x789A [F3F2] = A
+C 0x789E [FCB3] = A
+C 0x78A2 [FCB5] = A
+C 0x78AB vuelve con llama_basic()
+C 0x78AE sigue en vdp_libre
+C 0x78B7 di
+C 0x78B8 out(puerto_del_vdp_v1+1, A)
+C 0x78BC ei
+C 0x78BD out(puerto_del_vdp_v1+1, 145)
+C 0x78C1 di
+C 0x78C2 vdp_estado(2)
+C 0x78CA r2 = vdp_estado(0)
+C 0x78CD ei
+C 0x78CE HL = r2; C = (char)BC?; if (c?(char)HL) a 0x78BF
+C 0x78D2 vuelve con HL
+C 0x78DD s0 = DE; C = puerto_del_vdp_v1+1; if (![FAF8]) a 0x78F9
+C 0x78ED DE = (rlca(rlca(hi(HL)))&3:(char)DE); A = [FAF6]; if ([FCAF] < 7) a 0x78F0
+C 0x78EF A = A<<1
+C 0x78F2 di
+C 0x78F3 out((char)BC, (A<<1)+hi(DE))
+C 0x78F7 out((char)BC, 142)
+C 0x78F9 di
+C 0x78FA out((char)BC, (char)HL)
+C 0x7900 vuelve con hi(HL)&63
+C 0x7901 sigue en vdp_estado
+C 0x7902 out((char)BC, A)
+C 0x7906 out((char)BC, 143)
+C 0x7908 vuelve con HL
+C 0x7910 r1 = f000C()
+C 0x7913 ei
+C 0x7914 puerto_del_vdp_v1 = (char)r1
+C 0x7925 s0 = HL; HL = azar_v1*2; DE = azar_v1; BC = azar_v1*2; if (nc?) a 0x7928
+C 0x7927 BC = BC+1
+C 0x7929 azar_v1 = HL+DE
+C 0x7931 adc hl,hl
+C 0x7935 azar_v2 = HL+azar_v2+BC
+C 0x7939 vuelve con multiplica_alto(HL+azar_v2+BC, s0)
+C 0x7943 HL = 0; BC = (17:(char)HL); A = hi(HL); a 0x794C
+C 0x7945 if (nc?) a 0x7948
+C 0x7947 HL = HL+DE
+C 0x794A HL = (rr(hi(HL)):rr((char)HL))
+C 0x794F BC = (hi(BC):rr((char)BC)); A = rra(A); si --B, a a 0x7945
+C 0x7952 vuelve con HL
+C 0x7958 vuelve con llama_bios()
+C 0x795F vuelve con llama_bios()
+C 0x7968 if (![FAF8]) a 0x7971
+C 0x796E vuelve con llama_subrom()
+C 0x7975 vuelve con llama_bios()
+C 0x797C vuelve con llama_bios()
+C 0x7983 vuelve con llama_bios()
+C 0x798E add iy,sp
+C 0x7991 di
+C 0x7997 ei
+C 0x799C r1 = llama_subrom()
+C 0x79A3 di
+C 0x79B2 ei
+C 0x79B7 exx
+C 0x79B8 ex af,af'
+C 0x79D1 [FDD6] = 195
+C 0x79D4 [FDD7] = &s-10
+C 0x79D7 ex af,af'
+C 0x79D8 exx
+C 0x79DD r1 = llama_bios()
+C 0x79E5 vuelve con &s0
+C 0x79EE add iy,sp
+C 0x79F1 di
+C 0x79F7 ei
+C 0x79FC r1 = llama_basic()
+C 0x7A03 di
+C 0x7A12 ei
+C 0x7A17 exx
+C 0x7A18 ex af,af'
+C 0x7A31 [FDD6] = 195
+C 0x7A34 [FDD7] = &s-10
+C 0x7A37 ex af,af'
+C 0x7A38 exx
+C 0x7A3D r1 = llama_bios()
+C 0x7A45 vuelve con &s0
+C 0x7A4A r1 = f001C()
+C 0x7A4D ei
+C 0x7A4E vuelve con (char)r1
+C 0x7AA1 _main_v4 = HL
+C 0x7AA7 r1 = setjmp(fputs_v2, DE)
+C 0x7AAD s0 = r1; if (r1 != 0) a 0x7CCD
+C 0x7AB0 vigila_errores()
+C 0x7AB6 _main_v2 = txt_7A5E
+C 0x7AB9 _main_v1 = txt_7A5E
+C 0x7ABF _main_v5 = 0
+C 0x7AC5 r3 = sbrk(128, DE?)
+C 0x7AC8 _main_v6 = r3
+C 0x7ACF sbrk(128, DE?)
+C 0x7AD4 *r4 = 0
+C 0x7AD7 _main_v8 = r4+1
+C 0x7AE0 _main_v5++
+C 0x7AEE *(int*)(_main_v5*2+_main_v6) = r4+1; s1 = r3
+C 0x7AF2 r5 = salta_blancos(_main_v4)
+C 0x7AF7 _main_v4 = r5
+C 0x7AFD DE = r5; A = *r5; if (!*DE) a 0x7BBF
+C 0x7B02 if (A == 124'|') a 0x7BBF
+C 0x7B07 if (A == 59';') a 0x7BBF
+C 0x7B0C if (A != 60'<') a 0x7B21
+C 0x7B11 _main_v4 = DE+1
+C 0x7B19 *_main_v8 = 60
+C 0x7B1B _main_v1 = _main_v8+1
+C 0x7B1E HL = _main_v8+1; DE = HL; a 0x7B65
+C 0x7B23 if (A != 62'>') a 0x7B4D
+C 0x7B28 _main_v4 = DE+1
+C 0x7B2F DE = DE+1; if (*DE != 62'>') a 0x7B3C
+C 0x7B34 _main_v4 = DE+1
+C 0x7B39 _main_v9 = 97; DE = HL
+C 0x7B45 *(int*)_main_v8 = 15934
+C 0x7B47 _main_v2 = _main_v8+2
+C 0x7B4A HL = _main_v8+2; a 0x7B65
+C 0x7B51 _main_v5++
+C 0x7B63 *(int*)(_main_v5*2+_main_v6) = _main_v8
+C 0x7B64 HL = _main_v8; DE = _main_v5*2+_main_v6+1
+C 0x7B6B r6 = salta_blancos(_main_v4)
+C 0x7B72 _main_v3 = HL; DE = r6; C = 0
+C 0x7B78 _main_v4 = DE+1
+C 0x7B7C *HL = *DE
+C 0x7B80 HL = HL+1; DE = DE+1; A = *DE; if (*DE != 34'"') a 0x7B89
+C 0x7B86 C = (char)BC^255; a 0x7B9C
+C 0x7B8B if (A != 92'\') a 0x7B9C
+C 0x7B90 if (!*DE) a 0x7B9C
+C 0x7B96 _main_v4 = DE+1
+C 0x7B9A *HL = *DE
+C 0x7B9B HL = HL+1; DE = DE+1
+C 0x7B9E A = *DE; if (!*DE) a 0x7BB0
+C 0x7BA3 if ((char)BC) a 0x7B75
+C 0x7BA8 if (A == 32) a 0x7BB0
+C 0x7BAD if (A != 9) a 0x7B75
+C 0x7BB1 *HL = 0
+C 0x7BB3 _main_v8 = HL+1
+C 0x7BB9 r7 = quita_comillas(_main_v3)
+C 0x7BBC a 0x7AEF
+C 0x7BCB *(int*)(_main_v5*2+s1) = 0
+C 0x7BD5 r8 = strcpy(_main_v8, _main_v4)
+C 0x7BDB _main_v3 = r8
+C 0x7BE1 HL = r8; DE = r8; if (*DE != 124'|') a 0x7C66
+C 0x7BE6 _main_v4 = DE+1
+C 0x7BED DE = DE+1; if (*DE != 124'|') a 0x7C02
+C 0x7BF2 _main_v4 = DE+1
+C 0x7BF8 _main_v9 = 97
+C 0x7BFF _main_v3++; HL = _main_v3+1; DE = DE+1
+C 0x7C04 r9 = toupper(*DE, HL)
+C 0x7C07 _main_v7 = (char)r9
+C 0x7C0D HL = r9; A = (char)r9; if ((char)HL == 64'@') a 0x7C30
+C 0x7C13 r10 = unidad_valida(A-64, HL, BC)
+C 0x7C18 HL = r10; if ((char)HL == 255) a 0x7C30
+C 0x7C1D _main_v4 = DE+1
+C 0x7C23 _main_v2 = txt_7A64
+C 0x7C29 txt_7A64 = _main_v7
+C 0x7C2A hi(txt_7A6B) = _main_v7
+C 0x7C2D a 0x7C3F
+C 0x7C33 _main_v2 = v7A66
+C 0x7C38 hi(txt_7A6B) = 124
+C 0x7C3C txt_7A6B+2 = 0
+C 0x7C45 HL = _main_v4; if (*HL == 32) a 0x7C66
+C 0x7C4B if (*HL == 9) a 0x7C66
+C 0x7C54 r11 = fputs(txt_7A70, creat_v2, BC)
+C 0x7C5D fputc(_main_v7, r11, creat_v2, BC?)
+C 0x7C63 exit(1)
+C 0x7C71 r14 = fopen(2, _main_v1, txt_7A85)
+C 0x7C78 BC = txt_7A85; if (r14 != 0) a 0x7C93
+C 0x7C81 fputs(txt_7A87, creat_v2, BC)
+C 0x7C8A fputs(_main_v1, creat_v2, BC?)
+C 0x7C90 exit(1)
+C 0x7C9E r18 = fopen(2, _main_v2, _main_v9)
+C 0x7CA5 BC = _main_v9; if (r18 != 0) a 0x7CC0
+C 0x7CAE fputs(txt_7A94, creat_v2, BC)
+C 0x7CB7 fputs(_main_v2, creat_v2, BC?)
+C 0x7CBD exit(1)
+C 0x7CC4 principal()
+C 0x7CCA r23 = exit(0); A = r23
+C 0x7CCD deja_de_vigilar(A)
+C 0x7CD0 cierra_todo()
+C 0x7CD6 _main_v4 = _main_v3
+C 0x7CDB _main_v7 = *_main_v3
+C 0x7CE7 HL = hi(s0); DE = _main_v3; BC = s0; if ((hi(BC)-1) == 0) a 0x7CFB
+C 0x7CEE if (HL == 2) a 0x7D61
+C 0x7CF5 if (HL == 3) a 0x7DA7
+C 0x7CF8 vuelve con cadena_a_error(DE)
+C 0x7D03 s0 = BC; DE = _main_v1+1; if (!*_main_v1) a 0x7D1F
+C 0x7D0E DE = DE-1; if (*DE != 58':') a 0x7D13
+C 0x7D12 DE = DE+2
+C 0x7D16 if (*DE != 124'|') a 0x7D1F
+C 0x7D1C unlink(_main_v1, DE, s0)
+C 0x7D22 if ((char)s0) vuelve
+C 0x7D27 if (!_main_v7) vuelve
+C 0x7D2E v0080 = 0
+C 0x7D34 HL = _main_v4+1; if (A != 124'|') a 0x7D4F
+C 0x7D3B unlink(v7A6C, DE)
+C 0x7D44 rename(_main_v2, v7A6C)
+C 0x7D4A anade_argumento(txt_7A6B, DE?)
+C 0x7D4E HL = HL+1
+C 0x7D4F r30 = salta_blancos(HL)
+C 0x7D55 r31 = nombre_del_programa(r30, fputs_v1)
+C 0x7D58 r32 = salta_blancos(r31)
+C 0x7D5B _main_v4 = r32
+C 0x7D5E vuelve con cadena_a_error(DE?)
+C 0x7D6E s0 = DE; if (_main_v1 == txt_7A5E) a 0x7D78
+C 0x7D75 anade_argumento(_main_v1-1, DE)
+C 0x7D85 HL = _main_v2; DE = s0; if (HL == txt_7A5E) vuelve con cadena_a_error(s0)
+C 0x7D8D if (_main_v7 == 124'|') a 0x7D9B
+C 0x7D95 r34 = anade_argumento(_main_v2-2, DE)
+C 0x7D98 vuelve con cadena_a_error(DE?)
+C 0x7D9D _main_v4 = DE-1
+C 0x7DA3 *(DE-1) = 124
+C 0x7DA4 vuelve con cadena_a_error(DE-1)
+C 0x7DB7 anade_argumento(_main_v4, DE)
+C 0x7DBD r2 = ejecuta(fputs_v1, DE?)
+C 0x7DC6 if (*HL != 34'"') vuelve; DE = HL
+C 0x7DC8 HL = HL+1; C = 1
+C 0x7DCC if (!*HL) a 0x7E29
+C 0x7DD2 A = *HL; if (*HL == 34'"') a 0x7DDD
+C 0x7DD7 if (A == 92'\') a 0x7DF5
+C 0x7DDA a 0x7E22
+C 0x7DDF if ((char)BC) a 0x7DE7
+C 0x7DE4 A = 1; a 0x7DE8
+C 0x7DE7 A = 0
+C 0x7DEB C = A; if (!A) a 0x7DF1
+C 0x7DEF *DE = *HL
+C 0x7DF0 DE = DE+1
+C 0x7DF2 HL = HL+1; a 0x7DCA
+C 0x7DF8 HL = HL+1; A = *(HL+1); if (!*HL) a 0x7DCA
+C 0x7DFD if (A == 78'N') a 0x7E12
+C 0x7E02 if (A == 110'n') a 0x7E12
+C 0x7E07 if (A == 82'R') a 0x7E1A
+C 0x7E0C if (A == 114'r') a 0x7E1A
+C 0x7E0F a 0x7DCA
+C 0x7E14 *DE = 10
+C 0x7E17 HL = HL+1; DE = DE+1; a 0x7DCA
+C 0x7E1C *DE = 13
+C 0x7E1F HL = HL+1; DE = DE+1; a 0x7DCA
+C 0x7E24 *DE = *HL
+C 0x7E26 HL = HL+1; DE = DE+1; a 0x7DCA
+C 0x7E2A *DE = 0
+C 0x7E4E s0 = HL; if (HL >= 1) a 0x7E60
+C 0x7E57 fputs(txt_7E2C, creat_v2, BC)
+C 0x7E5D exit(1)
+C 0x7E6D r3 = execv(arg4, s0-1, &s4)
+C 0x7E76 execv_v1 = BC
+C 0x7E7E nombre_del_programa(HL, fputs_v1)
+C 0x7E82 v0080 = 0
+C 0x7E88 if (DE == 0) a 0x7EA9
+C 0x7E92 HL = execv_v1; if (*(int*)HL == 0) a 0x7EA9
+C 0x7E9B r2 = anade_argumento(*(int*)HL, DE)
+C 0x7EA3 execv_v1 = HL+2
+C 0x7EA6 DE = DE-1; a 0x7E86
+C 0x7EAF r3 = longjmp(fputs_v2, 512)
+C 0x7EC2 ejecuta_v1 = HL
+C 0x7ED7 r1 = nombre_a_fcb(ejecuta_v1, &s-86)
+C 0x7EDB if (r1) a 0x7EEC
+C 0x7EE5 r2 = bdos(15, BC)
+C 0x7EE9 if ((char)r2 != 255) a 0x7F01
+C 0x7EF2 fputs(txt_7EB5, creat_v2, BC)
+C 0x7EFB r4 = fputs(ejecuta_v1, creat_v2, BC?)
+C 0x7EFE a 0x7F2B
+C 0x7F07 r5 = argumento_a_fcb(129, 92)
+C 0x7F0D argumento_a_fcb(r5, 108)
+C 0x7F1A r7 = memcpy(&s38, &cargador, 48)
+C 0x7F33 argumento_a_fcb_v1 = HL
+C 0x7F3E memset(DE, 0, 16)
+C 0x7F49 memset(DE+1, 32, 11)
+C 0x7F4F r3 = salta_blancos(argumento_a_fcb_v1)
+C 0x7F53 r4 = parte_nombre(r3, DE)
+C 0x7F56 vuelve con r4
+C 0x7F65 HL = v0080+129; DE = HL; if (hi(HL) >= 1) a 0x7F73
+C 0x7F6C if (!v0080) a 0x7F73
+C 0x7F71 *HL = 32
+C 0x7F72 HL = HL+1
+C 0x7F76 if (hi(HL) >= 1) a 0x7F84
+C 0x7F7A *HL = *DE
+C 0x7F7C if (!*DE) a 0x7F84
+C 0x7F81 HL = HL+1; DE = DE+1; a 0x7F73
+C 0x7F87 v0080 = (char)HL+127
+C 0x7F9B nombre_del_programa_v1 = HL
+C 0x7FAA nombre_del_programa_v2 = DE
+C 0x7FB6 memcpy(&s-38, nombre_del_programa_v3, 12)
+C 0x7FBF r2 = parte_nombre(nombre_del_programa_v1, &s-38)
+C 0x7FCB r3 = fcb_a_nombre(&s-38, nombre_del_programa_v2)
+C 0x7FD6 vuelve con r2
+C 0x7FDA A = *HL; if (*HL == 32) a 0x7FE0
+C 0x7FDF if (A != 9) vuelve con HL
+C 0x7FE1 HL = HL+1; a 0x7FD7
+C 0x7FEE r1 = longjmp(fputs_v2, (?('or0', ('k', 0), ('k', 1)):L))
+C 0x7FF1 vuelve con r1
+C 0x800C fputs_v3 = HL
+C 0x8014 fputs_v3++
+C 0x8018 HL = fputs_v3+1; A = *fputs_v3; if (!*fputs_v3) a 0x8027
+C 0x801C r1 = fputc(A, HL, DE, BC)
+C 0x8021 HL = r1; if ((char)HL != 255) a 0x800F
+C 0x8026 vuelve con HL
+C 0x8028 vuelve con HL
+C 0x8033 fopen_v1 = HL
+C 0x803C DE = 1; if (HL < 1) a 0x8049
+C 0x8046 if (3 >= HL) a 0x804D
+C 0x804C vuelve con 0
+C 0x8050 fopen_v2 = arg4
+C 0x805A s0 = fopen_v1; if (fopen_v1 != 1) a 0x8062
+C 0x805F A = 82; a 0x8069
+C 0x8066 r1 = toupper(*arg6, arg6); A = (char)r1
+C 0x8069 fopen_v3 = A
+C 0x8071 if (s0 == 1) a 0x8087
+C 0x8079 r2 = toupper(*(arg6+1), arg6+1)
+C 0x807E if ((char)r2 != 66'B') a 0x8087
+C 0x8084 L = 16; a 0x808A
+C 0x8087 L = 0
+C 0x808B fopen_v4 = (char)HL
+C 0x8093 if (s0 != 3) a 0x809C
+C 0x8099 HL = arg7; a 0x809F
+C 0x809C HL = 1024
+C 0x809F fopen_v5 = HL
+C 0x80A5 s0 = HL; DE = creat_v1
+C 0x80AD if (DE >= creat_v3u) a 0x80C1
+C 0x80B6 if (!*(DE+1)) a 0x80C1
+C 0x80BE DE = DE+12; a 0x80A6
+C 0x80C9 HL = s0; if (DE < creat_v3u) a 0x80D0
+C 0x80CF vuelve con 0
+C 0x80D5 r3 = que_dispositivo(fopen_v2, DE)
+C 0x80D9 *DE = r3
+C 0x80DC if (!r3) a 0x811C
+C 0x80E1 if (*DE == 255) a 0x80F2
+C 0x80E7 if (*DE != 2) a 0x80F6
+C 0x80EF if (fopen_v3 != 82'R') a 0x80F6
+C 0x80F5 vuelve con 0
+C 0x80FB if (fopen_v3 != 82'R') a 0x8104
+C 0x8101 L = 1; a 0x8107
+C 0x8104 L = 2
+C 0x8110 *(DE+1) = (char)HL|fopen_v4
+C 0x8118 *(int*)(DE+4) = 0
+C 0x811B vuelve con DE
+C 0x811D r4 = alloc(HL)
+C 0x8128 *(int*)(DE+6) = r4
+C 0x812B DE = r4; BC = DE; if (DE != 0) a 0x8132
+C 0x8131 vuelve con 0
+C 0x813D *(int*)(BC+10) = fopen_v5
+C 0x8143 DE = fopen_v5; A = fopen_v3; if (fopen_v3 == 82'R') a 0x8153
+C 0x8148 if (A == 65'A') a 0x8192
+C 0x814D if (A == 87'W') a 0x8192
+C 0x8150 a 0x827B
+C 0x815A r5 = open(fopen_v2, 0)
+C 0x8165 *(int*)(BC+8) = r5
+C 0x8169 DE = r5; if (DE != -1) a 0x817B
+C 0x8174 r6 = free(*(int*)(BC+6), DE)
+C 0x817A vuelve con 0
+C 0x8185 *(BC+1) = 1|fopen_v4
+C 0x818D *(int*)(BC+4) = 0
+C 0x818F a 0x828A
+C 0x8196 HL = BC; if (A != 65'A') a 0x8213
+C 0x8199 fopen_v6 = HL
+C 0x81A3 r7 = open(fopen_v2, 2)
+C 0x81B0 *(int*)(fopen_v6+8) = r7
+C 0x81B5 DE = r7; if (DE == -1) a 0x8213
+C 0x81BD if (!fopen_v4) a 0x81D7
+C 0x81D1 r8 = lseek(*(int*)(fopen_v6+8), 0, 2)
+C 0x81D4 a 0x823E
+C 0x81DC *(fopen_v6+1) = 1
+C 0x81E7 *(int*)(fopen_v6+4) = 0; s0 = fopen_v6
+C 0x81EC r9 = fgetc(fopen_v6, DE)
+C 0x81F2 if (r9 != -1) a 0x81E9
+C 0x820D r10 = lseek(*(int*)(s0+8), (*(int*)(s0+4)^-1)+1, 1)
+C 0x8210 a 0x823E
+C 0x8213 fopen_v6 = HL
+C 0x821A r11 = creat(fopen_v2)
+C 0x8227 *(int*)(fopen_v6+8) = r11
+C 0x822C DE = r11; if (DE != -1) a 0x823E
+C 0x8237 r12 = free(*(int*)(HL+6), DE)
+C 0x823D vuelve con 0
+C 0x824D *(fopen_v6+1) = 2|fopen_v4
+C 0x8259 *(int*)(fopen_v6+4) = fopen_v5
+C 0x8276 *(int*)(fopen_v6+2) = *(int*)(fopen_v6+6)
+C 0x8278 BC = fopen_v6; a 0x828A
+C 0x8283 r13 = free(*(int*)(BC+6), DE)
+C 0x8289 vuelve con 0
+C 0x828C vuelve con BC
+C 0x82A3 que_dispositivo_v1 = HL
+C 0x82B5 r1 = nombre_a_fcb(que_dispositivo_v1, &s-38)
+C 0x82B9 if (!r1) a 0x82C1
+C 0x82BE A = 255; a 0x8328
+C 0x82C9 r2 = mismo_nombre(txt_828F, &s1)
+C 0x82CD if (!r2) a 0x82D6
+C 0x82D3 L = 1; a 0x8327
+C 0x82DE r3 = mismo_nombre(txt_8293, &s1)
+C 0x82E2 if (r3) a 0x82F4
+C 0x82ED r4 = mismo_nombre(txt_8297, &s1)
+C 0x82F1 if (!r4) a 0x82FA
+C 0x82F7 L = 2; a 0x8327
+C 0x8302 r5 = mismo_nombre(txt_829B, &s1)
+C 0x8306 if (!r5) a 0x830F
+C 0x830C L = 3; a 0x8327
+C 0x8317 r6 = mismo_nombre(txt_829F, &s1)
+C 0x831B if (!r6) a 0x8324
+C 0x8321 L = 4; a 0x8327
+C 0x8324 L = 0
+C 0x8327 A = (char)HL
+C 0x832D vuelve con A
+C 0x8332 HL = DE; DE = HL; BC = DE
+C 0x8335 if (!*DE) a 0x8352
+C 0x8339 mismo_nombre_v1 = DE
+C 0x833F r1 = toupper(*BC, DE)
+C 0x834D HL = mismo_nombre_v1; DE = mismo_nombre_v1+1; BC = BC+1; if ((char)r1 == *HL) a 0x8333
+C 0x8351 vuelve con 0
+C 0x8355 if (*BC == 32) a 0x835A
+C 0x8359 vuelve con 0
+C 0x835C vuelve con 1
+C 0x835F DE = creat_v1
+C 0x8369 BC = creat_v3; if (DE >= creat_v3u) a 0x8383
+C 0x8373 s0 = DE; HL = DE+1; if (!*HL) a 0x837A
+C 0x8377 fclose(DE, HL, BC)
+C 0x8380 DE = s0+12; a 0x8362
+C 0x8386 cierra_todo_v1 = 0; HL = 0
+C 0x838F if (HL >= 20) vuelve
+C 0x8391 r2 = fcb_de(HL)
+C 0x8396 s0 = HL; if (r2 == 0) a 0x839F
+C 0x839C close(cierra_todo_v1)
+C 0x83A1 cierra_todo_v1 = s0+1
+C 0x83A4 HL = s0+1; a 0x8389
+C 0x83AB DE = HL; if (DE != 0) a 0x83B1
+C 0x83B6 fclose_v1 = 0
+C 0x83BA s0 = DE; BC = (hi(BC):0); if (*DE) a 0x8412
+C 0x83C6 s1 = DE; if (!(*(DE+1)&2)) a 0x83E3
+C 0x83D2 s2 = DE; HL = DE+1; if ((*HL&16)) a 0x83DA
+C 0x83D7 putc(26, HL, DE, BC)
+C 0x83DB r2 = fflush(s2, DE)
+C 0x83E2 fclose_v1 = (char)r2; C = (char)r2
+C 0x83E7 HL = s1; if ((char)BC != 255) a 0x83F8
+C 0x83F2 r3 = close(*(int*)(HL+8))
+C 0x83F5 a 0x8406
+C 0x8400 close(*(int*)(HL+8))
+C 0x8403 fclose_v1 = r4
+C 0x840F free(*(int*)(s1+6), DE)
+C 0x8414 *(s0+1) = 0
+C 0x841E fgetc_v1 = HL
+C 0x8428 if (!(*(HL+1)&16)) a 0x842F
+C 0x842B r1 = getc(HL, DE)
+C 0x842E vuelve con r1
+C 0x8433 r2 = getc(fgetc_v1, DE)
+C 0x8439 HL = r2; DE = fgetc_v1; if (HL != 0) a 0x843F
+C 0x843C a 0x842F
+C 0x8443 if (HL == 26) a 0x844E
+C 0x844A if (HL == 13) a 0x8456
+C 0x844D vuelve con HL
+C 0x844F r3 = ungetc((char)HL, DE)
+C 0x8455 vuelve con -1
+C 0x8459 r4 = getc(DE, DE)
+C 0x8461 if (r4 == 10) vuelve con r4; L = (char)r4
+C 0x8463 r5 = ungetc((char)HL, DE)
+C 0x8469 vuelve con 13
+C 0x846F ungetc_v1 = A
+C 0x8477 C = A; if ((*(DE+1)&1)) a 0x847D
+C 0x847F A = *DE; if (!*DE) a 0x848F
+C 0x8484 if (A == 1) a 0x84C0
+C 0x8489 if (A == 3) a 0x84C0
+C 0x848C a 0x84CB
+C 0x849F if (*(int*)(DE+6) >= *(int*)(DE+2)u) a 0x84BE
+C 0x84B1 *(int*)(DE+2)--
+C 0x84B2 *(*(int*)(DE+2)-1) = ungetc_v1
+C 0x84BD *(int*)(DE+4)++
+C 0x84C8 *(int*)(DE+4) = (char)BC
+C 0x84D2 BC = HL; A = *HL; if (!*BC) a 0x84E2
+C 0x84D7 if (A == 1) a 0x8519
+C 0x84DC if (A == 3) a 0x8519
+C 0x84DF a 0x8544
+C 0x84E9 if (*(int*)(BC+4) != 0) a 0x84FB
+C 0x84EF r1 = llena_buffer(BC, DE, BC)
+C 0x84F4 if (r1 != 255) a 0x84FB
+C 0x84FA vuelve con -1
+C 0x8507 *(int*)(BC+4)--
+C 0x8512 *(int*)(BC+2)++
+C 0x8518 vuelve con **(int*)(BC+2)
+C 0x8522 E = *(BC+4); if (*(int*)(BC+4) == 0) a 0x8532
+C 0x852C *(int*)(BC+4) = 0
+C 0x8531 vuelve con (char)DE
+C 0x8534 if (*BC != 1) a 0x853B
+C 0x8537 r2 = lee_del_teclado(BC)
+C 0x853A vuelve con r2
+C 0x853D r3 = bdos(3, BC)
+C 0x8543 vuelve con (char)r3
+C 0x8547 vuelve con -1
+C 0x854B fputc_v1 = A
+C 0x854F fputc_v2 = DE
+C 0x8555 if (A != 10) a 0x856E
+C 0x855F HL = DE+1; if ((*HL&16)) a 0x856E
+C 0x8564 r1 = putc(13, HL, DE, BC)
+C 0x8568 HL = r1; if ((char)HL != 255) a 0x856E
+C 0x856D vuelve con HL
+C 0x8575 r2 = putc(fputc_v1, DE, fputc_v2, BC)
+C 0x8579 HL = r2; if ((char)HL != 255) a 0x857F
+C 0x857E vuelve con HL
+C 0x8580 vuelve con HL
+C 0x8584 BC = (hi(BC):A); A = *DE; if (!*DE) a 0x859E
+C 0x8589 if (A == 1) a 0x85D8
+C 0x858E if (A == 2) a 0x85E1
+C 0x8593 if (A == 3) a 0x85EA
+C 0x8598 if (A == 4) a 0x85F6
+C 0x859B a 0x85F3
+C 0x85A5 if (*(int*)(DE+4) != 0) a 0x85B8
+C 0x85AC r1 = fflush(DE, DE)
+C 0x85B2 HL = r1; if ((char)HL != 255) a 0x85B8
+C 0x85B7 vuelve con HL
+C 0x85C5 *(int*)(DE+4)--
+C 0x85D1 *(int*)(DE+2)++
+C 0x85D4 **(int*)(DE+2) = (char)BC
+C 0x85D5 HL = DE+2; a 0x85F6
+C 0x85DB r2 = bdos(2, BC)
+C 0x85DE HL = r2; a 0x85F6
+C 0x85E4 r3 = bdos(5, BC)
+C 0x85E7 HL = r3; a 0x85F6
+C 0x85ED r4 = bdos(4, BC)
+C 0x85F0 HL = r4; a 0x85F6
+C 0x85F5 vuelve con HL
+C 0x85F7 vuelve con HL
+C 0x8602 DE = HL; if ((*(DE+1)&4)) a 0x860F
+C 0x860C if ((*(DE+1)&1)) a 0x8612
+C 0x8611 vuelve con 255
+C 0x862E llena_buffer_v1 = DE
+C 0x8633 r1 = read(*(int*)(DE+8), *(int*)(DE+6), *(int*)(DE+10))
+C 0x8642 *(int*)(llena_buffer_v1+4) = r1
+C 0x8645 BC = llena_buffer_v1; if (r1 != 0) a 0x8653
+C 0x864F *(BC+1) = *(BC+1)|4
+C 0x8652 vuelve con 255
+C 0x8662 *(int*)(BC+2) = *(int*)(BC+6)
+C 0x8664 vuelve con 0
+C 0x8669 fflush_v1 = HL
+C 0x8674 HL = HL+1; DE = HL; if ((*HL&8)) a 0x8681
+C 0x867E HL = DE+1; if ((*HL&2)) a 0x8684
+C 0x8683 vuelve con HL
+C 0x86AA r1 = write(*(int*)(DE+8), *(int*)(DE+6), *(int*)(DE+10)-*(int*)(DE+4), *(int*)(DE+10)-*(int*)(DE+4))
+C 0x86B4 if (*(int*)(DE+10)-*(int*)(DE+4) == r1) a 0x86C2
+C 0x86BE *(fflush_v1+1) = *(fflush_v1+1)|8
+C 0x86C1 vuelve con fflush_v1+1
+C 0x86D3 *(int*)(fflush_v1+2) = *(int*)(fflush_v1+6)
+C 0x86E1 *(int*)(fflush_v1+4) = *(int*)(fflush_v1+10)
+C 0x86E3 vuelve con fflush_v1+5
+C 0x8760 creat_v3 = HL
+C 0x8763 r1 = fcb_nuevo()
+C 0x8769 HL = r1; if (HL != -1) a 0x8770
+C 0x876F vuelve con -1
+C 0x8771 r2 = fcb_de(HL)
+C 0x8776 creat_v4 = r2
+C 0x877C r3 = nombre_a_fcb(creat_v3, r2)
+C 0x8786 DE = creat_v4; if (r3) a 0x8796
+C 0x878D r4 = bdos(22, BC)
+C 0x8793 if ((char)r4 != 255) a 0x879D
+C 0x8796 r5 = suelta_fcb(HL)
+C 0x879C vuelve con -1
+C 0x87A2 *(DE+37) = 2
+C 0x87AB *(int*)(DE+14) = 1
+C 0x87AE vuelve con HL
+C 0x87B3 open_v1 = HL
+C 0x87B8 if (DE < 0) a 0x87CF
+C 0x87C1 if (2 < DE) a 0x87CF
+C 0x87C5 r1 = fcb_nuevo(DE)
+C 0x87CC HL = r1; BC = DE; if (HL != -1) a 0x87D3
+C 0x87D2 vuelve con -1
+C 0x87D5 r2 = fcb_de(HL)
+C 0x87DA open_v2 = r2
+C 0x87E0 r3 = nombre_a_fcb(open_v1, r2)
+C 0x87EB DE = open_v2; if (r3) a 0x87FD
+C 0x87F3 r4 = bdos(15, BC)
+C 0x87FA if ((char)r4 != 255) a 0x8804
+C 0x87FD r5 = suelta_fcb(HL)
+C 0x8803 vuelve con -1
+C 0x880B *(DE+37) = (char)BC+1
+C 0x8813 *(int*)(DE+14) = 1
+C 0x8816 vuelve con HL
+C 0x8819 close_v1 = HL
+C 0x881C r1 = fcb_de(HL)
+C 0x8821 HL = r1; if (HL != 0) a 0x8827
+C 0x8826 vuelve con 255
+C 0x882A r2 = bdos(16, BC)
+C 0x8831 suelta_fcb(close_v1)
+C 0x8836 if ((char)r2 != 255) a 0x883F
+C 0x883C L = 255; a 0x8842
+C 0x883F L = 0
+C 0x8843 vuelve con (char)HL
+C 0x884A lseek_v2 = C
+C 0x884F if (C >= 3) a 0x8862
+C 0x8853 r1 = fcb_de(HL)
+C 0x8858 lseek_v3 = r1
+C 0x885F HL = DE; DE = r1; if (DE != 0) a 0x8865
+C 0x8865 lseek_v1 = HL
+C 0x886D s0 = DE; A = lseek_v2; if (lseek_v2) a 0x8885
+C 0x8877 *(int*)(DE+35) = 0
+C 0x8880 *(int*)(DE+33) = 0
+C 0x8882 a 0x88A6
+C 0x8887 if (A != 2) a 0x88A6
+C 0x8897 *(int*)(DE+33) = *(int*)(DE+16)
+C 0x88A5 *(int*)(DE+35) = *(int*)(DE+18)
+C 0x88AE if (lseek_v1 >= 0) a 0x88BC
+C 0x88BB *(int*)(DE+35)--
+C 0x88D2 *(int*)(s0+33) += lseek_v1
+C 0x88D7 if (*(int*)(s0+33)+lseek_v1 >= lseek_v1u) a 0x88EA
+C 0x88E9 *(int*)(lseek_v3+35)++
+C 0x88F1 read_v1 = DE
+C 0x88F6 r1 = fcb_de(HL, BC)
+C 0x88FC HL = r1; if (HL == 0) a 0x890E
+C 0x890B HL = HL+37; DE = HL; if ((*HL&1)) a 0x8912
+C 0x8911 vuelve con -1
+C 0x8914 read_v2 = DE
+C 0x891D bdos(26, BC, BC)
+C 0x8927 r3 = bdos(39, BC)
+C 0x892A vuelve con r3
+C 0x8930 write_v1 = DE
+C 0x8935 r1 = fcb_de(HL, BC)
+C 0x893B HL = r1; if (HL == 0) a 0x894D
+C 0x894A HL = HL+37; DE = HL; if ((*HL&2)) a 0x8951
+C 0x8950 vuelve con -1
+C 0x8953 write_v2 = DE
+C 0x895C bdos(26, BC, BC)
+C 0x8966 r3 = bdos(38, BC)
+C 0x8969 vuelve con r3
+C 0x896C rename_v1 = HL
+C 0x8983 r1 = nombre_a_fcb(rename_v1, &s-76)
+C 0x8988 HL = DE; if (r1) a 0x8999
+C 0x8992 r2 = nombre_a_fcb(HL, &s38)
+C 0x8996 if (!r2) a 0x899E
+C 0x899B a 0x89C5
+C 0x89AA memcpy(&s16, &s38, 12)
+C 0x89B4 r4 = bdos(23, BC?)
+C 0x89B8 if ((char)r4 != 255) a 0x89C1
+C 0x89BE L = 255; a 0x89C4
+C 0x89C1 L = 0
+C 0x89CD unlink_v1 = HL
+C 0x89DF r1 = nombre_a_fcb(unlink_v1, &s-38)
+C 0x89E3 if (r1 != 255) a 0x89EB
+C 0x89E8 a 0x8A03
+C 0x89F2 r2 = bdos(19, BC)
+C 0x89F6 if ((char)r2 != 255) a 0x89FF
+C 0x89FC L = 255; a 0x8A02
+C 0x89FF L = 0
+C 0x8A0C if (!*HL) a 0x8A18
+C 0x8A12 *DE = *HL+64
+C 0x8A16 *(DE+1) = 58
+C 0x8A17 DE = DE+2
+C 0x8A1B s0 = HL; HL = HL+1; C = 8
+C 0x8A1E if (!(char)BC) a 0x8A2E
+C 0x8A24 A = *HL; if (*HL == 32) a 0x8A2E
+C 0x8A27 *DE = A
+C 0x8A2B HL = HL+1; DE = DE+1; C = (char)BC-1; a 0x8A1C
+C 0x8A33 fcb_a_nombre_v1 = 3
+C 0x8A38 HL = s0+9
+C 0x8A3F C = fcb_a_nombre_v1; if (!fcb_a_nombre_v1) a 0x8A5F
+C 0x8A45 if (*HL == 32) a 0x8A5F
+C 0x8A4C s0 = A; if ((char)BC != 3) a 0x8A53
+C 0x8A51 *DE = 46
+C 0x8A52 DE = DE+1
+C 0x8A54 *DE = hi(s0)
+C 0x8A58 fcb_a_nombre_v1 = (char)BC-1
+C 0x8A5C HL = HL+1; DE = DE+1; a 0x8A39
+C 0x8A60 *DE = 0
+C 0x8A6C memset(DE, 0, 38)
+C 0x8A77 memset(DE+1, 32, 11)
+C 0x8A7D r3 = parte_nombre(HL, DE)
+C 0x8A84 r4 = unidad_valida(*DE, r3, BC?)
+C 0x8A8A HL = r3; if ((char)r4 != 255) a 0x8A90
+C 0x8A8F vuelve con 255
+C 0x8A95 s0 = HL; HL = DE+1; E = 11
+C 0x8A99 if (!(char)DE) a 0x8AA7
+C 0x8AA0 HL = HL+1; if (*HL == 63'?') a 0x8AA7
+C 0x8AA4 E = (char)DE-1; a 0x8A97
+C 0x8AAA if (!*s0) a 0x8AB3
+C 0x8AB0 L = 255; a 0x8AC1
+C 0x8AB5 if (!(char)DE) a 0x8ABE
+C 0x8ABB L = 254; a 0x8AC1
+C 0x8ABE L = 0
+C 0x8AC2 vuelve con (char)HL
+C 0x8AC4 if (A) a 0x8AC9
+C 0x8AC8 vuelve con HL
+C 0x8ACC if ((A-1) < 8) a 0x8AD2
+C 0x8AD1 vuelve con HL
+C 0x8AD5 r1 = bdos(24, BC)
+C 0x8AE0 if (!((char)(r1>>A)&1)) a 0x8AE9
+C 0x8AE6 HL = 0; a 0x8AEC
+C 0x8AE9 HL = -1
+C 0x8AED vuelve con HL
+C 0x8AF1 parte_nombre_v1 = HL
+C 0x8AF6 r1 = toupper(*HL, HL)
+C 0x8AFB parte_nombre_v2 = (char)r1-64
+C 0x8B00 BC = DE; A = (char)r1-64; if (!((char)r1-64)) a 0x8B1D
+C 0x8B05 if (A >= 9) a 0x8B1D
+C 0x8B11 HL = parte_nombre_v1; if (*(HL+1) != 58':') a 0x8B1D
+C 0x8B17 *BC = parte_nombre_v2
+C 0x8B1A parte_nombre_v1 = HL+2
+C 0x8B23 r2 = letra_de_nombre(*parte_nombre_v1)
+C 0x8B2A s0 = BC; HL = parte_nombre_v1; if (!r2) a 0x8B48
+C 0x8B38 memset(BC+1, 32, 8, BC)
+C 0x8B45 r4 = copia_parte(HL, BC+1, 8); HL = r4
+C 0x8B4C if (*HL != 46'.') vuelve con HL; BC = s0
+C 0x8B58 memset(BC+9, 32, 3, BC)
+C 0x8B66 r6 = copia_parte(HL+1, BC+9, 3)
+C 0x8B69 vuelve con r6
+C 0x8B6D copia_parte_v1 = DE
+C 0x8B74 r1 = letra_de_nombre(*HL, BC)
+C 0x8B7A if (!r1) vuelve con HL
+C 0x8B7E s0 = HL; if (!(char)BC) a 0x8BA2
+C 0x8B84 r2 = toupper(*HL, HL)
+C 0x8B8A *copia_parte_v1 = (char)r2
+C 0x8B8E HL = copia_parte_v1; BC = (hi(BC):(char)BC-1); if ((char)r2 != 42'*') a 0x8BA2
+C 0x8B91 BC = (hi(BC):(char)BC+1)
+C 0x8B94 if (!(char)BC) a 0x8BA2
+C 0x8B9A *HL = 63
+C 0x8B9C copia_parte_v1 = HL+1
+C 0x8B9F HL = HL+1; BC = (hi(BC):(char)BC-1); a 0x8B92
+C 0x8BA6 copia_parte_v1++
+C 0x8BAB HL = s0+1; a 0x8B71
+C 0x8BB0 if (A == 61'=') a 0x8BEA
+C 0x8BB5 if (A == 59';') a 0x8BEA
+C 0x8BBA if (A == 44',') a 0x8BEA
+C 0x8BBF if (A == 43'+') a 0x8BEA
+C 0x8BC4 if (A == 47'/') a 0x8BEA
+C 0x8BC9 if (A == 34'"') a 0x8BEA
+C 0x8BCE if (A == 91'[') a 0x8BEA
+C 0x8BD3 if (A == 93']') a 0x8BEA
+C 0x8BD8 if (A == 58':') a 0x8BEA
+C 0x8BDD if (A == 46'.') a 0x8BEA
+C 0x8BE2 if (A == 127) a 0x8BEA
+C 0x8BE7 if (A != 255) a 0x8BEC
+C 0x8BEB vuelve con 0
+C 0x8BEE if (A >= 33'!') a 0x8BF3
+C 0x8BF2 vuelve con 0
+C 0x8BF5 vuelve con 1
+C 0x8BF8 DE = 0
+C 0x8C01 if (DE >= 20) a 0x8C37
+C 0x8C0E if (lee_del_teclado_v1[DE] != 0) a 0x8C33
+C 0x8C15 fcb_nuevo_v1 = DE
+C 0x8C1A r1 = alloc(38)
+C 0x8C2B lee_del_teclado_v1[fcb_nuevo_v1] = r1
+C 0x8C2F HL = DE; if (r1 == 0) a 0x8C37
+C 0x8C32 vuelve con HL
+C 0x8C34 DE = DE+1; a 0x8BFB
+C 0x8C3A vuelve con -1
+C 0x8C3D suelta_fcb_v1 = HL
+C 0x8C40 r1 = fcb_de(HL)
+C 0x8C45 if (r1 == 0) vuelve; HL = r1
+C 0x8C46 r2 = free(HL, DE)
+C 0x8C54 lee_del_teclado_v1[suelta_fcb_v1] = 0
+C 0x8C59 if (HL < 0) a 0x8C65
+C 0x8C62 if (HL < 20) a 0x8C69
+C 0x8C68 vuelve con 0
+C 0x8C72 vuelve con lee_del_teclado_v1[HL]
+C 0x8DA7 if (lee_del_teclado_v6 != 0) a 0x8DED
+C 0x8DAC lee_del_teclado_v2 = 255
+C 0x8DB4 bdos(10, BC)
+C 0x8DBB bdos(2, BC?)
+C 0x8DC4 lee_del_teclado_v6 = lee_del_teclado_v3
+C 0x8DCE lee_del_teclado_v5 = lee_del_teclado_v4+lee_del_teclado_v6
+C 0x8DD4 *lee_del_teclado_v5 = 13
+C 0x8DD7 lee_del_teclado_v5++
+C 0x8DDD *lee_del_teclado_v5 = 10
+C 0x8DE4 lee_del_teclado_v6 += 2
+C 0x8DEA lee_del_teclado_v5 = lee_del_teclado_v4
+C 0x8DF1 lee_del_teclado_v5++
+C 0x8DFA lee_del_teclado_v6--
+C 0x8DFF A = *lee_del_teclado_v5; if (*lee_del_teclado_v5 != 26) a 0x8E0C
+C 0x8E05 lee_del_teclado_v6 = 0
+C 0x8E0B vuelve con -1
+C 0x8E0F vuelve con A
+C 0x8E12 r1 = bdos(11, BC)
+C 0x8E15 vuelve con (char)r1
+C 0x8E27 alloc_v2 = (HL+3>>2)+1
+C 0x8E2D alloc_v1 = sbrk_v1
+C 0x8E32 HL = sbrk_v1; BC = (HL+3>>2)+1; if (HL != 0) a 0x8E4C
+C 0x8E38 alloc_v1 = sbrk_v2
+C 0x8E3F sbrk_v1 = sbrk_v2
+C 0x8E42 sbrk_v2 = sbrk_v2
+C 0x8E48 sbrk_v3 = 0
+C 0x8E4B HL = sbrk_v2
+C 0x8E4E DE = *(int*)HL
+C 0x8E58 if (*(int*)(DE+2) < BCu) a 0x8EA0
+C 0x8E62 HL = DE+3; if (*(DE+2) != (char)BC) a 0x8E66
+C 0x8E66 if (*(DE+3) != hi(BC)) a 0x8E77
+C 0x8E73 *(int*)alloc_v1 = *(int*)DE
+C 0x8E74 a 0x8E95
+C 0x8E81 *(int*)(DE+2) -= BC
+C 0x8E94 *(int*)(*(int*)(DE+2)*4+DE+2) = BC; DE = *(int*)(DE+2)*4+DE
+C 0x8E98 sbrk_v1 = alloc_v1
+C 0x8E9F vuelve con DE+4
+C 0x8EA9 HL = sbrk_v1; if (DE != HL) a 0x8ED8
+C 0x8EB0 r1 = sbrk(BC*4, DE)
+C 0x8EB6 HL = r1; if (HL != -1) a 0x8EBD
+C 0x8EBC vuelve con 0
+C 0x8EC9 *(int*)(HL+2) = alloc_v2
+C 0x8ED0 free(HL+4, DE)
+C 0x8ED7 DE = sbrk_v1; BC = alloc_v2
+C 0x8ED9 alloc_v1 = DE
+C 0x8EE1 DE = *(int*)DE; a 0x8E4F
+C 0x8EF3 free_v2 = sbrk_v1
+C 0x8EF6 DE = sbrk_v1; BC = HL-4
+C 0x8EFB if (DE >= BCu) a 0x8F08
+C 0x8F05 if (BC < *(int*)DEu) a 0x8F2F
+C 0x8F0F HL = DE+1; if (DE < *(int*)DEu) a 0x8F23
+C 0x8F16 if (DE < BCu) a 0x8F2F
+C 0x8F20 HL = DE+1; if (BC < *(int*)DEu) a 0x8F2F
+C 0x8F28 free_v2 = *(int*)DE
+C 0x8F2C DE = *(int*)DE; a 0x8EF7
+C 0x8F34 free_v1 = BC
+C 0x8F5B s0 = DE; HL = *(int*)(free_v1+2)*4+free_v1; if (HL != *(int*)DE) a 0x8F8F
+C 0x8F7D *(int*)(free_v1+2) = *(int*)(*(int*)free_v2+2)+*(int*)(free_v1+2)
+C 0x8F8B *(int*)free_v1 = *(int*)*(int*)free_v2
+C 0x8F8C a 0x8F99
+C 0x8F98 *(int*)free_v1 = *(int*)DE
+C 0x8FB3 HL = *(int*)(s0+2)*4+s0; DE = s0; BC = free_v1; if (HL != BC) a 0x8FDA
+C 0x8FCC *(int*)(DE+2) = *(int*)(BC+2)+*(int*)(DE+2)
+C 0x8FD6 *(int*)DE = *(int*)BC
+C 0x8FD7 HL = DE+1; a 0x8FDE
+C 0x8FDD *(int*)DE = BC; HL = DE+1
+C 0x8FE0 sbrk_v1 = s0
+C 0x9009 BC = HL; if ((ho(&s0-sbrk_v4-strcpy_v1):((char)&s0-sbrk_v4)-strcpy_v1) >= BCu) a 0x9010
+C 0x900F vuelve con -1
+C 0x9018 sbrk_v4 += BC
+C 0x901C vuelve con sbrk_v4
+C 0x901F s0 = HL
+C 0x9022 *HL = *DE
+C 0x9025 HL = HL+1; DE = DE+1; if (*DE) a 0x9020
+C 0x9029 vuelve con s0
+C 0x902C if (A < 97'a') vuelve con HL
+C 0x902F if (A >= 123'{') vuelve con HL
+C 0x9032 vuelve con HL
+C 0x9033 r1 = engancha_ctrl_c()
+C 0x9036 -> f904A
+C 0x9038 r1 = quita_ctrl_c(A)
+C 0x903B vuelve con quita_errores()
+C 0x9040 v9058 = [F325]
+C 0x9046 [F325] = ctrl_c_v1
+C 0x904D v905F = [F323]
+C 0x9053 [F323] = error_critico_v1
+C 0x905A [F325] = 0
+C 0x905D vuelve con A
+C 0x9061 [F323] = 0
+C 0x9067 quita_errores()
+C 0x906D salta_a_manejador(v905F, DE?)
+C 0x9073 A = (char)BC?; if ((char)BC? < 2) -> f904A
+C 0x9075 vuelve con quita_ctrl_c(A)
+C 0x9079 quita_ctrl_c(A)
+C 0x9086 DE = v905F; if ([F323] == DE) a 0x9094
+C 0x9088 r2 = quita_errores()
+C 0x9091 vuelve con longjmp(fputs_v2, 768)
+C 0x9094 sigue en salta_a_manejador
+C 0x909D jp (hl); sigue en setjmp
+C 0x90A8 *(int*)HL = pila
+C 0x90AC *(int*)(HL+2) = &s0
+C 0x90B0 vuelve con 0
+C 0x90BE if (DE != 0) vuelve; s0 = *(int*)HL; HL = DE
+C 0x90C0 vuelve con A
+C 0x90CE *(int*)(HL+14) = 1
+C 0x90D5 f0005()
+C 0x90DD if (hi(HL) < 2) vuelve; s0 = 0; A = hi(HL)-2
+C 0x90E1 r2 = f0005()
+C 0x90E5 if (!(char)r2) vuelve
+C 0x90EB r3 = f0005()
+C 0x90EE vuelve con arranque((char)BC?)
+C 0x90F7 if (BC == 0) vuelve; E = E
+C 0x90F8 *HL = (char)DE
+C 0x90FD -> f9101
+C 0x9103 if (BC == 0) vuelve; HL = DE; DE = HL
+C 0x9104 copia(DE <- HL, BC)
+C 0x910A -> f0005
+C 0x910F if ((hi(HL)^hi(DE)) >= 0) a 0x9115
+C 0x9117 if (hi(HL) != hi(DE)) vuelve
+C 0x911B BC = (hi(BC)+1:(char)BC)
+C 0x911D if (hi(BC) == 1) vuelve con HL; BC = (hi(BC)-1:(char)BC)
+C 0x9122 HL = (srl(hi(HL)):rr((char)HL)); a 0x911C
+C 0x9129 DE = 0; BC = DE; A = 16
+C 0x912D adc hl,hl
+C 0x912F DE = HL*2; if (c?) a 0x9137
+C 0x9132 sbc hl,bc
+C 0x9135 if (c?) a 0x913B
+C 0x9138 sbc hl,bc
+C 0x913A DE = (hi(DE):(char)DE+1)
+C 0x913D HL = DE; DE = HL; A = A-1; if (A != 1) a 0x912B
+C 0x913F vuelve con HL
+C 0x9145 HL = 0; BC = HL; A = 16
+C 0x914B HL = HL*2; DE = DE*2; if (nc?) a 0x914E
+C 0x914D HL = HL+BC
+C 0x914F A = A-1; if (A != 1) a 0x9147
+C 0x9151 vuelve con HL
+C 0x9155 -> f915E
+C 0x9158 ex (sp),hl
+C 0x915D ex (sp),hl
+C 0x9162 *(int*)SP+*(int*)HL = HL+2
+C 0x9168 -> f917E
+C 0x916E -> f917E
+C 0x9174 -> f917E
+C 0x9193 salta_a_m_carga_v5 = rlca(rlca(rlca(rlca(E&15))))|(E&15); s0 = A; s1 = BC; s2 = ix; s3 = iy
+C 0x9198 A = *HL; if (!*HL) a 0x9226
+C 0x91AA s4 = HL
+C 0x91B4 f001C()
+C 0x91B7 *DE? = (char)r1
+C 0x91BA si --B, a a 0x91AC
+C 0x91C7 HL = salta_a_m_carga_v8; DE = (salta_a_m_carga_v5:16)
+C 0x91CE BC = (4:(ix+000h))
+C 0x91D3 BC = (hi(BC):rlc((char)BC)); A = hi(DE); if (c?) a 0x91D7
+C 0x91D5 A = A&15
+C 0x91D9 BC = (hi(BC):rlc((char)BC)); if (c?) a 0x91DD
+C 0x91DB A = A&240
+C 0x91DD *HL = A
+C 0x91DF HL = HL+1; si --B, a a 0x91D0
+C 0x91E2 DE = (hi(DE):(char)DE-1); if ((char)DE != 1) a 0x91C9
+C 0x91E7 [F562] = salta_a_m_carga_v7
+C 0x91F3 [F568] = salta_a_m_carga_v2*8
+C 0x9200 [F566] = salta_a_m_carga_v1*16
+C 0x9206 [F570] = salta_a_m_carga_v3
+C 0x920B [F56F] = 0
+C 0x9219 f001C()
+C 0x921C ei
+C 0x9220 salta_a_m_carga_v1 = salta_a_m_carga_v1+1
+C 0x9223 HL = s4+1; a 0x9196
+C 0x922D "" = A
+C 0x9233 vuelve con pon_texto("", E)
+C 0x9238 salta_a_m_carga_v1 = L
+C 0x923C salta_a_m_carga_v2 = E
+C 0x929B -> f92B0
+C 0x929E vuelve con m_calla_ya()
+C 0x92A1 -> f92E9
+C 0x92A4 vuelve con m_toca_ya()
+C 0x92A7 -> f93CC
+C 0x92AD vuelve con m_nada_2_ya()
+C 0x92B4 m_escribe_psg()
+C 0x92B7 m_calla_ya()
+C 0x92C3 copia(m_empieza_v1 <- -609, 5)
+C 0x92CA di
+C 0x92CB [FD9F] = 195
+C 0x92CE [FDA0] = &m_cuadro
+C 0x92D1 ei
+C 0x92D3 di
+C 0x92D5 proteccion_v2 = 0
+C 0x92DA m_calla_canal(0)
+C 0x92DF m_calla_canal(1)
+C 0x92E4 r3 = m_calla_canal(2)
+C 0x92E7 ei
+C 0x92EA m_calla_ya()
+C 0x92EF DE = txt_937B; C = A
+C 0x92F3 C = (char)BC-1; if ((char)BC == 1) a 0x92FC
+C 0x92F8 DE = DE+1; if (*DE) a 0x92F5
+C 0x92FA a 0x92F2
+C 0x9300 r5 = m_lee_fichero(0x973B, DE)
+C 0x9305 if (r5) a 0x92FC
+C 0x930C s0 = HL; HL = txt_9357; BC = (8:(char)BC)
+C 0x9311 DE = DE+1; A = *DE; if (*DE) a 0x9316
+C 0x9314 DE = DE-1; A = 32
+C 0x9316 *HL = A
+C 0x9318 HL = HL+1; si --B, a a 0x930E
+C 0x931D *(HL+3) = 0
+C 0x9322 f0005()
+C 0x932A r2 = f0005()
+C 0x932E if ((char)r2) vuelve con (char)r2
+C 0x9332 m_toca_ya_v3 = 1
+C 0x9338 m_toca_ya_v5 = 0
+C 0x933B m_toca_ya_v6 = 0
+C 0x933F m_toca_ya_v4 = 0
+C 0x934A f0005()
+C 0x9352 r4 = f0005()
+C 0x9355 vuelve con (char)r4
+C 0x93B5 m_calla_ya()
+C 0x93BB di
+C 0x93BC proteccion_v3 = 0x973B
+C 0x93C4 if (proteccion_v1) m_empieza(0x973B)
+C 0x93C8 proteccion_v2 = proteccion_v1
+C 0x93CC m_calla_ya()
+C 0x93D8 di
+C 0x93D9 copia(-609 <- m_empieza_v1, 5)
+C 0x93DB ei
+C 0x93DD di
+C 0x93E0 [FD9F] = 201
+C 0x93E7 if (!proteccion_v2) a 0x93F5
+C 0x93E9 r1 = m_paso()
+C 0x93ED if (r1) a 0x93F5
+C 0x93F2 m_empieza(proteccion_v3)
+C 0x93F7 [FD9F] = 195
+C 0x93FA ei
+C 0x9403 proteccion_v5 = 1
+C 0x9406 proteccion_v6 = 1
+C 0x940D proteccion_v4 = HL+&arranque
+C 0x9415 HL = HL+&arranque; DE = 4; BC = (3:(char)BC)
+C 0x941D HL = HL+DE; if (*HL != 254) a 0x9419
+C 0x941F (iy+000h) = (char)HL
+C 0x9424 (iy+000h) = hi(HL)
+C 0x9429 si --B, a a 0x9419
+C 0x9438 m_canal_a_cero(0x971D, v9735, 0)
+C 0x9448 m_canal_a_cero(v9725, v9737, 1)
+C 0x9456 sigue en m_canal_a_cero
+C 0x9458 (ix+001h) = C
+C 0x945B (ix+004h) = (char)HL
+C 0x945E (ix+005h) = hi(HL)
+C 0x9461 (ix+002h) = (char)DE
+C 0x9464 (ix+003h) = hi(DE)
+C 0x9467 (ix+006h) = 48
+C 0x946C (ix+008h) = 0
+C 0x946F (ix+00bh) = 0
+C 0x9472 (ix+00ah) = 0
+C 0x9475 (ix+009h) = 0
+C 0x9479 (ix+000h) = 255
+C 0x947E (ix+007h) = 7
+C 0x9485 proteccion_v6 = proteccion_v6-1
+C 0x9486 HL = proteccion_v6; if ((proteccion_v6-1)) a 0x94A1
+C 0x948B *HL = proteccion_v5
+C 0x9490 m_paso_de_canal()
+C 0x9497 m_paso_de_canal()
+C 0x949E m_paso_de_canal()
+C 0x94AC vuelve con (proteccion_v7|v9705)|v9711
+C 0x94B1 if (!(ix+000h)) vuelve
+C 0x94B6 if (!(ix+00bh)) a 0x94C6
+C 0x94B8 *(ix+00ah) = (ix+00ah)-1
+C 0x94BB *(ix+00bh) = (ix+00bh)-1
+C 0x94BE if (((ix+00bh)-1)) vuelve
+C 0x94C3 if (!(ix+00ah)) a 0x94E6
+C 0x94CA if (!(ix+00ah)) a 0x94E6
+C 0x94CC *(ix+00ah) = (ix+00ah)-1
+C 0x94CF if (!((ix+00ah)-1)) a 0x94E6
+C 0x94D5 if ((ix+009h)) vuelve
+C 0x94DC r1 = m_lee_psg()
+C 0x94E2 if (r1 >= (signo) 1) vuelve con m_escribe_psg()
+C 0x94ED if (!(ix+009h)) m_calla_canal((ix+001h))
+C 0x94FE (ix+002h) = (char)(((ix+003h):(ix+002h))+4)
+C 0x9501 (ix+003h) = hi(((ix+003h):(ix+002h))+4)
+C 0x9506 HL = ((ix+003h):(ix+002h))+4; DE = 4; A = *((ix+003h):(ix+002h)); if (*((ix+003h):(ix+002h)) < 109'm') a 0x9523
+C 0x950A if (A == 226) a 0x958C
+C 0x950F if (A == 250) a 0x959B
+C 0x9514 if (A == 251) a 0x95B5
+C 0x9519 if (A == 252) a 0x95A1
+C 0x951E if (A == 254) a 0x9587
+C 0x9521 a 0x94F0
+C 0x952A (ix+006h) = (iy+001h)
+C 0x9531 BC = (A:(ix+001h)); if (!(iy+002h)) a 0x9573
+C 0x9539 m_pon_nota(((ix+008h)+hi(BC))-24, (char)BC)
+C 0x9542 BC = ((ix+007h):(char)BC?); if (7 == (ix+007h)) a 0x9569
+C 0x9557 HL = (srl(srl(srl((ix+006h)))):rr(rr(rr(0)))); if (!hi(BC)) a 0x955E
+C 0x955A DE = HL
+C 0x955C HL = HL+DE; si --B, a a 0x955B
+C 0x955E (ix+00bh) = hi(HL)
+C 0x9564 (ix+00ah) = (ix+006h)
+C 0x9567 a 0x9572
+C 0x956C (ix+00bh) = (ix+006h)
+C 0x956F (ix+00ah) = (ix+006h)
+C 0x957A if (!(ix+009h)) m_calla_canal((ix+001h))
+C 0x9580 (ix+00bh) = (ix+006h)
+C 0x9583 (ix+00ah) = (ix+006h)
+C 0x9588 (ix+000h) = 0
+C 0x958C A = (iy+003h)
+C 0x9591 A = A-10; if (A >= 10) a 0x958F
+C 0x9595 (ix+007h) = A+10
+C 0x9598 a 0x94F0
+C 0x959E a 0x94F0
+C 0x95AA *(int*)((ix+005h):(ix+004h)) = HL
+C 0x95AC (ix+004h) = (char)(((ix+005h):(ix+004h))+2)
+C 0x95AF (ix+005h) = hi(((ix+005h):(ix+004h))+2)
+C 0x95B2 a 0x94F0
+C 0x95B9 A = (iy+002h); if ((iy+002h)) a 0x95BE
+C 0x95BB A = (iy+001h)
+C 0x95BF (iy+002h) = A-1
+C 0x95CD HL = ((ix+005h):(ix+004h))-2; DE = *(int*)(((ix+005h):(ix+004h))-2); if (!(A-1)) a 0x95D8
+C 0x95CF (ix+002h) = (char)DE
+C 0x95D2 (ix+003h) = hi(DE)
+C 0x95D5 a 0x94F0
+C 0x95D8 (ix+004h) = (char)HL
+C 0x95DB (ix+005h) = hi(HL)
+C 0x95DE a 0x94F0
+C 0x95E6 vuelve con m_escribe_psg()
+C 0x95EE if ((ix+009h)) vuelve; L = A<<1; C = C
+C 0x95FA m_escribe_psg()
+C 0x9603 m_escribe_psg()
+C 0x960B sigue en m_escribe_psg
+C 0x9613 r1 = m_llama_bios()
+C 0x961F r1 = m_llama_bios()
+C 0x9624 vuelve con r1
+C 0x962B r1 = f001C()
+C 0x9630 vuelve con (char)r1
+C 0x9704 busca_la_clave(HL, C)
+C 0x970D v7AA7 = (r1-52)+1
+C 0x9712 vuelve con _main(HL, DE)
+C 0x9715 BC = (2:C)
+C 0x971A r1 = mira_el_sector((hi(HL):133), BC)
+C 0x971E HL = r1; A = (char)r1; if (nc?(char)HL) a 0x9722
+C 0x9720 si --B, a a 0x9717
+C 0x9722 vuelve con A
+C 0x9727 lee_sector(HL)
+C 0x972E HL = lee_sector_v1; DE = 0x9780; BC = (16:(char)BC?)
+C 0x9732 if (*DE != *HL) a 0x9747
+C 0x9736 HL = HL+1; DE = DE+1; si --B, a a 0x9730
+C 0x9738 BC = 496
+C 0x973D if (*DE != *HL) a 0x9747
+C 0x9743 DE = DE+1; BC = BC-1; if (BC != 0) a 0x973B
+C 0x9746 vuelve con HL
+C 0x974A vuelve con HL
+C 0x974E fF37D()
+C 0x975A r2 = fF37D()
+C 0x6944 A y: 12
+C 0x6945 A x: 342
+C 0x6948 De y: 10
+C 0x694B De x: 170
+C 0x6951 Fuera de la pila: A y
+C 0x6952 Fuera de la pila: Color
+C 0x6953 Fuera de la pila: Modo
+C 0x695D A y: 30
+C 0x695E A x: 342
+C 0x6961 De y: 28
+C 0x6964 De x: 170
+C 0x696A Fuera de la pila: A y
+C 0x696B Fuera de la pila: Color
+C 0x696C Fuera de la pila: Modo
+C 0x696D Renglon: 2
+C 0x6970 Columna: 11
+C 0x6976 Color: color_fd
+C 0x697A Texto: txt_685F
+C 0x6980 Renglon: 6
+C 0x6983 Columna: 1
+C 0x6989 Color: color_fd
+C 0x698D Texto: txt_686A
+C 0x6993 Renglon: 9
+C 0x6996 Columna: 1
+C 0x699C Color: color_fd
+C 0x69A0 Texto: txt_6889
+C 0x69A6 Renglon: 10
+C 0x69A9 Columna: 10
+C 0x69AF Color: color_fd
+C 0x69B3 Texto: txt_6898
+C 0x69B9 Renglon: 13
+C 0x69BC Columna: 1
+C 0x69C2 Color: color_fd
+C 0x69C6 Texto: txt_68AE
+C 0x69CC Renglon: 14
+C 0x69CF Columna: 10
+C 0x69D5 Color: color_fd
+C 0x69D9 Texto: txt_68BF
+C 0x69DF Renglon: 16
+C 0x69E2 Columna: 2
+C 0x69E8 Color: color_fd
+C 0x69EC Texto: txt_68D6
+C 0x69F2 Renglon: 20
+C 0x69F5 Columna: 1
+C 0x69FB Color: color_fd
+C 0x69FF Texto: txt_68F4
+C 0x6A05 Renglon: 22
+C 0x6A08 Columna: 2
+C 0x6A0E Color: color_fd
+C 0x6A12 Texto: txt_6912
+C 0x6A30 Segundo parametro de pon_pagina: 0
+C 0x6A32 Primer parametro de pon_pagina: 0
+C 0x6A37 Segundo parametro de pon_pagina: 1
+C 0x6A39 Primer parametro de pon_pagina: 0
+C 0x6A3E Segundo parametro de pon_pagina: 0
+C 0x6A40 Primer parametro de pon_pagina: 1
+C 0x6A46 Segundo parametro de pon_pagina: 1
+C 0x6A48 Primer parametro de pon_pagina: 1
+C 0x6A5A Primer parametro de fgetc: fichero_titulo
+C 0x6A6C Primer parametro de fgetc: fichero_titulo
+C 0x6A93 Primer parametro de vram_pon_byte: donde_en_vram
+C 0x6A9E Primer parametro de fgetc: fichero_titulo
+C 0x6ACE Segundo parametro de vram_pon_byte: (hi(DE):byte_de_antes)
+C 0x6AD6 Primer parametro de vram_pon_byte: donde_en_vram
+C 0x6ADD Primer parametro de fgetc: fichero_titulo
+C 0x6AEC Primer parametro de ungetc: byte_de_antes
+C 0x6AED Segundo parametro de ungetc: fichero_titulo
+C 0x6B19 Segundo parametro de open: 0
+C 0x6B1C Primer parametro de open: txt_6AF5
+C 0x6B2C Primer parametro de exit: 1
+C 0x6B32 Primer parametro de read: s0
+C 0x6B33 Segundo parametro de read: origen
+C 0x6B36 Tercer parametro de read: creditos_v16
+C 0x6B3D Primer parametro de close: s0
+C 0x6B71 Segundo parametro de open: 0
+C 0x6B74 Primer parametro de open: txt_6B00
+C 0x6B84 Primer parametro de exit: 1
+C 0x6B8A Primer parametro de read: s0
+C 0x6B8B Segundo parametro de read: 297
+C 0x6B8E Tercer parametro de read: creditos_v19
+C 0x6B95 Primer parametro de close: s0
+C 0x6B9C Tercer parametro: txt_6B16
+C 0x6BA0 Modo: txt_6B0B
+C 0x6BA1 Fichero: 2
+C 0x6BA7 Fuera de la pila: Modo
+C 0x6BA8 Fuera de la pila: un parametro
+C 0x6BB4 Primer parametro de exit: 1
+C 0x6BC1 Primer parametro de paginas: 2
+C 0x6BC9 Primer parametro de paginas: 0
+C 0x6BCD Fichero abierto: fichero_titulo
+C 0x6BE4 Sexto parametro de pon_bloque: (hi(BC):0)
+C 0x6BE7 Quinto parametro de pon_bloque: (hi(BC):1)
+C 0x6BEF Cuarto parametro de pon_bloque: *(int*)(puntero_dif+2)
+C 0x6BF2 Tercer parametro de pon_bloque: *(int*)puntero_dif
+C 0x6BF5 Segundo parametro de pon_bloque: 0
+C 0x6BF7 Primer parametro de pon_bloque: puntero_dif
+C 0x6BFD Fuera de la pila: un parametro
+C 0x6BFE Fuera de la pila: un parametro
+C 0x6BFF Fuera de la pila: un parametro
+C 0x6C38 Cuanto: 3
+C 0x6C56 Primer parametro de paginas: 3
+C 0x6C67 Desde: 36
+C 0x6C79 Cuanto: 4
+C 0x6CA6 Desde: 18
+C 0x6CB7 Cuanto: 1
+C 0x6CD1 Primer parametro de paginas: 1
+C 0x6CD9 Primer parametro de paginas: 0
+C 0x6CF9 Quinto parametro de lee_bloque: bandas+HL*172
+C 0x6CFC Cuarto parametro de lee_bloque: 17152
+C 0x6D05 Tercer parametro de lee_bloque: creditos_v24+19
+C 0x6D09 Segundo parametro de lee_bloque: creditos_v24+19
+C 0x6D0E Primer parametro de lee_bloque: 88
+C 0x6D14 Fuera de la pila: un parametro
+C 0x6D15 Fuera de la pila: un parametro
+C 0x6D16 Fuera de la pila: un parametro
+C 0x6DA5 Cuarto parametro: (hi(BC):0)
+C 0x6DAB Color: (char)arg6
+C 0x6DC2 x: arg4+creditos_v27
+C 0x6DC3 y: arg5+creditos_v26
+C 0x6DC7 Fuera de la pila: un parametro
+C 0x6E01 Cuarto parametro: (hi(BC):0)
+C 0x6E07 Color: (char)arg6
+C 0x6E27 x: arg4+creditos_v27
+C 0x6E28 y: arg5+creditos_v26+arg8
+C 0x6E2C Fuera de la pila: un parametro
+C 0x6E50 Primer parametro de cuantos_bits: BC*DE-1
+C 0x6E9B otro parametro de pinta_cuatro_puntos: DE
+C 0x6E9F Septimo parametro de pinta_cuatro_puntos: creditos_v31
+C 0x6EA5 Sexto parametro de pinta_cuatro_puntos: arg6
+C 0x6EAB Quinto parametro de pinta_cuatro_puntos: arg5
+C 0x6EB1 Cuarto parametro de pinta_cuatro_puntos: arg4
+C 0x6EB2 Segundo parametro de pinta_cuatro_puntos: creditos_v32
+C 0x6EB6 Primer parametro de pinta_cuatro_puntos: creditos_v29
+C 0x6EBC Fuera de la pila: un parametro
+C 0x6EBD Fuera de la pila: un parametro
+C 0x6EBE Fuera de la pila: un parametro
+C 0x6EBF Fuera de la pila: un parametro
+C 0x6EC0 Fuera de la pila: un parametro
+C 0x6F47 Sexto parametro de funde: arg7
+C 0x6F4D Quinto parametro de funde: creditos_v37
+C 0x6F53 Cuarto parametro de funde: creditos_v36
+C 0x6F57 Tercer parametro de funde: creditos_v39
+C 0x6F59 Segundo parametro de funde: creditos_v38
+C 0x6F5D Primer parametro de funde: creditos_v35
+C 0x6F63 Fuera de la pila: un parametro
+C 0x6F64 Fuera de la pila: un parametro
+C 0x6F65 Fuera de la pila: un parametro
+C 0x6F69 Modo: (hi(BC):0)
+C 0x6F6C Color: (hi(BC):0)
+C 0x6F70 A y: 90
+C 0x6F71 A x: 423
+C 0x6F74 De y: 2
+C 0x6F77 De x: 88
+C 0x6F7D Fuera de la pila: A y
+C 0x6F7E Fuera de la pila: Color
+C 0x6F7F Fuera de la pila: Modo
+C 0x6FF0 Color: (char)HL
+C 0x6FF1 y: creditos_v43
+C 0x6FF5 x: creditos_v42
+C 0x7003 Fuera de la pila: un parametro
+C 0x7049 Color: (char)HL
+C 0x7052 y: 91-creditos_v43
+C 0x7059 x: creditos_v42
+C 0x7062 Fuera de la pila: un parametro
+C 0x7090 Sexto parametro de pon_bloque: (hi(BC):0)
+C 0x7093 Quinto parametro de pon_bloque: (hi(BC):0)
+C 0x7094 Cuarto parametro de pon_bloque: DE
+C 0x70A6 Primer parametro de pon_bloque: bandas+HL*172
+C 0x70A7 Segundo parametro de pon_bloque: 0
+C 0x70A9 Tercer parametro de pon_bloque: 88
+C 0x70AF Fuera de la pila: un parametro
+C 0x70B0 Fuera de la pila: un parametro
+C 0x70B1 Fuera de la pila: un parametro
+C 0x70B4 Sexto parametro de pon_bloque: (hi(BC):0)
+C 0x70B7 Quinto parametro de pon_bloque: (hi(BC):0)
+C 0x70C5 Cuarto parametro de pon_bloque: 92-creditos_v43
+C 0x70DD Primer parametro de pon_bloque: bandas+(54-creditos_v41)*172
+C 0x70DE Segundo parametro de pon_bloque: 0
+C 0x70E0 Tercer parametro de pon_bloque: 88
+C 0x70E6 Fuera de la pila: un parametro
+C 0x70E7 Fuera de la pila: un parametro
+C 0x70E8 Fuera de la pila: un parametro
+C 0x71DD Renglon: 15
+C 0x71E0 Columna: 4
+C 0x71E6 Color: color_fd
+C 0x71EA Texto: txt_70F0
+C 0x71F0 Renglon: 16
+C 0x71F3 Columna: 9
+C 0x71F9 Color: color_fd
+C 0x71FD Texto: txt_7108
+C 0x7203 Renglon: 17
+C 0x7206 Columna: 1
+C 0x720C Color: color_fd
+C 0x7210 Texto: txt_7117
+C 0x7216 Renglon: 18
+C 0x7219 Columna: 4
+C 0x721F Color: color_fd
+C 0x7223 Texto: txt_7136
+C 0x7229 Renglon: 24
+C 0x722C Columna: 1
+C 0x7232 Color: color_fd
+C 0x7236 Texto: txt_714F
+C 0x723C Cuanto: 60
+C 0x7245 Segundo parametro de open: 0
+C 0x7248 Primer parametro de open: txt_716E
+C 0x7254 Renglon: 20
+C 0x7257 Columna: 2
+C 0x725D Color: creditos_v46
+C 0x7261 Texto: txt_7176
+C 0x7267 Renglon: 21
+C 0x726A Columna: 10
+C 0x7270 Color: creditos_v46
+C 0x7274 Texto: txt_7190
+C 0x7282 Renglon: 20
+C 0x7285 Columna: 2
+C 0x728B Color: color_fd
+C 0x728F Texto: txt_71A4
+C 0x7295 Renglon: 21
+C 0x7298 Columna: 10
+C 0x729E Color: color_fd
+C 0x72A2 Texto: txt_71BE
+C 0x72AE Cuarto parametro de execl: 0
+C 0x72AF Segundo parametro de execl: txt_71D2
+C 0x72B2 Tercer parametro de execl: txt_71D2
+C 0x72B3 Primer parametro de execl: 2
+C 0x72B9 Fuera de la pila: un parametro
+C 0x72BA Fuera de la pila: un parametro
+C 0x72CA Cuanto: 1
+C 0x72F2 Cuanto: 1
+C 0x7321 Sexto parametro de funde_logotipo: color_f9
+C 0x7325 Quinto parametro de funde_logotipo: 90
+C 0x7329 Cuarto parametro de funde_logotipo: 423
+C 0x732A Tercer parametro de funde_logotipo: 2
+C 0x732D Segundo parametro de funde_logotipo: 88
+C 0x7330 Primer parametro de funde_logotipo: filas_origen
+C 0x7336 Fuera de la pila: un parametro
+C 0x7337 Fuera de la pila: un parametro
+C 0x7338 Fuera de la pila: un parametro
+C 0x734C Cuanto: 5
+C 0x7352 Renglon: 13
+C 0x7355 Columna: 10
+C 0x735B Color: color_fd
+C 0x735F Texto: txt_733D
+C 0x7374 Cuanto: 1
+C 0x73A5 Melodia: 1
+C 0x73D6 Primer parametro de modo_de_pantalla: 7
+C 0x73DB Tercer parametro de colores: 0
+C 0x73DD Segundo parametro de colores: 0
+C 0x73DF Primer parametro de colores: 7
+C 0x73F0 Segundo parametro de pon_color_de_paleta: paleta[A]
+C 0x7412 Segundo parametro de open: 0
+C 0x7415 Primer parametro de open: txt_73FE
+C 0x7425 Primer parametro de exit: 1
+C 0x7430 Segundo parametro de read: &s0
+C 0x7432 Tercer parametro de read: creditos_v17
+C 0x7435 Primer parametro de read: s0
+C 0x743A Primer parametro de close: s0
+C 0x744D Segundo parametro de vram_pon_byte: (hi(DE):*(&s0+DE))
+C 0x7455 Primer parametro de vram_pon_byte: carga_letras_v1
+C 0x76E2 Primer parametro de vdp_estado: 7
+C 0x76FB Primer parametro de vdp_estado: 7
+C 0x7719 Primer parametro de vdp_estado: 7
+C 0x773F Primer parametro de multiplica_alto: (hi(DE):hi(BC))
+C 0x7751 Primer parametro de multiplica_alto: (hi(DE):hi(BC))
+C 0x78BF Primer parametro de vdp_estado: 2
+C 0x78C8 Primer parametro de vdp_estado: 0
+C 0x7AA4 Primer parametro de setjmp: fputs_v2
+C 0x7AC2 Primer parametro de sbrk: 128
+C 0x7ACC Primer parametro de sbrk: 128
+C 0x7AEF Primer parametro de salta_blancos: _main_v4
+C 0x7B66 Primer parametro de salta_blancos: _main_v4
+C 0x7BB6 Primer parametro de quita_comillas: _main_v3
+C 0x7BCE De donde: _main_v4
+C 0x7BD2 A donde: _main_v8
+C 0x7C02 Letra: *DE
+C 0x7C11 Primer parametro de unidad_valida: A-64
+C 0x7C4E Segundo parametro de fputs: creat_v2
+C 0x7C51 Primer parametro de fputs: txt_7A70
+C 0x7C57 Primer parametro de fputc: _main_v7
+C 0x7C5A Tercer parametro de fputc: creat_v2
+C 0x7C60 Primer parametro de exit: 1
+C 0x7C69 Tercer parametro: txt_7A85
+C 0x7C6D Modo: _main_v1
+C 0x7C6E Fichero: 2
+C 0x7C74 Fuera de la pila: Modo
+C 0x7C75 Fuera de la pila: un parametro
+C 0x7C7B Segundo parametro de fputs: creat_v2
+C 0x7C7E Primer parametro de fputs: txt_7A87
+C 0x7C84 Segundo parametro de fputs: creat_v2
+C 0x7C87 Primer parametro de fputs: _main_v1
+C 0x7C8D Primer parametro de exit: 1
+C 0x7C96 Tercer parametro: _main_v9
+C 0x7C9A Modo: _main_v2
+C 0x7C9B Fichero: 2
+C 0x7CA1 Fuera de la pila: Modo
+C 0x7CA2 Fuera de la pila: un parametro
+C 0x7CA8 Segundo parametro de fputs: creat_v2
+C 0x7CAB Primer parametro de fputs: txt_7A94
+C 0x7CB1 Segundo parametro de fputs: creat_v2
+C 0x7CB4 Primer parametro de fputs: _main_v2
+C 0x7CBA Primer parametro de exit: 1
+C 0x7CC7 Primer parametro de exit: 0
+C 0x7D19 Primer parametro de unlink: _main_v1
+C 0x7D1F Fuera de la pila: un parametro
+C 0x7D38 Primer parametro de unlink: v7A6C
+C 0x7D3E Segundo parametro de rename: v7A6C
+C 0x7D41 Primer parametro de rename: _main_v2
+C 0x7D47 Primer parametro de anade_argumento: txt_7A6B
+C 0x7D52 Segundo parametro de nombre_del_programa: fputs_v1
+C 0x7D74 Primer parametro de anade_argumento: _main_v1-1
+C 0x7D94 Primer parametro de anade_argumento: _main_v2-2
+C 0x7DB4 Primer parametro de anade_argumento: _main_v4
+C 0x7DBA Primer parametro de ejecuta: fputs_v1
+C 0x7E51 Segundo parametro de fputs: creat_v2
+C 0x7E54 Primer parametro de fputs: txt_7E2C
+C 0x7E5A Primer parametro de exit: 1
+C 0x7E66 Primer parametro de execv: arg4
+C 0x7E67 Tercer parametro de execv: &s4
+C 0x7E6C Segundo parametro de execv: s0-1
+C 0x7E79 Primer parametro de nombre_del_programa: HL
+C 0x7E7B Segundo parametro de nombre_del_programa: fputs_v1
+C 0x7E99 Primer parametro de anade_argumento: *(int*)HL
+C 0x7EA9 Segundo parametro de longjmp: 512
+C 0x7EAC Primer parametro de longjmp: fputs_v2
+C 0x7ED4 Segundo parametro de nombre_a_fcb: &s-86
+C 0x7ED6 Primer parametro de nombre_a_fcb: ejecuta_v1
+C 0x7EE3 Funcion de MSX-DOS: 15
+C 0x7EEC Segundo parametro de fputs: creat_v2
+C 0x7EEF Primer parametro de fputs: txt_7EB5
+C 0x7EF5 Primer parametro de fputs: ejecuta_v1
+C 0x7EF8 Segundo parametro de fputs: creat_v2
+C 0x7F01 Segundo parametro de argumento_a_fcb: 92
+C 0x7F04 Primer parametro de argumento_a_fcb: 129
+C 0x7F0A Segundo parametro de argumento_a_fcb: 108
+C 0x7F10 Tercer parametro de memcpy: 48
+C 0x7F13 Segundo parametro de memcpy: &cargador
+C 0x7F19 Primer parametro de memcpy: &s38
+C 0x7F36 Primer parametro de memset: DE
+C 0x7F38 Segundo parametro de memset: 0
+C 0x7F3A Tercer parametro de memset: 16
+C 0x7F43 Primer parametro de memset: DE+1
+C 0x7F44 Segundo parametro de memset: 32
+C 0x7F46 Tercer parametro de memset: 11
+C 0x7F4C Primer parametro de salta_blancos: argumento_a_fcb_v1
+C 0x7F52 Segundo parametro de parte_nombre: DE
+C 0x7FA6 Tercer parametro de memcpy: 12
+C 0x7FAE Segundo parametro de memcpy: nombre_del_programa_v3
+C 0x7FB5 Primer parametro de memcpy: &s-38
+C 0x7FBC Segundo parametro de parte_nombre: &s-38
+C 0x7FBE Primer parametro de parte_nombre: nombre_del_programa_v1
+C 0x7FC3 Segundo parametro de fcb_a_nombre: nombre_del_programa_v2
+C 0x7FCA Primer parametro de fcb_a_nombre: &s-38
+C 0x7FEB Primer parametro de longjmp: fputs_v2
+C 0x8065 Letra: *arg6
+C 0x8077 Segundo parametro: arg6+1
+C 0x8078 Letra: *(arg6+1)
+C 0x80D2 Primer parametro de que_dispositivo: fopen_v2
+C 0x8154 Primer parametro de open: fopen_v2
+C 0x8157 Segundo parametro de open: 0
+C 0x8173 Que: *(int*)(BC+6)
+C 0x819D Primer parametro de open: fopen_v2
+C 0x81A0 Segundo parametro de open: 2
+C 0x81CA Primer parametro de lseek: *(int*)(fopen_v6+8)
+C 0x81CB Segundo parametro de lseek: 0
+C 0x81CE Tercer parametro de lseek: 2
+C 0x81E9 Primer parametro de fgetc: fopen_v6
+C 0x8201 Segundo parametro de lseek: (*(int*)(s0+4)^-1)+1
+C 0x8209 Primer parametro de lseek: *(int*)(s0+8)
+C 0x820A Tercer parametro de lseek: 1
+C 0x8217 Primer parametro de creat: fopen_v2
+C 0x8236 Que: *(int*)(HL+6)
+C 0x8282 Que: *(int*)(BC+6)
+C 0x82B2 Segundo parametro de nombre_a_fcb: &s-38
+C 0x82B4 Primer parametro de nombre_a_fcb: que_dispositivo_v1
+C 0x82C4 Segundo parametro de mismo_nombre: &s1
+C 0x82C6 Primer parametro de mismo_nombre: txt_828F
+C 0x82D9 Segundo parametro de mismo_nombre: &s1
+C 0x82DB Primer parametro de mismo_nombre: txt_8293
+C 0x82E8 Segundo parametro de mismo_nombre: &s1
+C 0x82EA Primer parametro de mismo_nombre: txt_8297
+C 0x82FD Segundo parametro de mismo_nombre: &s1
+C 0x82FF Primer parametro de mismo_nombre: txt_829B
+C 0x8312 Segundo parametro de mismo_nombre: &s1
+C 0x8314 Primer parametro de mismo_nombre: txt_829F
+C 0x833C Letra: *BC
+C 0x8399 Primer parametro de close: cierra_todo_v1
+C 0x83D5 Primer parametro de putc: 26
+C 0x83DA Primer parametro de fflush: s2
+C 0x83F1 Primer parametro de close: *(int*)(HL+8)
+C 0x83FF Primer parametro de close: *(int*)(HL+8)
+C 0x840E Que: *(int*)(s1+6)
+C 0x842F Primer parametro de getc: fgetc_v1
+C 0x844E Primer parametro de ungetc: (char)HL
+C 0x8456 Primer parametro de getc: DE
+C 0x8462 Primer parametro de ungetc: (char)HL
+C 0x84EC Primer parametro de llena_buffer: BC
+C 0x84EE Tercer parametro de llena_buffer: BC
+C 0x84F2 Fuera de la pila: un parametro
+C 0x853B Funcion de MSX-DOS: 3
+C 0x8562 Primer parametro de putc: 13
+C 0x856E Tercer parametro de putc: fputc_v2
+C 0x8572 Primer parametro de putc: fputc_v1
+C 0x85A8 Primer parametro de fflush: DE
+C 0x85D9 Funcion de MSX-DOS: 2
+C 0x85E2 Funcion de MSX-DOS: 5
+C 0x85EB Funcion de MSX-DOS: 4
+C 0x8620 Segundo parametro de read: *(int*)(DE+6)
+C 0x8631 Primer parametro de read: *(int*)(DE+8)
+C 0x8632 Tercer parametro de read: *(int*)(DE+10)
+C 0x869D Segundo parametro de write: *(int*)(DE+6)
+C 0x86A7 Primer parametro de write: *(int*)(DE+8)
+C 0x86A8 Tercer parametro de write: *(int*)(DE+10)-*(int*)(DE+4)
+C 0x86A9 Cuarto parametro de write: *(int*)(DE+10)-*(int*)(DE+4)
+C 0x86AD Fuera de la pila: un parametro
+C 0x8774 Segundo parametro de nombre_a_fcb: r2
+C 0x8779 Primer parametro de nombre_a_fcb: creat_v3
+C 0x878B Funcion de MSX-DOS: 22
+C 0x87C4 Primer parametro de fcb_nuevo: DE
+C 0x87C8 Fuera de la pila: un parametro
+C 0x87D8 Segundo parametro de nombre_a_fcb: r2
+C 0x87DD Primer parametro de nombre_a_fcb: open_v1
+C 0x87F1 Funcion de MSX-DOS: 15
+C 0x8828 Funcion de MSX-DOS: 16
+C 0x882D Primer parametro de suelta_fcb: close_v1
+C 0x88F5 Segundo parametro de fcb_de: BC
+C 0x88F9 Fuera de la pila: un parametro
+C 0x8912 Tercer parametro: BC
+C 0x891B Funcion de MSX-DOS: 26
+C 0x8920 Fuera de la pila: un parametro
+C 0x8925 Funcion de MSX-DOS: 39
+C 0x8934 Segundo parametro de fcb_de: BC
+C 0x8938 Fuera de la pila: un parametro
+C 0x8951 Tercer parametro: BC
+C 0x895A Funcion de MSX-DOS: 26
+C 0x895F Fuera de la pila: un parametro
+C 0x8964 Funcion de MSX-DOS: 38
+C 0x897D Segundo parametro de nombre_a_fcb: &s-76
+C 0x8980 Primer parametro de nombre_a_fcb: rename_v1
+C 0x898F Segundo parametro de nombre_a_fcb: &s38
+C 0x8991 Primer parametro de nombre_a_fcb: HL
+C 0x899E Tercer parametro de memcpy: 12
+C 0x89A4 Segundo parametro de memcpy: &s38
+C 0x89A9 Primer parametro de memcpy: &s16
+C 0x89B2 Funcion de MSX-DOS: 23
+C 0x89DC Segundo parametro de nombre_a_fcb: &s-38
+C 0x89DE Primer parametro de nombre_a_fcb: unlink_v1
+C 0x89F0 Funcion de MSX-DOS: 19
+C 0x8A64 Primer parametro de memset: DE
+C 0x8A66 Segundo parametro de memset: 0
+C 0x8A68 Tercer parametro de memset: 38
+C 0x8A71 Primer parametro de memset: DE+1
+C 0x8A72 Segundo parametro de memset: 32
+C 0x8A74 Tercer parametro de memset: 11
+C 0x8A7A Segundo parametro de parte_nombre: DE
+C 0x8A7B Primer parametro de parte_nombre: HL
+C 0x8A81 Primer parametro de unidad_valida: *DE
+C 0x8AD3 Funcion de MSX-DOS: 24
+C 0x8AF4 Letra: *HL
+C 0x8B20 Primer parametro de letra_de_nombre: *parte_nombre_v1
+C 0x8B31 Primer parametro de memset: BC+1
+C 0x8B32 Cuarto parametro de memset: BC
+C 0x8B33 Segundo parametro de memset: 32
+C 0x8B35 Tercer parametro de memset: 8
+C 0x8B3B Fuera de la pila: un parametro
+C 0x8B3F Segundo parametro de copia_parte: BC+1
+C 0x8B41 Primer parametro de copia_parte: HL
+C 0x8B42 Tercer parametro de copia_parte: 8
+C 0x8B51 Primer parametro de memset: BC+9
+C 0x8B52 Cuarto parametro de memset: BC
+C 0x8B53 Segundo parametro de memset: 32
+C 0x8B55 Tercer parametro de memset: 3
+C 0x8B5B Fuera de la pila: un parametro
+C 0x8B5F Segundo parametro de copia_parte: BC+9
+C 0x8B62 Primer parametro de copia_parte: HL+1
+C 0x8B63 Tercer parametro de copia_parte: 3
+C 0x8B72 Segundo parametro de letra_de_nombre: BC
+C 0x8B73 Primer parametro de letra_de_nombre: *HL
+C 0x8B77 Fuera de la pila: un parametro
+C 0x8B83 Letra: *HL
+C 0x8C11 Cuantos bytes: 38
+C 0x8DB2 Funcion de MSX-DOS: 10
+C 0x8DB9 Funcion de MSX-DOS: 2
+C 0x8E10 Funcion de MSX-DOS: 11
+C 0x8EAF Primer parametro de sbrk: BC*4
+C 0x8ECE Que: HL+4
+C 0x906A Primer parametro de salta_a_manejador: v905F
+C 0x92D8 Primer parametro de m_calla_canal: 0
+C 0x92DD Primer parametro de m_calla_canal: 1
+C 0x92E2 Primer parametro de m_calla_canal: 2
+C 0x92FC Primer parametro de m_lee_fichero: 0x973B
+C 0x93B8 Primer parametro de m_empieza: 0x973B
+C 0x93EF Primer parametro de m_empieza: proteccion_v3
+C 0x942F Primer parametro de m_canal_a_cero: 0x971D
+C 0x9432 Segundo parametro de m_canal_a_cero: v9735
+C 0x9436 Tercer parametro de m_canal_a_cero: 0
+C 0x943F Primer parametro de m_canal_a_cero: v9725
+C 0x9442 Segundo parametro de m_canal_a_cero: v9737
+C 0x9446 Tercer parametro de m_canal_a_cero: 1
+C 0x94E6 Primer parametro de m_calla_canal: (ix+001h)
+C 0x9537 Primer parametro de m_pon_nota: ((ix+008h)+hi(BC))-24
+C 0x9573 Primer parametro de m_calla_canal: (ix+001h)
+C 0x9717 Primer parametro de mira_el_sector: (hi(HL):133)
+C 0x9719 Segundo parametro de mira_el_sector: BC
+C 0x971D Fuera de la pila: un parametro
+C 0x6A63 cuantos_van
+C 0x6A73 byte_de_antes
+C 0x6A81 cuantos_van
+C 0x6A8C donde_en_vram
+C 0x6AB7 cuantos_van
+C 0x6ABE repetidos
+C 0x6ACB byte_de_antes
+C 0x6ACF donde_en_vram
+C 0x6AE9 byte_de_antes
+C 0x6B5C origen
+C 0x6B61 creditos_v21
+C 0x6B65 filas_origen
+C 0x6B99 "rb"
+C 0x6B9D "title2.bin"
+C 0x6BD4 puntero_dif
+C 0x6BD8 puntero_dif
+C 0x6C00 puntero_dif
+C 0x6C1B puntero_dif
+C 0x6C3E creditos_v22
+C 0x6CDD creditos_v23
+C 0x6CF5 bandas
+C 0x6CFD creditos_v24
+C 0x6D6E creditos_v25
+C 0x6D7B creditos_v27
+C 0x6D8E mascaras
+C 0x6DB2 creditos_v26
+C 0x6DBE creditos_v27
+C 0x6DCE creditos_v26
+C 0x6DD5 creditos_v25
+C 0x6DDD creditos_v27
+C 0x6DEF mascaras
+C 0x6E0E creditos_v26
+C 0x6E23 creditos_v27
+C 0x6E2D creditos_v28
+C 0x6E55 polinomios
+C 0x6E6D creditos_v31
+C 0x6E73 creditos_v34
+C 0x6E80 creditos_v34
+C 0x6E89 creditos_v32
+C 0x6E8D creditos_v30
+C 0x6E9C creditos_v31
+C 0x6ECE creditos_v33
+C 0x6F48 creditos_v37
+C 0x6F4E creditos_v36
+C 0x6F54 creditos_v39
+C 0x6F9F creditos_v40
+C 0x6FB5 creditos_v41
+C 0x6FC6 origen
+C 0x6FDE mascaras
+C 0x6FE7 color_f9
+C 0x700B creditos_v41
+C 0x7020 origen
+C 0x7025 creditos_v40
+C 0x7037 mascaras
+C 0x7040 color_f9
+C 0x704D creditos_v43
+C 0x7068 creditos_v42
+C 0x706F creditos_v43
+C 0x70A3 bandas
+C 0x70BB creditos_v43
+C 0x70CA creditos_v41
+C 0x70DA bandas
+C 0x731E color_f9
+C 0x7388 creditos_v45
+C 0x7392 creditos_v44
+C 0x73EC paleta
+C 0x744E carga_letras_v1
+C 0x745E creditos_v17
+C 0x74B4 empieza_musica_v3
+C 0x74C0 empieza_musica_v4
+C 0x74CC empieza_musica_v2
+C 0x74D5 empieza_musica_v3
+C 0x74DC empieza_musica_v2
+C 0x74EB empieza_musica_v1
+C 0x78B1 puerto_del_vdp_v1
+C 0x78D4 puerto_del_vdp_v1
+C 0x791D azar_v1
+C 0x792C azar_v2
+C 0x79C3 creditos_v18
+C 0x79C7 creditos_v20
+C 0x7A23 creditos_v18
+C 0x7A27 creditos_v20
+C 0x7AB3 "con"
+C 0x7ADC _main_v5
+C 0x7AE6 _main_v6
+C 0x7B16 _main_v8
+C 0x7B3E _main_v8
+C 0x7B4D _main_v5
+C 0x7B57 _main_v6
+C 0x7B5D _main_v8
+C 0x7BBF _main_v5
+C 0x7BFB _main_v3
+C 0x7C20 "*:|out"
+C 0x7C26 _main_v7
+C 0x7C3F _main_v4
+C 0x7C66 txt_7A85
+C 0x7C6A _main_v1
+C 0x7C93 _main_v9
+C 0x7C97 _main_v2
+C 0x7CC1 _main_v5
+C 0x7CD3 _main_v3
+C 0x7CFC _main_v1
+C 0x7D23 _main_v7
+C 0x7D28 _main_v4
+C 0x7D62 "con"
+C 0x7D65 _main_v1
+C 0x7D71 _main_v1
+C 0x7D78 "con"
+C 0x7D7B _main_v2
+C 0x7D88 _main_v7
+C 0x7D90 _main_v2
+C 0x7DA7 cadena_a_error_v1
+C 0x7E8B execv_v1
+C 0x7ECA ejecuta_v1
+C 0x7FA3 nombre_del_programa_v1
+C 0x800F fputs_v3
+C 0x8053 fopen_v1
+C 0x80A2 creat_v1
+C 0x80A6 creat_v3
+C 0x80C1 creat_v3
+C 0x80EA fopen_v3
+C 0x80F6 fopen_v3
+C 0x8108 fopen_v4
+C 0x8137 fopen_v5
+C 0x813E fopen_v3
+C 0x817D fopen_v4
+C 0x81A7 fopen_v6
+C 0x81B8 fopen_v4
+C 0x81C0 fopen_v6
+C 0x81D7 fopen_v6
+C 0x821E fopen_v6
+C 0x8240 fopen_v4
+C 0x8244 fopen_v6
+C 0x8253 fopen_v5
+C 0x826A fopen_v6
+C 0x82AB que_dispositivo_v1
+C 0x8342 mismo_nombre_v1
+C 0x8362 creat_v3
+C 0x83B3 fclose_v1
+C 0x83DF fclose_v1
+C 0x8416 fclose_v1
+C 0x846C ungetc_v1
+C 0x84A2 ungetc_v1
+C 0x8637 llena_buffer_v1
+C 0x86B7 fflush_v1
+C 0x86C2 fflush_v1
+C 0x8781 creat_v4
+C 0x87E5 open_v2
+C 0x8869 lseek_v2
+C 0x88A6 lseek_v1
+C 0x88C7 lseek_v1
+C 0x88DA lseek_v3
+C 0x8917 read_v1
+C 0x8921 read_v2
+C 0x8956 write_v1
+C 0x8960 write_v2
+C 0x8974 rename_v1
+C 0x89D5 unlink_v1
+C 0x8A30 fcb_a_nombre_v1
+C 0x8A39 fcb_a_nombre_v1
+C 0x8B08 parte_nombre_v1
+C 0x8B14 parte_nombre_v2
+C 0x8B1D parte_nombre_v1
+C 0x8B87 copia_parte_v1
+C 0x8BA2 copia_parte_v1
+C 0x8C07 lee_del_teclado_v1
+C 0x8C1E fcb_nuevo_v1
+C 0x8C24 lee_del_teclado_v1
+C 0x8C49 suelta_fcb_v1
+C 0x8C4D lee_del_teclado_v1
+C 0x8C6A lee_del_teclado_v1
+C 0x8DA2 lee_del_teclado_v6
+C 0x8DAF lee_del_teclado_v2
+C 0x8DBE lee_del_teclado_v3
+C 0x8DC7 lee_del_teclado_v6
+C 0x8DCA lee_del_teclado_v4
+C 0x8DD1 lee_del_teclado_v5
+C 0x8DDA lee_del_teclado_v5
+C 0x8DDF lee_del_teclado_v6
+C 0x8DE7 lee_del_teclado_v4
+C 0x8DED lee_del_teclado_v5
+C 0x8DF6 lee_del_teclado_v6
+C 0x8E2A sbrk_v1
+C 0x8E35 sbrk_v2
+C 0x8E3C sbrk_v2
+C 0x8E6E alloc_v1
+C 0x8E95 alloc_v1
+C 0x8EA0 sbrk_v1
+C 0x8EC1 alloc_v2
+C 0x8ED3 sbrk_v1
+C 0x8EEE sbrk_v1
+C 0x8F3C free_v1
+C 0x8F5E free_v1
+C 0x8F68 free_v2
+C 0x8F7E free_v2
+C 0x8F93 free_v1
+C 0x8FA7 free_v1
+C 0x8FEE sbrk_v4
+C 0x8FFC strcpy_v1
+C 0x9010 sbrk_v4
+C 0x9014 sbrk_v4
+C 0x9043 ctrl_c_v1
+C 0x9050 error_critico_v1
+C 0x908B fputs_v2
+C 0x91A7 salta_a_m_carga_v6
+C 0x91BC salta_a_m_carga_v5
+C 0x91C0 salta_a_m_carga_v6
+C 0x91C4 salta_a_m_carga_v8
+C 0x91E4 salta_a_m_carga_v7
+C 0x91EA salta_a_m_carga_v2
+C 0x91F6 salta_a_m_carga_v1
+C 0x9203 salta_a_m_carga_v3
+C 0x921D salta_a_m_carga_v1
+C 0x9230 ""
+C 0x92BD m_empieza_v1
+C 0x92C7 La rutina m_cuadro
+C 0x9309 "ULT?????MCP"
+C 0x9325 m_toca_ya_v1
+C 0x9342 creditos_v15
+C 0x9345 m_toca_ya_v1
+C 0x934D m_toca_ya_v1
+C 0x93BF proteccion_v1
+C 0x93CF m_empieza_v1
+C 0x93E3 proteccion_v2
+C 0x942B proteccion_v7
+C 0x9482 proteccion_v6
+C 0x9488 proteccion_v5
+C 0x948C proteccion_v7
+C 0x94A1 proteccion_v7
+C 0x95F1 m_notas
+C 0x972B lee_sector_v1
+L 0x0103 arranque_0103
+L 0x6A30 paginas_6A30
+L 0x6A37 paginas_6A37
+L 0x6A3E paginas_6A3E
+L 0x6A46 paginas_6A46
+L 0x6A63 descomprime_titulo_6A63
+L 0x6A7D descomprime_titulo_6A7D
+L 0x6A9E descomprime_titulo_6A9E
+L 0x6AB7 descomprime_titulo_6AB7
+L 0x6ABE descomprime_titulo_6ABE
+L 0x6ADD descomprime_titulo_6ADD
+L 0x6AE9 descomprime_titulo_6AE9
+L 0x6B32 carga_imagenes_6B32
+L 0x6B44 carga_imagenes_6B44
+L 0x6B71 carga_imagenes_6B71
+L 0x6B8A carga_imagenes_6B8A
+L 0x6BBA carga_imagenes_6BBA
+L 0x6BCD carga_imagenes_6BCD
+L 0x6C2D pinta_seis_trozos_6C2D
+L 0x6C5E anima_titulo_6C5E
+L 0x6C70 anima_titulo_6C70
+L 0x6C90 anima_titulo_6C90
+L 0x6CA6 anima_titulo_6CA6
+L 0x6CAE anima_titulo_6CAE
+L 0x6CD1 anima_titulo_6CD1
+L 0x6CD9 anima_titulo_6CD9
+L 0x6CE4 guarda_bandas_6CE4
+L 0x6D45 cuantos_bits_6D45
+L 0x6D53 cuantos_bits_6D53
+L 0x6D5E pinta_cuatro_puntos_6D5E
+L 0x6DC8 pinta_cuatro_puntos_6DC8
+L 0x6E2D pinta_cuatro_puntos_6E2D
+L 0x6E6A funde_6E6A
+L 0x6EC1 funde_6EC1
+L 0x6EDB funde_6EDB
+L 0x6EE0 funde_6EE0
+L 0x6F89 abre_logotipo_6F89
+L 0x6F9F abre_logotipo_6F9F
+L 0x6FED abre_logotipo_6FED
+L 0x6FF0 abre_logotipo_6FF0
+L 0x7046 abre_logotipo_7046
+L 0x7049 abre_logotipo_7049
+L 0x7076 abre_logotipo_7076
+L 0x707F abre_logotipo_707F
+L 0x7085 abre_logotipo_7085
+L 0x7245 marcas_y_a_jugar_7245
+L 0x727A marcas_y_a_jugar_727A
+L 0x72AB marcas_y_a_jugar_72AB
+L 0x72C1 ensena_el_titulo_72C1
+L 0x72E1 ensena_el_titulo_72E1
+L 0x72E9 ensena_el_titulo_72E9
+L 0x7309 ensena_el_titulo_7309
+L 0x7311 ensena_el_titulo_7311
+L 0x736B presenta_736B
+L 0x7392 presenta_7392
+L 0x73AA principal_73AA
+L 0x73E5 prepara_pantalla_73E5
+L 0x742B carga_letras_742B
+L 0x7441 carga_letras_7441
+L 0x745E carga_letras_745E
+L 0x7465 espera_7465
+L 0x746B espera_746B
+L 0x7478 espera_7478
+L 0x74CC musica_74CC
+L 0x74D5 musica_74D5
+L 0x74DC musica_74DC
+L 0x74EB musica_74EB
+L 0x74F3 musica_74F3
+L 0x7567 pon_bloque_7567
+L 0x7584 pon_bloque_7584
+L 0x758E pon_bloque_758E
+L 0x7595 pon_bloque_7595
+L 0x75A9 pon_bloque_75A9
+L 0x75AD pon_bloque_75AD
+L 0x75B1 pon_bloque_75B1
+L 0x75B6 pon_bloque_75B6
+L 0x75D0 pon_bloque_75D0
+L 0x75D1 pon_bloque_75D1
+L 0x75D5 pon_bloque_75D5
+L 0x75D9 pon_bloque_75D9
+L 0x75F6 pon_bloque_75F6
+L 0x75FF pon_bloque_75FF
+L 0x7609 pon_bloque_7609
+L 0x7626 pon_bloque_7626
+L 0x762B pon_bloque_762B
+L 0x7699 lee_bloque_7699
+L 0x76AF lee_bloque_76AF
+L 0x76E0 lee_bloque_76E0
+L 0x76E7 lee_bloque_76E7
+L 0x76F3 lee_bloque_76F3
+L 0x76FA lee_bloque_76FA
+L 0x7715 lee_bloque_7715
+L 0x7718 lee_bloque_7718
+L 0x7767 ancho_2_bits_7767
+L 0x776D ancho_2_bits_776D
+L 0x77A5 rectangulo_77A5
+L 0x77B1 rectangulo_77B1
+L 0x77F3 rectangulo_77F3
+L 0x77F9 rectangulo_77F9
+L 0x77FE rectangulo_77FE
+L 0x7809 rectangulo_7809
+L 0x780E rectangulo_780E
+L 0x7815 rectangulo_7815
+L 0x781F rectangulo_781F
+L 0x7860 punto_7860
+L 0x789A vram_direccion_789A
+L 0x78BF vdp_libre_78BF
+L 0x78F0 vram_banco_78F0
+L 0x78F9 vram_banco_78F9
+L 0x7928 azar_7928
+L 0x7945 multiplica_alto_7945
+L 0x7948 multiplica_alto_7948
+L 0x794C multiplica_alto_794C
+L 0x7971 modo_de_pantalla_7971
+L 0x7AEF _main_7AEF
+L 0x7B21 _main_7B21
+L 0x7B3C _main_7B3C
+L 0x7B4D _main_7B4D
+L 0x7B65 _main_7B65
+L 0x7B75 _main_7B75
+L 0x7B89 _main_7B89
+L 0x7B9C _main_7B9C
+L 0x7BB0 _main_7BB0
+L 0x7BBF _main_7BBF
+L 0x7C02 _main_7C02
+L 0x7C30 _main_7C30
+L 0x7C3F _main_7C3F
+L 0x7C66 _main_7C66
+L 0x7C93 _main_7C93
+L 0x7CC0 _main_7CC0
+L 0x7CCD _main_7CCD
+L 0x7CFB _main_7CFB
+L 0x7D13 _main_7D13
+L 0x7D1F _main_7D1F
+L 0x7D4F _main_7D4F
+L 0x7D61 _main_7D61
+L 0x7D6E _main_7D6E
+L 0x7D78 _main_7D78
+L 0x7D85 _main_7D85
+L 0x7D9B _main_7D9B
+L 0x7DA7 _main_7DA7
+L 0x7DCA quita_comillas_7DCA
+L 0x7DDD quita_comillas_7DDD
+L 0x7DE7 quita_comillas_7DE7
+L 0x7DE8 quita_comillas_7DE8
+L 0x7DF1 quita_comillas_7DF1
+L 0x7DF5 quita_comillas_7DF5
+L 0x7E12 quita_comillas_7E12
+L 0x7E1A quita_comillas_7E1A
+L 0x7E22 quita_comillas_7E22
+L 0x7E29 quita_comillas_7E29
+L 0x7E60 execl_7E60
+L 0x7E86 execv_7E86
+L 0x7EA9 execv_7EA9
+L 0x7EEC ejecuta_7EEC
+L 0x7F01 ejecuta_7F01
+L 0x7F2B ejecuta_7F2B
+L 0x7F73 anade_argumento_7F73
+L 0x7F84 anade_argumento_7F84
+L 0x7FE0 salta_blancos_7FE0
+L 0x800F fputs_800F
+L 0x8027 fputs_8027
+L 0x8049 fopen_8049
+L 0x804D fopen_804D
+L 0x8062 fopen_8062
+L 0x8069 fopen_8069
+L 0x8087 fopen_8087
+L 0x808A fopen_808A
+L 0x809C fopen_809C
+L 0x809F fopen_809F
+L 0x80A6 fopen_80A6
+L 0x80C1 fopen_80C1
+L 0x80D0 fopen_80D0
+L 0x80F2 fopen_80F2
+L 0x80F6 fopen_80F6
+L 0x8104 fopen_8104
+L 0x8107 fopen_8107
+L 0x811C fopen_811C
+L 0x8132 fopen_8132
+L 0x8153 fopen_8153
+L 0x817B fopen_817B
+L 0x8192 fopen_8192
+L 0x81D7 fopen_81D7
+L 0x81E9 fopen_81E9
+L 0x8213 fopen_8213
+L 0x823E fopen_823E
+L 0x827B fopen_827B
+L 0x828A fopen_828A
+L 0x82C1 que_dispositivo_82C1
+L 0x82D6 que_dispositivo_82D6
+L 0x82F4 que_dispositivo_82F4
+L 0x82FA que_dispositivo_82FA
+L 0x830F que_dispositivo_830F
+L 0x8324 que_dispositivo_8324
+L 0x8327 que_dispositivo_8327
+L 0x8328 que_dispositivo_8328
+L 0x8333 mismo_nombre_8333
+L 0x8352 mismo_nombre_8352
+L 0x835A mismo_nombre_835A
+L 0x8362 cierra_todo_8362
+L 0x837A cierra_todo_837A
+L 0x8383 cierra_todo_8383
+L 0x8389 cierra_todo_8389
+L 0x839F cierra_todo_839F
+L 0x83B1 fclose_83B1
+L 0x83DA fclose_83DA
+L 0x83E3 fclose_83E3
+L 0x83F8 fclose_83F8
+L 0x8406 fclose_8406
+L 0x8412 fclose_8412
+L 0x842F fgetc_842F
+L 0x843F fgetc_843F
+L 0x844E fgetc_844E
+L 0x8456 fgetc_8456
+L 0x847D ungetc_847D
+L 0x848F ungetc_848F
+L 0x84BE ungetc_84BE
+L 0x84C0 ungetc_84C0
+L 0x84CB ungetc_84CB
+L 0x84E2 getc_84E2
+L 0x84FB getc_84FB
+L 0x8519 getc_8519
+L 0x8532 getc_8532
+L 0x853B getc_853B
+L 0x8544 getc_8544
+L 0x856E fputc_856E
+L 0x857F fputc_857F
+L 0x859E putc_859E
+L 0x85B8 putc_85B8
+L 0x85D8 putc_85D8
+L 0x85E1 putc_85E1
+L 0x85EA putc_85EA
+L 0x85F3 putc_85F3
+L 0x85F6 putc_85F6
+L 0x860F llena_buffer_860F
+L 0x8612 llena_buffer_8612
+L 0x8653 llena_buffer_8653
+L 0x8681 fflush_8681
+L 0x8684 fflush_8684
+L 0x86B4 fflush_86B4
+L 0x86C2 fflush_86C2
+L 0x8770 creat_8770
+L 0x8796 creat_8796
+L 0x879D creat_879D
+L 0x87CF open_87CF
+L 0x87D3 open_87D3
+L 0x87FD open_87FD
+L 0x8804 open_8804
+L 0x8827 close_8827
+L 0x883F close_883F
+L 0x8842 close_8842
+L 0x8862 lseek_8862
+L 0x8865 lseek_8865
+L 0x8885 lseek_8885
+L 0x88A6 lseek_88A6
+L 0x88BC lseek_88BC
+L 0x88EA lseek_88EA
+L 0x890E read_890E
+L 0x8912 read_8912
+L 0x894D write_894D
+L 0x8951 write_8951
+L 0x8999 rename_8999
+L 0x899E rename_899E
+L 0x89C1 rename_89C1
+L 0x89C4 rename_89C4
+L 0x89C5 rename_89C5
+L 0x89EB unlink_89EB
+L 0x89FF unlink_89FF
+L 0x8A02 unlink_8A02
+L 0x8A03 unlink_8A03
+L 0x8A18 fcb_a_nombre_8A18
+L 0x8A1C fcb_a_nombre_8A1C
+L 0x8A2E fcb_a_nombre_8A2E
+L 0x8A39 fcb_a_nombre_8A39
+L 0x8A53 fcb_a_nombre_8A53
+L 0x8A5F fcb_a_nombre_8A5F
+L 0x8A90 nombre_a_fcb_8A90
+L 0x8A97 nombre_a_fcb_8A97
+L 0x8AA7 nombre_a_fcb_8AA7
+L 0x8AB3 nombre_a_fcb_8AB3
+L 0x8ABE nombre_a_fcb_8ABE
+L 0x8AC1 nombre_a_fcb_8AC1
+L 0x8AC9 unidad_valida_8AC9
+L 0x8AD2 unidad_valida_8AD2
+L 0x8AE9 unidad_valida_8AE9
+L 0x8AEC unidad_valida_8AEC
+L 0x8B1D parte_nombre_8B1D
+L 0x8B48 parte_nombre_8B48
+L 0x8B71 copia_parte_8B71
+L 0x8B92 copia_parte_8B92
+L 0x8BA2 copia_parte_8BA2
+L 0x8BEA letra_de_nombre_8BEA
+L 0x8BEC letra_de_nombre_8BEC
+L 0x8BF3 letra_de_nombre_8BF3
+L 0x8BFB fcb_nuevo_8BFB
+L 0x8C33 fcb_nuevo_8C33
+L 0x8C37 fcb_nuevo_8C37
+L 0x8C65 fcb_de_8C65
+L 0x8C69 fcb_de_8C69
+L 0x8DED lee_del_teclado_8DED
+L 0x8E0C lee_del_teclado_8E0C
+L 0x8E4C alloc_8E4C
+L 0x8E4F alloc_8E4F
+L 0x8E66 alloc_8E66
+L 0x8E77 alloc_8E77
+L 0x8E95 alloc_8E95
+L 0x8EA0 alloc_8EA0
+L 0x8EA9 alloc_8EA9
+L 0x8EBD alloc_8EBD
+L 0x8ED8 alloc_8ED8
+L 0x8EF7 free_8EF7
+L 0x8F08 free_8F08
+L 0x8F23 free_8F23
+L 0x8F2F free_8F2F
+L 0x8F5B free_8F5B
+L 0x8F8F free_8F8F
+L 0x8F99 free_8F99
+L 0x8FB3 free_8FB3
+L 0x8FDA free_8FDA
+L 0x8FDE free_8FDE
+L 0x9010 sbrk_9010
+L 0x9020 strcpy_9020
+L 0x904A engancha_ctrl_c_904A
+L 0x9094 ctrl_c_9094
+L 0x9101 memcpy_9101
+L 0x9115 compara_con_signo_9115
+L 0x911C desplaza_derecha_911C
+L 0x912B divide_sin_signo_912B
+L 0x9137 divide_sin_signo_9137
+L 0x913B divide_sin_signo_913B
+L 0x9147 multiplica_9147
+L 0x914E multiplica_914E
+L 0x915E mete_en_pila_915E
+L 0x917E saca_de_pila_917E
+L 0x9196 pon_texto_9196
+L 0x91AC pon_texto_91AC
+L 0x91C9 pon_texto_91C9
+L 0x91D0 pon_texto_91D0
+L 0x91D7 pon_texto_91D7
+L 0x91DD pon_texto_91DD
+L 0x9226 pon_texto_9226
+L 0x92B0 m_nada_2_92B0
+L 0x92E9 m_calla_ya_92E9
+L 0x92F2 m_calla_ya_92F2
+L 0x92F5 m_calla_ya_92F5
+L 0x92FC m_calla_ya_92FC
+L 0x930E m_lee_fichero_930E
+L 0x9316 m_lee_fichero_9316
+L 0x93CC m_toca_ya_93CC
+L 0x93F5 m_cuadro_93F5
+L 0x9419 m_empieza_9419
+L 0x94A1 m_paso_94A1
+L 0x94C6 m_paso_de_canal_94C6
+L 0x94E6 m_paso_de_canal_94E6
+L 0x94F0 m_paso_de_canal_94F0
+L 0x9523 m_paso_de_canal_9523
+L 0x955B m_paso_de_canal_955B
+L 0x955E m_paso_de_canal_955E
+L 0x9569 m_paso_de_canal_9569
+L 0x9572 m_paso_de_canal_9572
+L 0x9573 m_paso_de_canal_9573
+L 0x9587 m_paso_de_canal_9587
+L 0x958C m_paso_de_canal_958C
+L 0x958F m_paso_de_canal_958F
+L 0x959B m_paso_de_canal_959B
+L 0x95A1 m_paso_de_canal_95A1
+L 0x95B5 m_paso_de_canal_95B5
+L 0x95BE m_paso_de_canal_95BE
+L 0x95D8 m_paso_de_canal_95D8
+L 0x9717 busca_la_clave_9717
+L 0x9722 busca_la_clave_9722
+L 0x9730 mira_el_sector_9730
+L 0x973B mira_el_sector_973B
+L 0x9747 mira_el_sector_9747

@@ -1,0 +1,29 @@
+# END.COM: el final. Los nombres y los comentarios son nuestros.
+L 0x0100 arranque Salta sobre 1.024 bytes vacios
+L 0x0503 arranque_c Este programa no lleva el arranque de los otros: no hay recuperador de errores de disco
+L 0x8618 espera_corta 200 vueltas vacias
+L 0x8626 espera_a_que_se_lea 3.000 esperas cortas
+L 0x8639 principal Los textos del final, los creditos y "The End."; se queda dando vueltas en 0x8E86
+L 0x92B1 pon_modo_y_paleta
+L 0x9332 lee_los_dibujos U2MEND22.PIC a la pagina de arriba y U2MEND12.PIC a la de abajo
+L 0x936F fichero_a_vram
+L 0x93CC trozo_a_vram
+L 0x93DE prepara_fcb
+L 0x93EE vram_direccion
+L 0x945A pon_escena Copia a la pantalla uno de los cuatro dibujos: (HL, DE) es su esquina
+L 0x9476 enciende_pantalla
+L 0x947E apaga_pantalla
+L 0x948F prepara_copia
+L 0x94A1 rellena
+L 0x94DA orden_de_rellenar
+L 0x94F1 pon_texto El texto HL, del color E. Cambia hiragana y katakana, salvo entre arrobas
+L 0x97E1 vacia_teclado
+L 0x97F1 salta_a_m_carga
+L 0x97F4 salta_a_m_calla
+L 0x97F7 salta_a_m_lee
+L 0x97FA salta_a_m_toca
+L 0x97FD salta_a_m_quita
+L 0xA671 musica_ninguna
+# --- las reglas, a la cabeza de cada rutina
+B 0x8639 Seis paginas de texto y cinco de creditos junto a cuatro dibujos. No se lee el teclado: las paginas pasan solas y, al acabar, el programa se queda dando vueltas.
+B 0x9332 Los dos dibujos van a la VRAM tal cual, dos puntos por byte: 202 filas del marco con el castillo ardiendo, y 256 filas con otras cuatro escenas.

@@ -1,0 +1,159 @@
+# Lo escrito en Ultima I para las rutinas que estan aqui iguales, con la direccion corrida. Lo hace work/casa_u1.py
+L 0x0100 arranque
+L 0x6A1C paginas Que pagina se ve y en cual se dibuja: 0 la 0 en las dos, 1 se ve la 1, 2 se dibuja en la 1, 3 la 1 en las dos
+L 0x6A4E descomprime_titulo TITLE.BIN a la VRAM: dos bytes iguales seguidos llevan detras cuantos son en total (0 es 256)
+L 0x6B19 carga_imagenes
+L 0x6BD4 pinta_trozo
+L 0x6C23 pinta_seis_trozos
+L 0x6C48 anima_titulo Quince relampagos, con pausas al azar, si no se toca una tecla
+L 0x6CE1 guarda_bandas
+L 0x6D42 cuantos_bits
+L 0x6D55 pinta_cuatro_puntos
+L 0x6E3F funde Pinta todos los puntos del dibujo en un orden que parece al azar: un registro de desplazamiento con realimentacion
+L 0x6EE7 funde_logotipo
+L 0x6F67 abre_logotipo
+L 0x731B pon_logotipo
+L 0x7349 presenta
+L 0x739C principal
+L 0x73D3 prepara_pantalla SCREEN 7 y los 16 colores
+F 0x73B3 w8
+L 0x7407 carga_letras FONT.BIN, a la VRAM, desde la 0x1D400: 256 letras de 8 x 16
+L 0x7464 espera
+L 0x7480 empieza_musica
+L 0x7496 acaba_musica
+L 0x7503 pon_pagina
+L 0x7518 pon_bloque
+L 0x7641 vdp_empieza_envio
+L 0x7650 lee_bloque
+L 0x773C ancho_4_bits
+L 0x774E ancho_2_bits
+L 0x7773 rectangulo
+L 0x7826 punto
+L 0x7878 colores
+L 0x7890 vram_direccion
+L 0x78B0 vdp_libre
+L 0x78D3 vram_banco
+L 0x790A puerto_del_vdp
+L 0x791C azar
+L 0x793C multiplica_alto
+L 0x7962 modo_de_pantalla
+L 0x79B7 llama_subrom
+L 0x7A17 llama_basic
+L 0x7A46 llama_bios
+L 0x7DC1 quita_comillas
+L 0x7E47 execl Carga otro programa del disco y le da el mando
+L 0x7E73 execv
+L 0x7EC2 ejecuta
+L 0x7F33 argumento_a_fcb
+L 0x7F57 anade_argumento
+L 0x7F9B nombre_del_programa
+L 0x7FD7 salta_blancos
+L 0x7FE4 exit
+L 0x800C fputs
+L 0x8033 fopen
+L 0x82A3 que_dispositivo
+L 0x8330 mismo_nombre
+L 0x835F cierra_todo
+L 0x83A8 fclose
+L 0x841E fgetc
+L 0x846B ungetc
+L 0x84CE getc
+L 0x854B fputc
+L 0x8581 putc
+L 0x85FA llena_buffer
+L 0x8667 fflush
+L 0x8760 creat
+L 0x87B3 open
+L 0x8819 close
+L 0x8849 lseek
+L 0x88F0 read
+L 0x892F write
+L 0x896C rename
+L 0x89CD unlink
+L 0x8A0A fcb_a_nombre
+L 0x8A63 nombre_a_fcb
+L 0x8AC3 unidad_valida
+L 0x8AF1 parte_nombre
+L 0x8B6C copia_parte
+L 0x8BAE letra_de_nombre
+L 0x8BF8 fcb_nuevo
+L 0x8C3D suelta_fcb
+L 0x8C57 fcb_de
+L 0x8DA2 lee_del_teclado
+L 0x8E1A alloc
+L 0x8EE8 free
+L 0x8FEC sbrk
+L 0x901F strcpy
+L 0x902A toupper
+L 0x903D engancha_ctrl_c
+L 0x909E setjmp
+L 0x90B1 longjmp
+L 0x90C1 cargador Se copia a la pila y lee el programa nuevo encima del viejo
+L 0x90F5 memset BC bytes desde HL con E
+L 0x910D compara_con_signo  HL con DE: acarreo si HL es menor
+L 0x911B desplaza_derecha HL, B veces
+L 0x9124 divide_sin_signo HL entre DE; el resto, en DE
+L 0x9140 multiplica HL por DE
+L 0x9158 mete_en_pila  
+L 0x9177 saca_de_pila La palabra que esta tan honda en la pila como dicen los dos bytes de detras de la llamada
+L 0x9184 pon_texto El texto HL, del color E, donde este el cursor
+L 0x92AD m_nada_2
+L 0x92D3 m_calla_ya
+L 0x9308 m_lee_fichero
+L 0x93B5 m_toca_ya
+L 0x93DD m_cuadro A cada cuadro: un paso de cada canal, y al acabar los tres vuelve a empezar
+L 0x9401 m_empieza Salta los 256 bytes de cabecera y busca las tres pistas, separadas por 0xFE
+L 0x9458 m_canal_a_cero
+L 0x9482 m_paso
+L 0x94AD m_paso_de_canal
+L 0x95E8 m_pon_nota
+F 0x9633 w12
+L 0x960D m_escribe_psg
+L 0x9619 m_lee_psg
+L 0x9625 m_llama_bios
+L 0x9700 proteccion Por aqui empieza de verdad el programa: el JP de 0x0116 viene aqui. Si el disco es bueno, escribe 0xCD (CALL) en 0x9ADB; si no, 0xC3 (JP), y el programa se va al limbo
+D 0x33DD 0x348F filas_origen Donde empieza cada una de las 89 filas de ORIGIN.BIN
+D 0x348F 0x4329 origen ORIGIN.BIN: el logotipo de Origin, 89 filas de 42 bytes, un bit por punto
+D 0x4329 0x681D bandas Las 55 filas de la pantalla que se vuelven a pintar para que el logotipo se abra en dos
+D 0x681D 0x681F puntero_dif
+D 0x681F 0x6821 fichero_titulo
+D 0x6821 0x6823 donde_en_vram
+D 0x6823 0x6825 byte_de_antes
+D 0x6825 0x6827 repetidos
+D 0x6827 0x6829 cuantos_van
+D 0x6859 0x685B color_f9
+D 0x685D 0x685F color_fd
+D 0x6D1C 0x6D20 mascaras Los bits de un byte
+D 0x6D20 0x6D42 polinomios El que hace que el registro de desplazamiento pase una vez por todos los puntos, segun los bits que hagan falta
+D 0x73B3 0x73D3 paleta Los 16 colores
+D 0x9633 0x96F1 m_notas  El periodo de cada nota del PSG
+L 0x74A2 musica
+L 0x7511 pantalla_de_texto
+L 0x786D pon_color_de_paleta
+L 0x788A vram_pon_byte
+L 0x78AE vdp_libre_36
+L 0x7901 vdp_estado_0
+L 0x7902 vdp_estado
+L 0x7953 borra_pantalla
+L 0x795B lee_letra
+L 0x7978 enciende_pantalla
+L 0x797F apaga_pantalla
+L 0x7AA1 _main argc, argv y las redirecciones de la linea de ordenes
+L 0x8E10 hay_tecla
+L 0x9033 vigila_errores
+L 0x9038 deja_de_vigilar
+L 0x9057 quita_ctrl_c
+L 0x905E quita_errores
+L 0x9097 salta_a_manejador
+L 0x9100 memcpy BC bytes de HL a DE
+L 0x9107 bdos La funcion A de MSX-DOS
+L 0x9152 mete_en_pila_4
+L 0x9165 pila_10
+L 0x916B pila_6
+L 0x9171 pila_4
+L 0x9236 situa El cursor en la columna HL y el renglon DE
+L 0x95E1 m_calla_canal
+L 0x9632 m_nada_2_ya
+L 0x9715 busca_la_clave Dos intentos
+L 0x9723 mira_el_sector El ultimo del disco, el 1.439: 16 letras de clave y 496 bytes 0xF7
+L 0x974B lee_sector Con la funcion 0x2F de MSX-DOS, que lee sectores sin pasar por los ficheros
